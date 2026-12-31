@@ -1,0 +1,11 @@
+{
+  "name": "global-t20-auction",
+  "private": true,
+  "workspaces": ["packages/*", "apps/server", "apps/web"],
+  "scripts": {
+    "test": "node --test packages/engine/",
+    "dev:server": "node apps/server/index.js",
+    "dev:web": "npm --prefix apps/web run dev",
+    "build": "npm --prefix apps/web run build"
+  }
+}

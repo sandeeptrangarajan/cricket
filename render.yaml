@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: t20-auction-server
+    runtime: node
+    rootDir: apps/server
+    buildCommand: cd ../.. && npm install
+    startCommand: node index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_ORIGIN
+        sync: false
