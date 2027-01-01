@@ -9,7 +9,7 @@ class AuctionError extends Error {
 
 function createAuctionState({ name, budget, timerSeconds = 20, increment = 0.25,
   maxTeams = 10, minTeams = 2, squadMax = 25, squadMin = 18,
-  overseasMax = 8, rtm = false, players = [] }) {
+  overseasMax = 8, domesticMax = Infinity, rtm = false, players = [] }) {
   if (budget < MIN_BUDGET || budget > MAX_BUDGET)
     throw new AuctionError('BUDGET_RANGE', `Budget must be between ₹${MIN_BUDGET} and ₹${MAX_BUDGET} Cr`);
   if (maxTeams < minTeams || maxTeams > 20 || minTeams < 2)
@@ -18,6 +18,7 @@ function createAuctionState({ name, budget, timerSeconds = 20, increment = 0.25,
   return {
     name, budget, timerSeconds, increment, maxTeams, minTeams, squadMax, squadMin, overseasMax, rtm,
     status: 'lobby',            // lobby | live | paused | finished
+    domesticMax,
     teams: {},                  // teamId -> { id, name, ownerId, purse, squad: [] }
     queue: players.map(p => ({ ...p })),
     unsold: [],
@@ -90,6 +91,8 @@ function placeBid(state, { teamId, amount }, now) {
   if (team.squad.length >= state.squadMax) throw new AuctionError('SQUAD_FULL', 'Squad is full');
   if (c.player.overseas && team.squad.filter(p => p.overseas).length >= state.overseasMax)
     throw new AuctionError('OVERSEAS_LIMIT', 'Overseas limit reached');
+  if (!c.player.overseas && team.squad.filter(p => !p.overseas).length >= state.domesticMax)
+    throw new AuctionError('INDIAN_LIMIT', 'Indian player limit reached');
   const minBid = c.bidderId ? c.bid + state.increment : c.base;
   // Amount is validated against the server's own minimum; client value is only a request.
   const amt = Math.round(Number(amount) * 100) / 100;
@@ -175,8 +178,34 @@ function removeTeam(state, teamId) {
   return state;
 }
 
-// Squad strength: the best XI (max 4 overseas, one keeper and four bowling options
-// picked first). Each missing place in the XI scores nothing.
+// ---- Playing XI ----
+const XI_OVERSEAS = 4;
+const isBowler = (p) => /bowler|All-rounder/i.test(p.role || '');
+
+// Eleven players, or fewer only when the squad cannot field eleven.
+function xiSize(squad) {
+  const overseas = squad.filter(p => p.overseas).length;
+  return Math.min(11, squad.length - overseas + Math.min(overseas, XI_OVERSEAS));
+}
+
+// Team score for a chosen XI: game ratings plus keeper and bowling bonuses.
+function rateXI(xi) {
+  const keeper = xi.some(p => p.role === 'Wicketkeeper');
+  const bowling = xi.filter(isBowler).length;
+  const score = xi.reduce((n, p) => n + (p.rating || 0), 0) + (keeper ? 25 : 0) + (bowling >= 5 ? 25 : 0);
+  return { score, xi: xi.map(p => p.id), keeper, bowling };
+}
+
+function checkXI(squad, ids) {
+  const chosen = [...new Set(Array.isArray(ids) ? ids : [])].map(id => squad.find(p => p.id === id));
+  if (chosen.some(p => !p)) throw new AuctionError('XI_UNKNOWN', 'Pick players from your own squad');
+  if (chosen.length !== xiSize(squad)) throw new AuctionError('XI_SIZE', `Pick exactly ${xiSize(squad)} players`);
+  if (chosen.filter(p => p.overseas).length > XI_OVERSEAS)
+    throw new AuctionError('XI_OVERSEAS', `Only ${XI_OVERSEAS} overseas players can be in the XI`);
+  return rateXI(chosen);
+}
+
+// Best legal XI, used for computer teams and players who do not choose.
 function scoreSquad(squad) {
   const pool = [...squad].sort((a, b) => (b.rating || 0) - (a.rating || 0));
   const xi = [];
@@ -184,30 +213,28 @@ function scoreSquad(squad) {
     for (const p of pool) {
       if (count <= 0 || xi.length >= 11) return;
       if (xi.includes(p) || !match(p)) continue;
-      if (p.overseas && xi.filter(x => x.overseas).length >= 4) continue;
+      if (p.overseas && xi.filter(x => x.overseas).length >= XI_OVERSEAS) continue;
       xi.push(p); count--;
     }
   };
   take(p => p.role === 'Wicketkeeper', 1);
-  take(p => /bowler|All-rounder/i.test(p.role || ''), 4);
+  take(isBowler, 4);
   take(() => true, 11);
-  const base = xi.reduce((n, p) => n + (p.rating || 0), 0);
-  const keeper = xi.some(p => p.role === 'Wicketkeeper');
-  const bowling = xi.filter(p => /bowler|All-rounder/i.test(p.role || '')).length;
-  const bonus = (keeper ? 25 : 0) + (bowling >= 5 ? 25 : 0);
-  return { score: base + bonus, xi: xi.map(p => p.id), keeper, bowling };
+  return rateXI(xi);
 }
 
-function summary(state) {
+// chosen: Map(teamId -> XI ids). Teams without a choice are unranked (score null).
+function summary(state, chosen) {
   const teams = Object.values(state.teams).map(t => ({
     id: t.id, name: t.name, purse: t.purse,
     spent: Math.round((state.budget - t.purse) * 100) / 100, count: t.squad.length,
-    ...scoreSquad(t.squad),
-  })).sort((a, b) => b.score - a.score || b.purse - a.purse);
+    ...(!chosen ? scoreSquad(t.squad) : chosen.has(t.id) ? checkXI(t.squad, chosen.get(t.id)) : { score: null, xi: [] }),
+  })).sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || b.purse - a.purse);
   const sold = state.history.filter(h => h.type === 'sold');
   const prices = sold.map(h => h.price);
   return {
     teams,
+    complete: teams.every(t => t.score !== null),
     sold: sold.length,
     unsold: state.unsold.length,
     total: prices.reduce((a, b) => a + b, 0),
@@ -219,5 +246,5 @@ function summary(state) {
 module.exports = {
   AuctionError, MIN_BUDGET, MAX_BUDGET, createAuctionState, addTeam, startAuction,
   pause, resume, nextPlayer, placeBid, settleIfExpired, settle, markSold, markUnsold,
-  reBid, skip, reAuction, finish, summary, removeTeam, scoreSquad,
+  reBid, skip, reAuction, finish, summary, removeTeam, scoreSquad, xiSize, checkXI, XI_OVERSEAS,
 };

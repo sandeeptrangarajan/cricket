@@ -136,3 +136,12 @@ li.leading { background: var(--deep); border-radius: 10px; }
 .intro .primary { font-size: 1.25rem; padding: .9rem 2rem; margin-top: 1rem; }
 button.link { background: none; border: none; color: var(--soft); font-weight: 400; text-decoration: underline; }
 .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; } .filters > * { flex: 1 1 200px; width: auto; }
+
+.tag { position: absolute; top: 8px; right: 8px; background: var(--deep); color: var(--willow); border-radius: 8px; padding: .1rem .45rem; font-size: .75rem; font-weight: 700; }
+.quota { grid-column: 1 / -1; margin: 0; font-weight: 700; }
+.picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .7rem; margin-top: .8rem; }
+.pick { display: flex; flex-direction: column; padding: 0 0 .5rem; overflow: hidden; border: 3px solid var(--line); text-align: center; }
+.pick b { padding: .3rem .3rem 0; font-size: .9rem; line-height: 1.2; } .pick span { font-size: .75rem; color: var(--soft); font-weight: 400; }
+.pick[aria-pressed='true'] { border-color: var(--field); background: #14503f; }
+.pickbar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; background: var(--box); padding: .8rem 0 0; margin-top: .6rem; }
+.benchhead { margin-top: 1rem; }

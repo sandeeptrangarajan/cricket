@@ -4,11 +4,11 @@ A real-time multiplayer cricket auction game. One person hosts, friends join fro
 invite link, everyone bids live, and the strongest XI wins.
 
 ## Play
-1. Enter your name and create a room.
-2. Share the invite link. Add computer teams if you want more rivals.
-3. Each player creates a team; the host starts the auction.
-4. Results rank teams by the game points of their best XI, plus bonuses
-   for a wicketkeeper and five bowling options.
+1. Enter your name, create a room and share the invite link (add computer teams if you like).
+2. Each player creates a team and the host starts the auction.
+3. Build a squad of 18: up to 13 Indian and 5 overseas players.
+4. Pick your playing XI (at most 4 overseas). The highest team score wins; the score uses
+   hidden game ratings plus bonuses for a wicketkeeper and five bowling options.
 
 ## Run locally
     npm ci
@@ -30,7 +30,7 @@ One service runs both the website and the realtime server.
 
 ## Players and images
 439 real players from the 2026 T20 World Cup and IPL 2027 squads.
-Game points and base prices are values made up for the game, not real statistics.
+Hidden ratings and base prices are values made up for the game, not real statistics.
 No photos are included; see `apps/web/public/players/README.txt` to add your own.
 
 ## Entry music

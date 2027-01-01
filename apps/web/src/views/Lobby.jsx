@@ -26,7 +26,7 @@ export default function Lobby({ state, emit, session, flash }) {
           <input readOnly value={link} aria-label="Invite link" onFocus={(e) => e.target.select()} />
           <button className="primary" onClick={copy}>Copy link</button>
         </div>
-        <p className="muted">{state.config.poolSize} players, {fmt(state.config.budget)} per team, {state.config.timerSeconds}-second timer. Squads hold up to {state.config.squadMax}. The best XI wins.</p>
+        <p className="muted">{fmt(state.config.budget)} per team, {state.config.timerSeconds}-second timer. Build a squad of {state.config.squadMax}: up to {state.config.indianMax} Indian and {state.config.overseasMax} overseas. Then pick your playing XI with at most {state.config.xiOverseas} overseas.</p>
       </section>
 
       <section className="box">

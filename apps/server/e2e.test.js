@@ -61,7 +61,13 @@ test('full multiplayer flow', { timeout: 30000 }, async () => {
     const doneP = until(host, s => s.status === 'finished');
     await send(host, 'end');
     const done = await doneP;
-    assert.equal(done.summary.teams[0].name, 'Beta');
+    assert.equal(done.summary.complete, false);
+    const bought = done.teams.find(t => t.name === 'Beta').squad;
+    assert.ok((await send(bob2, 'set_xi', { ids: [] })).error, 'XI must be complete');
+    assert.ok((await send(bob2, 'set_xi', { ids: bought.map(p => p.id) })).ok);
+    const rankedP = until(host, s => s.summary?.complete);
+    assert.ok((await send(host, 'auto_xi')).ok);
+    assert.equal((await rankedP).summary.teams[0].name, 'Beta');
 
     const lobbyP = until(host, s => s.status === 'lobby');
     await send(host, 'rematch');

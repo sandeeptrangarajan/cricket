@@ -13,7 +13,7 @@ const PHOTO_DIR = path.join(__dirname, '../web/public/players');
 const PHOTOS = fs.existsSync(PHOTO_DIR) ? fs.readdirSync(PHOTO_DIR) : [];
 const PLAYERS = require('../../seed/players.json').map(p => {
   const file = PHOTOS.find(f => /\.(jpe?g|png|webp)$/i.test(f) && f.replace(/\.[^.]+$/, '').toLowerCase() === p.id);
-  return file ? { ...p, image: `/players/${encodeURIComponent(file)}` } : p;
+  return { ...p, overseas: p.country !== 'India', ...(file && { image: `/players/${encodeURIComponent(file)}` }) };
 });
 
 const PORT = process.env.PORT || 4000;
@@ -21,7 +21,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'dev-only-change-me';
 // The server also serves the built web app, so CORS only matters in local dev.
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
 const BREAK_MS = Number(process.env.BREAK_MS ?? 3000);
-const POOLS = { quick: 30, standard: 60, large: 120, ipl: PLAYERS.filter(p => p.ipl).length, full: PLAYERS.length };
+const SQUAD = { size: 18, indian: 13, overseas: 5 };
 const COLOURS = ['#e0334c', '#f28c18', '#f2c12e', '#1fa86b', '#14a6b8', '#2f6fed', '#8652d9', '#d94a9c'];
 const BOT_NAMES = ['Harbour Hawks', 'Desert Comets', 'Monsoon Kings', 'Summit Rhinos', 'Delta Sharks',
   'Ember Foxes', 'Northern Owls', 'Coastal Cobras', 'Granite Bulls', 'Velvet Panthers'];
@@ -54,19 +54,19 @@ app.post('/api/session', (req, res) => {
 app.get('/api/players', (_, res) => res.json(PLAYERS));
 
 // Best players go first in every pool, shuffled within each tier.
-// Short games draw from the stronger players; "ipl" uses only IPL squad members.
-function buildQueue(pool) {
-  const size = POOLS[pool];
-  const from = pool === 'ipl' ? PLAYERS.filter(p => p.ipl)
-    : [...PLAYERS].sort((a, b) => b.rating - a.rating).slice(0, pool === 'full' ? PLAYERS.length : size * 4);
+// The player list is sized to the number of teams: enough Indian and overseas
+// players for every squad plus spares. Stronger players are likelier to appear.
+function buildQueue(teams) {
   const mix = (a) => a.map(v => [crypto.randomInt(1e9), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
-  const chosen = mix(from).slice(0, size);
+  const draw = (overseas, count) => PLAYERS.filter(p => p.overseas === overseas)
+    .map(p => [p.rating + crypto.randomInt(25), p]).sort((a, b) => b[0] - a[0]).slice(0, count).map(x => x[1]);
+  const chosen = [...draw(false, Math.ceil(teams * SQUAD.indian * 1.25)), ...draw(true, Math.ceil(teams * SQUAD.overseas * 1.6))];
   return [chosen.filter(p => p.rating >= 85), chosen.filter(p => p.rating < 85)].flatMap(mix).map(p => ({ ...p }));
 }
 
 function makeState(cfg) {
-  return E.createAuctionState({ ...cfg, minTeams: 2, squadMin: 11, squadMax: 18,
-    players: buildQueue(cfg.pool) });
+  return E.createAuctionState({ ...cfg, minTeams: 2, squadMin: SQUAD.size, squadMax: SQUAD.size,
+    overseasMax: SQUAD.overseas, domesticMax: SQUAD.indian });
 }
 
 app.post('/api/rooms', auth, (req, res) => {
@@ -81,11 +81,10 @@ app.post('/api/rooms', auth, (req, res) => {
       timerSeconds: clamp(b.timerSeconds, 1, 60, 6),
       increment: clamp(b.increment, 0.1, 5, 0.25),
       maxTeams: Math.round(clamp(b.maxTeams, 2, 10, 8)),
-      pool: POOLS[b.pool] ? b.pool : 'quick',
     };
     rooms.set(code, { code, cfg, hostId: req.user.id, isPublic: b.isPublic !== false, approval: !!b.approval,
       state: makeState(cfg), participants: new Map(), bots: new Map(), banned: new Set(), chat: [],
-      lastResult: null, secondRound: false, tick: null, idleSince: Date.now() });
+      lastResult: null, secondRound: false, xi: new Map(), tick: null, idleSince: Date.now() });
     res.json({ code });
   } catch (e) { res.status(400).json({ error: e.message, code: e.code }); }
 });
@@ -108,7 +107,7 @@ function view(r, viewerId) {
   return {
     code: r.code, name: s.name, status: s.status, isHost: r.hostId === viewerId, approval: r.approval,
     config: { budget: s.budget, timerSeconds: s.timerSeconds, increment: s.increment, maxTeams: s.maxTeams,
-      squadMin: s.squadMin, squadMax: s.squadMax, overseasMax: s.overseasMax, pool: r.cfg.pool, poolSize: POOLS[r.cfg.pool] },
+      squadMax: s.squadMax, overseasMax: s.overseasMax, indianMax: s.domesticMax, xiOverseas: E.XI_OVERSEAS },
     teams: Object.values(s.teams).map(t => ({ id: t.id, name: t.name, colour: t.colour, purse: t.purse,
       squad: t.squad, isMine: t.ownerId === viewerId, isBot: r.bots.has(t.id),
       online: r.bots.has(t.id) || !!r.participants.get(t.ownerId)?.online })),
@@ -116,7 +115,7 @@ function view(r, viewerId) {
     current: c && { player: c.player, base: c.base, bid: c.bid, bidderId: c.bidderId, opensAt: c.opensAt,
       endsAt: c.endsAt, remainingMs: c.remainingMs, bids: c.bids.slice(-6) },
     queueLength: s.queue.length, secondRound: r.secondRound, lastResult: r.lastResult,
-    summary: s.status === 'finished' ? E.summary(s) : null,
+    summary: s.status === 'finished' ? E.summary(s, r.xi) : null,
     chat: r.chat.slice(-60), serverTime: Date.now(),
   };
 }
@@ -134,6 +133,8 @@ const broadcast = (r) => socketsIn(r.code).forEach(s => s.emit('state', view(r, 
 
 function finish(r) {
   E.finish(r.state);
+  // Computer teams choose their XI straight away.
+  for (const id of r.bots.keys()) if (r.state.teams[id]) r.xi.set(id, E.scoreSquad(r.state.teams[id].squad).xi);
   clearInterval(r.tick); r.tick = null;
 }
 
@@ -160,10 +161,10 @@ function planBots(r) {
     const t = r.state.teams[id];
     if (!t) continue;
     if (bot.lot !== c.player.id) {
-      const perSlot = t.purse / Math.max(1, r.state.squadMin - t.squad.length);
+      const perSlot = t.purse / Math.max(1, r.state.squadMax - t.squad.length);
       const quality = Math.pow(Math.max(0, c.player.rating - 60) / 30, 1.6);
       bot.lot = c.player.id;
-      bot.limit = Math.min(t.purse, Math.max(c.base * (0.7 + Math.random()), perSlot * quality * (0.8 + Math.random() * 1.4)));
+      bot.limit = Math.min(t.purse, Math.max(c.base * (1 + Math.random()), perSlot * quality * (0.8 + Math.random() * 1.4)));
       bot.at = 0;
     }
     const min = c.bidderId ? c.bid + r.state.increment : c.base;
@@ -280,6 +281,7 @@ io.on('connection', (socket) => {
 
   on('start', (r) => {
     if (r.state.status !== 'lobby') err('STATE', 'The auction has already started');
+    r.state.queue = buildQueue(Object.keys(r.state.teams).length);
     E.startAuction(r.state);
     Object.assign(r.state.current, { opensAt: Date.now() + BREAK_MS, endsAt: Date.now() + BREAK_MS + r.state.timerSeconds * 1000 });
     startTick(r);
@@ -311,9 +313,25 @@ io.on('connection', (socket) => {
     if (r.state.status !== 'finished') err('STATE', 'Finish this auction first');
     const old = Object.values(r.state.teams);
     r.state = makeState(r.cfg);
-    r.lastResult = null; r.secondRound = false;
+    r.lastResult = null; r.secondRound = false; r.xi = new Map();
     r.bots.forEach((_, id) => r.bots.set(id, {}));
     old.forEach(t => addTeam(r, t.id, t.name, t.ownerId, t.colour));
+  }, { host: true });
+
+  const needXI = (r) => {
+    if (r.state.status !== 'finished') err('STATE', 'Finish the auction first');
+    if (Object.keys(r.state.teams).every(id => r.xi.has(id))) err('LOCKED', 'Results are already in');
+  };
+  on('set_xi', (r, { ids }) => {
+    needXI(r);
+    const team = Object.values(r.state.teams).find(t => t.ownerId === uid);
+    if (!team) err('NO_TEAM', 'You do not have a team in this room');
+    E.checkXI(team.squad, ids);
+    r.xi.set(team.id, ids);
+  });
+  on('auto_xi', (r) => {
+    needXI(r);
+    for (const t of Object.values(r.state.teams)) if (!r.xi.has(t.id)) r.xi.set(t.id, E.scoreSquad(t.squad).xi);
   }, { host: true });
 
   on('chat', (r, { text }) => {

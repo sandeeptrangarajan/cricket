@@ -15,11 +15,13 @@ export function Crest({ team, size = 40 }) {
   );
 }
 
+export const isOverseas = (p) => p.country !== 'India';
+
 export function PlayerCard({ player, price, inXI }) {
   return (
     <figure className={`pcard ${inXI === false ? 'bench' : ''}`}>
       <Portrait player={player} />
-      <span className="rating" title="Game points (not a real statistic)">{player.rating} pts</span>
+      {isOverseas(player) && <span className="tag">Overseas</span>}
       <figcaption>
         <b>{player.name}</b>
         <span>{player.role}</span>

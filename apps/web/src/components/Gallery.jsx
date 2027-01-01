@@ -29,7 +29,7 @@ export default function Gallery({ onClose }) {
         <h2>Player pool</h2>
         <button onClick={onClose}>Close</button>
       </div>
-      <p className="muted">Names, countries and roles are from the 2026 T20 World Cup and IPL 2027 squad lists. Points and base prices are game values, not real statistics.</p>
+      <p className="muted">Names, countries and roles are from the 2026 T20 World Cup and IPL 2027 squad lists. Base prices are game values.</p>
       <div className="chips">{ROLES.map(r => <button key={r} className={r === role ? 'on' : ''} onClick={() => setRole(r)}>{r}</button>)}</div>
       <div className="filters">
         <input aria-label="Search by name" placeholder="Search by name" value={query} onChange={(e) => setQuery(e.target.value)} />

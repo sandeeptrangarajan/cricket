@@ -116,3 +116,19 @@ test('squad score counts at most 4 overseas players in the XI', () => {
   const squad = Array.from({ length: 8 }, (_, i) => ({ id: 'o' + i, rating: 90, overseas: true, role: 'Batter' }));
   assert.equal(E.scoreSquad(squad).xi.length, 4);
 });
+
+test('squad allows at most 13 Indians and 5 overseas', () => {
+  const s = E.createAuctionState({ name: 't', budget: 100, squadMin: 1, overseasMax: 5, domesticMax: 13,
+    players: [{ id: 'x', basePrice: 1, overseas: false }] });
+  E.addTeam(s, { id: 'a', name: 'A', ownerId: '1' }); E.addTeam(s, { id: 'b', name: 'B', ownerId: '2' });
+  s.teams.a.squad = Array.from({ length: 13 }, () => ({ overseas: false }));
+  E.startAuction(s, 0);
+  assert.throws(() => E.placeBid(s, { teamId: 'a', amount: 1 }, 0), { code: 'INDIAN_LIMIT' });
+});
+
+test('playing XI needs 11 with no more than 4 overseas', () => {
+  const squad = Array.from({ length: 18 }, (_, i) => ({ id: 'p' + i, rating: 70, overseas: i < 5, role: 'Batter' }));
+  assert.throws(() => E.checkXI(squad, squad.slice(0, 11).map(p => p.id)), { code: 'XI_OVERSEAS' });
+  assert.throws(() => E.checkXI(squad, squad.slice(5, 15).map(p => p.id)), { code: 'XI_SIZE' });
+  assert.equal(E.checkXI(squad, squad.slice(1, 12).map(p => p.id)).xi.length, 11);
+});

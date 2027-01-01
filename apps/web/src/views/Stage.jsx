@@ -25,7 +25,11 @@ export default function Stage({ state, emit, offset, play }) {
 
   const step = state.config.increment;
   const min = cur.bidderId ? cur.bid + step : cur.base;
+  const overseas = me ? me.squad.filter(p => p.overseas).length : 0;
+  const indians = me ? me.squad.length - overseas : 0;
   const blocked = !me ? '' : me.squad.length >= state.config.squadMax ? 'Your squad is full'
+    : cur.player.overseas && overseas >= state.config.overseasMax ? `You already have ${overseas} overseas players`
+    : !cur.player.overseas && indians >= state.config.indianMax ? `You already have ${indians} Indian players`
     : min > me.purse ? 'Not enough purse for this bid' : leader?.isMine ? 'You are leading' : '';
   const canBid = me && !paused && breakLeft <= 0 && !blocked;
   const bid = (amount) => emit('bid', { amount: Math.round(amount * 100) / 100 });
@@ -38,10 +42,9 @@ export default function Stage({ state, emit, offset, play }) {
       <div className="stage">
         <section className="box action">
           <h2 className="pname">{cur.player.name}</h2>
-          <p className="muted">{cur.player.role}, {cur.player.country}{cur.player.ipl ? `, IPL: ${cur.player.ipl}` : ''}</p>
+          <p className="muted">{cur.player.role}, {cur.player.country}{cur.player.overseas ? ' (overseas)' : ''}{cur.player.ipl ? `, IPL: ${cur.player.ipl}` : ''}</p>
           <div className="lot" key={cur.player.id}>
             <Portrait player={cur.player} />
-            <span className="rating" title="Game points (not a real statistic)">{cur.player.rating} pts</span>
           </div>
 
           <div className="price">
@@ -59,7 +62,8 @@ export default function Stage({ state, emit, offset, play }) {
             <div className="bids">
               <button className="bidmain" disabled={!canBid} onClick={() => bid(min)}>Bid {fmt(min)}</button>
               <button disabled={!canBid || min + step * 3 > me.purse} onClick={() => bid(min + step * 3)}>Jump to {fmt(min + step * 3)}</button>
-              <p className="muted">{blocked || `You have ${fmt(me.purse)}, squad size ${me.squad.length}.`}</p>
+              <p className="quota">Squad {me.squad.length}/{state.config.squadMax}, Indian {indians}/{state.config.indianMax}, overseas {overseas}/{state.config.overseasMax}</p>
+              <p className="muted">{blocked || `You have ${fmt(me.purse)}.`}</p>
             </div>
           ) : <p className="muted">You're watching this auction.</p>}
 
@@ -82,7 +86,7 @@ export default function Stage({ state, emit, offset, play }) {
                 <li key={t.id} className={t.id === cur.bidderId ? 'leading' : ''}>
                   <button className="teamrow" aria-expanded={open === t.id} onClick={() => setOpen(open === t.id ? null : t.id)}>
                     <Crest team={t} size={34} />
-                    <span><b>{t.name}</b><small>{t.squad.length} {t.squad.length === 1 ? 'player' : 'players'}{t.online ? '' : ', away'}</small></span>
+                    <span><b>{t.name}</b><small>{t.squad.length}/{state.config.squadMax}, overseas {t.squad.filter(p => p.overseas).length}/{state.config.overseasMax}{t.online ? '' : ', away'}</small></span>
                     <em>{fmt(t.purse)}</em>
                   </button>
                   <div className="meter"><i style={{ width: `${(t.purse / state.config.budget) * 100}%`, background: t.colour }} /></div>

@@ -5,11 +5,10 @@ import Gallery from '../components/Gallery.jsx';
 
 export default function Home({ session, invite, signIn, onEnter }) {
   const [name, setName] = useState(session?.user.username || '');
-  const [form, setForm] = useState({ pool: 'quick', budget: 100, timerSeconds: 6, increment: 0.25, maxTeams: 8, isPublic: true, approval: false });
+  const [form, setForm] = useState({ budget: 100, timerSeconds: 6, increment: 0.25, maxTeams: 8, isPublic: true, approval: false });
   const [joinCode, setJoinCode] = useState(invite || '');
   const [rooms, setRooms] = useState([]);
   const [stars, setStars] = useState([]);
-  const [count, setCount] = useState({ full: '', ipl: '' });
   const [gallery, setGallery] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -18,7 +17,7 @@ export default function Home({ session, invite, signIn, onEnter }) {
   useEffect(() => {
     const load = () => api('/api/rooms').then(setRooms).catch(() => {});
     load(); const t = setInterval(load, 8000);
-    api('/api/players').then(p => { setCount({ full: p.length, ipl: p.filter(x => x.ipl).length }); setStars([...p].sort((a, b) => b.rating - a.rating)
+    api('/api/players').then(p => { setStars([...p].sort((a, b) => b.rating - a.rating)
       .filter((x, i, a) => a.findIndex(y => y.role === x.role) === i).slice(0, 3)); }).catch(() => {});
     return () => clearInterval(t);
   }, []);
@@ -44,7 +43,7 @@ export default function Home({ session, invite, signIn, onEnter }) {
     <main className="home">
       <section className="hero">
         <h1>Global T20 Auction</h1>
-        <p>Bid against your friends for {count.full} international and IPL cricketers. The strongest XI wins the night.</p>
+        <p>Bid against your friends for international and IPL cricketers. Build a squad of 18, pick your XI, beat the table.</p>
         <div className="fan">{stars.map(p => <PlayerCard key={p.id} player={p} />)}</div>
         <button className="ghost" onClick={() => setGallery(true)}>See all players</button>
       </section>
@@ -73,14 +72,6 @@ export default function Home({ session, invite, signIn, onEnter }) {
         <h2>Host a new auction</h2>
         <form onSubmit={(e) => { e.preventDefault(); create(); }}>
           <div className="fields">
-            <label>Length
-              <select value={form.pool} onChange={set('pool')}>
-                <option value="quick">Quick, 30 players</option>
-                <option value="standard">Standard, 60 players</option>
-                <option value="large">Large, 120 players</option>
-                <option value="ipl">IPL squads, {count.ipl} players</option>
-                <option value="full">Everyone, {count.full} players</option>
-              </select></label>
             <label>Purse per team (₹ Cr)
               <input type="number" min={50} max={120} value={form.budget} onChange={set('budget')} /></label>
             <label>Bidding timer
