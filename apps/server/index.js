@@ -51,7 +51,9 @@ app.post('/api/session', (req, res) => {
   res.json({ token: jwt.sign(user, JWT_SECRET, { expiresIn: '7d' }), user });
 });
 
-app.get('/api/players', (_, res) => res.json(PLAYERS));
+// Ratings stay on the server: players never receive them.
+const pub = ({ rating, ...player }) => player;
+app.get('/api/players', (_, res) => res.json(PLAYERS.map(pub)));
 
 // Best players go first in every pool, shuffled within each tier.
 // The list is sized to the number of teams: enough Indian and overseas players for
@@ -115,13 +117,18 @@ function view(r, viewerId) {
     config: { budget: s.budget, timerSeconds: s.timerSeconds, increment: s.increment, maxTeams: s.maxTeams,
       squadMax: s.squadMax, overseasMax: s.overseasMax, indianMax: s.domesticMax, xiOverseas: E.XI_OVERSEAS },
     teams: Object.values(s.teams).map(t => ({ id: t.id, name: t.name, colour: t.colour, purse: t.purse,
-      squad: t.squad, isMine: t.ownerId === viewerId, isBot: r.bots.has(t.id),
+      squad: t.squad.map(pub), isMine: t.ownerId === viewerId, isBot: r.bots.has(t.id),
       online: r.bots.has(t.id) || !!r.participants.get(t.ownerId)?.online })),
     participants: [...r.participants.values()].map(p => ({ id: p.id, username: p.username, approved: p.approved, online: p.online })),
-    current: c && { player: c.player, base: c.base, bid: c.bid, bidderId: c.bidderId, opensAt: c.opensAt,
+    current: c && { player: pub(c.player), base: c.base, bid: c.bid, bidderId: c.bidderId, opensAt: c.opensAt,
       endsAt: c.endsAt, remainingMs: c.remainingMs, bids: c.bids.slice(-6) },
-    queueLength: s.queue.length, secondRound: r.secondRound, lastResult: r.lastResult,
-    summary: s.status === 'finished' ? E.summary(s, r.xi) : null,
+    queueLength: s.queue.length, secondRound: r.secondRound, lastResult: r.lastResult && { ...r.lastResult, player: pub(r.lastResult.player) },
+    // Rankings and scores go to the host only.
+    summary: s.status === 'finished' && r.hostId === viewerId ? E.summary(s, r.xi) : null,
+    xi: s.status === 'finished' ? {
+      mine: r.xi.get(Object.values(s.teams).find(t => t.ownerId === viewerId)?.id) || [],
+      waiting: Object.values(s.teams).filter(t => !r.xi.has(t.id)).map(t => t.name),
+    } : null,
     chat: r.chat.slice(-60), serverTime: Date.now(),
   };
 }

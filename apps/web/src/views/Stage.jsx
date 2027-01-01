@@ -42,7 +42,7 @@ export default function Stage({ state, emit, offset, play }) {
       <div className="stage">
         <section className="box action">
           <h2 className="pname">{cur.player.name}</h2>
-          <p className="muted">{cur.player.role}, {cur.player.country}{cur.player.overseas ? ' (overseas)' : ''}{cur.player.ipl ? `, IPL: ${cur.player.ipl}` : ''}</p>
+          <p className="muted">{cur.player.role}, {cur.player.country}{cur.player.overseas ? ' (overseas)' : ''}</p>
           <div className="lot" key={cur.player.id}>
             <Portrait player={cur.player} />
           </div>

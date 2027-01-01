@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { api } from '../api.js';
+import { api, shuffle } from '../api.js';
 import { PlayerCard } from '../components/bits.jsx';
 import Gallery from '../components/Gallery.jsx';
 
@@ -17,8 +17,7 @@ export default function Home({ session, invite, signIn, onEnter }) {
   useEffect(() => {
     const load = () => api('/api/rooms').then(setRooms).catch(() => {});
     load(); const t = setInterval(load, 8000);
-    api('/api/players').then(p => { setStars([...p].sort((a, b) => b.rating - a.rating)
-      .filter((x, i, a) => a.findIndex(y => y.role === x.role) === i).slice(0, 3)); }).catch(() => {});
+    api('/api/players').then(p => setStars(shuffle(p).slice(0, 3))).catch(() => {});
     return () => clearInterval(t);
   }, []);
 

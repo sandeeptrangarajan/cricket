@@ -7,7 +7,7 @@ invite link, everyone bids live, and the strongest XI wins.
 1. Enter your name, create a room and share the invite link (add computer teams if you like).
 2. Each player creates a team and the host starts the auction.
 3. Build a squad of 18: up to 13 Indian and 5 overseas players.
-4. Pick your playing XI (at most 4 overseas). The highest team score wins; the score uses
+4. Pick your playing XI (at most 4 overseas). Only the host sees the final rankings; the score uses
    hidden game ratings plus bonuses for a wicketkeeper and five bowling options.
 
 ## Run locally

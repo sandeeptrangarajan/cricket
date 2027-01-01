@@ -145,3 +145,6 @@ button.link { background: none; border: none; color: var(--soft); font-weight: 4
 .pick[aria-pressed='true'] { border-color: var(--field); background: #14503f; }
 .pickbar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; background: var(--box); padding: .8rem 0 0; margin-top: .6rem; }
 .benchhead { margin-top: 1rem; }
+
+.ranking { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.standing em { white-space: nowrap; font-size: 1.4rem; }

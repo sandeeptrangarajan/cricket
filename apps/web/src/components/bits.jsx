@@ -25,7 +25,7 @@ export function PlayerCard({ player, price, inXI }) {
       <figcaption>
         <b>{player.name}</b>
         <span>{player.role}</span>
-        <span>{player.country}{player.ipl ? `, ${player.ipl}` : ''}</span>
+        <span>{player.country}</span>
         <strong>{price != null ? fmt(price) : `Base ${fmt(player.basePrice)}`}</strong>
       </figcaption>
     </figure>
