@@ -1,0 +1,1158 @@
+[
+ {
+  "id": "p01",
+  "name": "Rory Rangihau",
+  "country": "New Zealand",
+  "role": "Spin bowler",
+  "overseas": true,
+  "basePrice": 2,
+  "rating": 96,
+  "stats": {
+   "matches": 89,
+   "wickets": 128,
+   "economy": 7.4
+  }
+ },
+ {
+  "id": "p02",
+  "name": "Arjun Suvarnan",
+  "country": "India",
+  "role": "Batter",
+  "overseas": false,
+  "basePrice": 0.5,
+  "rating": 68,
+  "stats": {
+   "matches": 108,
+   "runs": 2065,
+   "strikeRate": 128
+  }
+ },
+ {
+  "id": "p03",
+  "name": "Pathum Senavira",
+  "country": "Sri Lanka",
+  "role": "Fast bowler",
+  "overseas": true,
+  "basePrice": 1,
+  "rating": 76,
+  "stats": {
+   "matches": 90,
+   "wickets": 90,
+   "economy": 8.8
+  }
+ },
+ {
+  "id": "p04",
+  "name": "Harry Ambrose",
+  "country": "England",
+  "role": "All-rounder",
+  "overseas": true,
+  "basePrice": 1.5,
+  "rating": 87,
+  "stats": {
+   "matches": 58,
+   "runs": 1794,
+   "strikeRate": 149,
+   "wickets": 71,
+   "economy": 7.6
+  }
+ },
+ {
+  "id": "p05",
+  "name": "Ruan Mokwena",
+  "country": "South Africa",
+  "role": "Fast bowler",
+  "overseas": true,
+  "basePrice": 0.5,
+  "rating": 67,
+  "stats": {
+   "matches": 115,
+   "wickets": 98,
+   "economy": 9.4
+  }
+ },
+ {
+  "id": "p06",
+  "name": "Reece Coldwell",
+  "country": "England",
+  "role": "Batter",
+  "overseas": true,
+  "basePrice": 1.5,
+  "rating": 87,
+  "stats": {
+   "matches": 78,
+   "runs": 2236,
+   "strikeRate": 149
+  }
+ },
+ {
+  "id": "p07",
+  "name": "Ibrahim Sherzoi",
+  "country": "Afghanistan",
+  "role": "Batter",
+  "overseas": true,
+  "basePrice": 0.5,
+  "rating": 67,
+  "stats": {
+   "matches": 48,
+   "runs": 836,
+   "strikeRate": 137
+  }
+ },
+ {
+  "id": "p08",
+  "name": "Pranav Ilango",
+  "country": "India",
+  "role": "All-rounder",
+  "overseas": false,
+  "basePrice": 1.5,
+  "rating": 84,
+  "stats": {
+   "matches": 96,
+   "runs": 2567,
+   "strikeRate": 155,
+   "wickets": 106,
+   "economy": 8.1
+  }
+ },
+ {
+  "id": "p09",
+  "name": "Manav Chettur",
+  "country": "India",
+  "role": "Spin bowler",
+  "overseas": false,
+  "basePrice": 1.5,
+  "rating": 89,
+  "stats": {
+   "matches": 123,
+   "wickets": 150,
+   "economy": 7.4
+  }
+ },
+ {
+  "id": "p10",
+  "name": "Vihaan Chettur",
+  "country": "India",
+  "role": "Spin bowler",
+  "overseas": false,
+  "basePrice": 0.5,
+  "rating": 64,
+  "stats": {
+   "matches": 74,
+   "wickets": 56,
+   "economy": 9.4
+  }
+ },
+ {
+  "id": "p11",
+  "name": "Flynn Dunmarr",
+  "country": "Australia",
+  "role": "Fast bowler",
+  "overseas": true,
+  "basePrice": 2,
+  "rating": 90,
+  "stats": {
+   "matches": 153,
+   "wickets": 195,
+   "economy": 7.7
+  }
+ },
+ {
+  "id": "p12",
+  "name": "Nikhil Ilango",
+  "country": "India",
+  "role": "Spin bowler",
+  "overseas": false,
+  "basePrice": 0.5,
+  "rating": 69,
+  "stats": {
+   "matches": 17,
+   "wickets": 16,
+   "economy": 9
+  }
+ },
+ {
+  "id": "p13",
+  "name": "Wian Dlamoyo",
+  "country": "South Africa",
+  "role": "Fast bowler",
+  "overseas": true,
+  "basePrice": 1.5,
+  "rating": 86,
+  "stats": {
+   "matches": 102,
+   "wickets": 121,
+   "economy": 7.9
+  }
+ },
+ {
+  "id": "p14",
+  "name": "Aditya Nandivar",
+  "country": "India",
+  "role": "Wicketkeeper",
+  "overseas": false,
+  "basePrice": 0.5,
+  "rating": 67,
+  "stats": {
+   "matches": 56,
+   "runs": 904,
+   "strikeRate": 139
+  }
+ },
+ {
+  "id": "p15",
+  "name": "Rohan Ilango",
+  "country": "India",
+  "role": "All-rounder",
+  "overseas": false,
+  "basePrice": 1.5,
+  "rating": 84,
+  "stats": {
+   "matches": 90,
+   "runs": 2566,
+   "strikeRate": 149,
+   "wickets": 109,
+   "economy": 8.2
+  }
+ },
+ {
+  "id": "p16",
+  "name": "Ollie Ambrose",
+  "country": "England",
+  "role": "Wicketkeeper",
+  "overseas": true,
+  "basePrice": 1,
+  "rating": 73,
+  "stats": {
+   "matches": 58,
+   "runs": 1229,
+   "strikeRate": 134
+  }
+ },
+ {
+  "id": "p17",
+  "name": "Surya Kolluru",
+  "country": "India",
+  "role": "All-rounder",
+  "overseas": false,
+  "basePrice": 1.5,
+  "rating": 85,
+  "stats": {
+   "matches": 132,
+   "runs": 3675,
+   "strikeRate": 153,
+   "wickets": 169,
+   "economy": 7.8
+  }
+ },
+ {
+  "id": "p18",
+  "name": "Karthik Malhan",
+  "country": "India",
+  "role": "All-rounder",
+  "overseas": false,
+  "basePrice": 1.5,
+  "rating": 82,
+  "stats": {
+   "matches": 150,
+   "runs": 4038,
+   "strikeRate": 144,
+   "wickets": 182,
+   "economy": 8.2
+  }
+ },
+ {
+  "id": "p19",
+  "name": "Aditya Chettur",
+  "country": "India",
+  "role": "Batter",
+  "overseas": false,
+  "basePrice": 0.5,
+  "rating": 71,
+  "stats": {
+   "matches": 103,
+   "runs": 1982,
+   "strikeRate": 130
+  }
+ },
+ {
+  "id": "p20",
+  "name": "Blair Kirkbride",
+  "country": "New Zealand",
+  "role": "Fast bowler",
+  "overseas": true,
+  "basePrice": 0.5,
+  "rating": 69,
+  "stats": {
+   "matches": 70,
+   "wickets": 66,
+   "economy": 9
+  }
+ },
+ {
+  "id": "p21",
+  "name": "Lachlan Kessler",
+  "country": "Australia",
+  "role": "Batter",
+  "overseas": true,
+  "basePrice": 2,
+  "rating": 95,
+  "stats": {
+   "matches": 50,
+   "runs": 1753,
+   "strikeRate": 160
+  }
+ },
+ {
+  "id": "p22",
+  "name": "Finn Penwarden",
+  "country": "New Zealand",
+  "role": "All-rounder",
+  "overseas": true,
+  "basePrice": 0.5,
+  "rating": 69,
+  "stats": {
+   "matches": 116,
+   "runs": 2415,
+   "strikeRate": 130,
+   "wickets": 110,
+   "economy": 9.3
+  }
+ },
+ {
+  "id": "p23",
+  "name": "Cooper Harrowgate",
+  "country": "Australia",
+  "role": "Batter",
+  "overseas": true,
+  "basePrice": 0.5,
+  "rating": 70,
+  "stats": {
+   "matches": 115,
+   "runs": 2209,
+   "strikeRate": 134
+  }
+ },
+ {
+  "id": "p24",
+  "name": "Rohan Ravendra",
+  "country": "India",
+  "role": "Batter",
+  "overseas": false,
+  "basePrice": 0.5,
+  "rating": 71,
+  "stats": {
+   "matches": 32,
+   "runs": 614,
+   "strikeRate": 132
+  }
+ },
+ {
+  "id": "p25",
+  "name": "Ishaan Nandivar",
+  "country": "India",
+  "role": "All-rounder",
+  "overseas": false,
+  "basePrice": 1.5,
+  "rating": 85,
+  "stats": {
+   "matches": 124,
+   "runs": 3688,
+   "strikeRate": 155,
+   "wickets": 153,
+   "economy": 7.7
+  }
+ },
+ {
+  "id": "p26",
+  "name": "Karthik Suvarnan",
+  "country": "India",
+  "role": "Spin bowler",
+  "overseas": false,
+  "basePrice": 0.5,
+  "rating": 69,
+  "stats": {
+   "matches": 82,
+   "wickets": 65,
+   "economy": 9.1
+  }
+ },
+ {
+  "id": "p27",
+  "name": "Vihaan Kolluru",
+  "country": "India",
+  "role": "Batter",
+  "overseas": false,
+  "basePrice": 0.5,
+  "rating": 64,
+  "stats": {
+   "matches": 82,
+   "runs": 1266,
+   "strikeRate": 125
+  }
+ },
+ {
+  "id": "p28",
+  "name": "Ishaan Malhan",
+  "country": "India",
+  "role": "Fast bowler",
+  "overseas": false,
+  "basePrice": 1.5,
+  "rating": 83,
+  "stats": {
+   "matches": 132,
+   "wickets": 156,
+   "economy": 8.2
+  }
+ },
+ {
+  "id": "p29",
+  "name": "Wian Kruissen",
+  "country": "South Africa",
+  "role": "All-rounder",
+  "overseas": true,
+  "basePrice": 1.5,
+  "rating": 84,
+  "stats": {
+   "matches": 58,
+   "runs": 1589,
+   "strikeRate": 158,
+   "wickets": 67,
+   "economy": 7.9
+  }
+ },
+ {
+  "id": "p30",
+  "name": "Vihaan Ilango",
+  "country": "India",
+  "role": "All-rounder",
+  "overseas": false,
+  "basePrice": 1,
+  "rating": 75,
+  "stats": {
+   "matches": 35,
+   "runs": 780,
+   "strikeRate": 137,
+   "wickets": 33,
+   "economy": 8.7
+  }
+ },
+ {
+  "id": "p31",
+  "name": "Ibrahim Kamawal",
+  "country": "Afghanistan",
+  "role": "Wicketkeeper",
+  "overseas": true,
+  "basePrice": 2,
+  "rating": 95,
+  "stats": {
+   "matches": 136,
+   "runs": 4918,
+   "strikeRate": 165
+  }
+ },
+ {
+  "id": "p32",
+  "name": "Delroy Marchmont",
+  "country": "West Indies",
+  "role": "Batter",
+  "overseas": true,
+  "basePrice": 1,
+  "rating": 80,
+  "stats": {
+   "matches": 110,
+   "runs": 2950,
+   "strikeRate": 153
+  }
+ },
+ {
+  "id": "p33",
+  "name": "Nikhil Bhargan",
+  "country": "India",
+  "role": "Batter",
+  "overseas": false,
+  "basePrice": 1.5,
+  "rating": 82,
+  "stats": {
+   "matches": 96,
+   "runs": 2792,
+   "strikeRate": 155
+  }
+ },
+ {
+  "id": "p34",
+  "name": "Surya Velmore",
+  "country": "India",
+  "role": "Wicketkeeper",
+  "overseas": false,
+  "basePrice": 1.5,
+  "rating": 84,
+  "stats": {
+   "matches": 32,
+   "runs": 882,
+   "strikeRate": 151
+  }
+ },
+ {
+  "id": "p35",
+  "name": "Manav Malhan",
+  "country": "India",
+  "role": "Batter",
+  "overseas": false,
+  "basePrice": 1.5,
+  "rating": 82,
+  "stats": {
+   "matches": 105,
+   "runs": 2488,
+   "strikeRate": 146
+  }
+ },
+ {
+  "id": "p36",
+  "name": "Ollie Wrexley",
+  "country": "England",
+  "role": "All-rounder",
+  "overseas": true,
+  "basePrice": 1,
+  "rating": 72,
+  "stats": {
+   "matches": 145,
+   "runs": 3087,
+   "strikeRate": 136,
+   "wickets": 133,
+   "economy": 8.7
+  }
+ },
+ {
+  "id": "p37",
+  "name": "Nikhil Ravendra",
+  "country": "India",
+  "role": "Spin bowler",
+  "overseas": false,
+  "basePrice": 0.5,
+  "rating": 66,
+  "stats": {
+   "matches": 138,
+   "wickets": 104,
+   "economy": 9.6
+  }
+ },
+ {
+  "id": "p38",
+  "name": "Kusal Weeraratne",
+  "country": "Sri Lanka",
+  "role": "Batter",
+  "overseas": true,
+  "basePrice": 1.5,
+  "rating": 84,
+  "stats": {
+   "matches": 16,
+   "runs": 436,
+   "strikeRate": 155
+  }
+ },
+ {
+  "id": "p39",
+  "name": "Kemar Liverpool-Ray",
+  "country": "West Indies",
+  "role": "Batter",
+  "overseas": true,
+  "basePrice": 1,
+  "rating": 72,
+  "stats": {
+   "matches": 44,
+   "runs": 848,
+   "strikeRate": 145
+  }
+ },
+ {
+  "id": "p40",
+  "name": "Jake Harrowgate",
+  "country": "Australia",
+  "role": "Fast bowler",
+  "overseas": true,
+  "basePrice": 1,
+  "rating": 79,
+  "stats": {
+   "matches": 19,
+   "wickets": 19,
+   "economy": 8.4
+  }
+ },
+ {
+  "id": "p41",
+  "name": "Freddie Wrexley",
+  "country": "England",
+  "role": "All-rounder",
+  "overseas": true,
+  "basePrice": 2,
+  "rating": 90,
+  "stats": {
+   "matches": 133,
+   "runs": 3784,
+   "strikeRate": 162,
+   "wickets": 169,
+   "economy": 7.4
+  }
+ },
+ {
+  "id": "p42",
+  "name": "Nuwan Halloluwa",
+  "country": "Sri Lanka",
+  "role": "Batter",
+  "overseas": true,
+  "basePrice": 1.5,
+  "rating": 83,
+  "stats": {
+   "matches": 55,
+   "runs": 1385,
+   "strikeRate": 153
+  }
+ },
+ {
+  "id": "p43",
+  "name": "Flynn Kessler",
+  "country": "Australia",
+  "role": "Spin bowler",
+  "overseas": true,
+  "basePrice": 1.5,
+  "rating": 84,
+  "stats": {
+   "matches": 127,
+   "wickets": 154,
+   "economy": 8
+  }
+ },
+ {
+  "id": "p44",
+  "name": "Dewald Mokwena",
+  "country": "South Africa",
+  "role": "Batter",
+  "overseas": true,
+  "basePrice": 1,
+  "rating": 80,
+  "stats": {
+   "matches": 13,
+   "runs": 357,
+   "strikeRate": 141
+  }
+ },
+ {
+  "id": "p45",
+  "name": "Harry Wrexley",
+  "country": "England",
+  "role": "Batter",
+  "overseas": true,
+  "basePrice": 1.5,
+  "rating": 84,
+  "stats": {
+   "matches": 119,
+   "runs": 3081,
+   "strikeRate": 155
+  }
+ },
+ {
+  "id": "p46",
+  "name": "Ishaan Velmore",
+  "country": "India",
+  "role": "All-rounder",
+  "overseas": false,
+  "basePrice": 1.5,
+  "rating": 86,
+  "stats": {
+   "matches": 85,
+   "runs": 2325,
+   "strikeRate": 154,
+   "wickets": 111,
+   "economy": 7.7
+  }
+ },
+ {
+  "id": "p47",
+  "name": "Mitch Brackwell",
+  "country": "Australia",
+  "role": "Batter",
+  "overseas": true,
+  "basePrice": 1,
+  "rating": 73,
+  "stats": {
+   "matches": 130,
+   "runs": 2712,
+   "strikeRate": 143
+  }
+ },
+ {
+  "id": "p48",
+  "name": "Rohan Kolluru",
+  "country": "India",
+  "role": "Batter",
+  "overseas": false,
+  "basePrice": 1.5,
+  "rating": 84,
+  "stats": {
+   "matches": 132,
+   "runs": 3676,
+   "strikeRate": 155
+  }
+ },
+ {
+  "id": "p49",
+  "name": "Dewald Kruissen",
+  "country": "South Africa",
+  "role": "Fast bowler",
+  "overseas": true,
+  "basePrice": 0.5,
+  "rating": 70,
+  "stats": {
+   "matches": 64,
+   "wickets": 55,
+   "economy": 9.2
+  }
+ },
+ {
+  "id": "p50",
+  "name": "Jaylen Belgrove",
+  "country": "West Indies",
+  "role": "Fast bowler",
+  "overseas": true,
+  "basePrice": 1.5,
+  "rating": 84,
+  "stats": {
+   "matches": 156,
+   "wickets": 190,
+   "economy": 8.1
+  }
+ },
+ {
+  "id": "p51",
+  "name": "Jaylen Fontaine",
+  "country": "West Indies",
+  "role": "Wicketkeeper",
+  "overseas": true,
+  "basePrice": 2,
+  "rating": 95,
+  "stats": {
+   "matches": 99,
+   "runs": 3221,
+   "strikeRate": 162
+  }
+ },
+ {
+  "id": "p52",
+  "name": "Kabir Kolluru",
+  "country": "India",
+  "role": "Fast bowler",
+  "overseas": false,
+  "basePrice": 0.5,
+  "rating": 64,
+  "stats": {
+   "matches": 21,
+   "wickets": 18,
+   "economy": 9.7
+  }
+ },
+ {
+  "id": "p53",
+  "name": "Ishaan Suvarnan",
+  "country": "India",
+  "role": "Batter",
+  "overseas": false,
+  "basePrice": 1,
+  "rating": 80,
+  "stats": {
+   "matches": 132,
+   "runs": 3692,
+   "strikeRate": 141
+  }
+ },
+ {
+  "id": "p54",
+  "name": "Jake Dunmarr",
+  "country": "Australia",
+  "role": "All-rounder",
+  "overseas": true,
+  "basePrice": 0.5,
+  "rating": 63,
+  "stats": {
+   "matches": 47,
+   "runs": 625,
+   "strikeRate": 126,
+   "wickets": 40,
+   "economy": 9.8
+  }
+ },
+ {
+  "id": "p55",
+  "name": "Toby Pemberly",
+  "country": "England",
+  "role": "Spin bowler",
+  "overseas": true,
+  "basePrice": 1,
+  "rating": 73,
+  "stats": {
+   "matches": 32,
+   "wickets": 33,
+   "economy": 8.9
+  }
+ },
+ {
+  "id": "p56",
+  "name": "Surya Chettur",
+  "country": "India",
+  "role": "Fast bowler",
+  "overseas": false,
+  "basePrice": 1,
+  "rating": 73,
+  "stats": {
+   "matches": 31,
+   "wickets": 30,
+   "economy": 8.9
+  }
+ },
+ {
+  "id": "p57",
+  "name": "Karthik Ilango",
+  "country": "India",
+  "role": "Fast bowler",
+  "overseas": false,
+  "basePrice": 1,
+  "rating": 77,
+  "stats": {
+   "matches": 32,
+   "wickets": 33,
+   "economy": 8.5
+  }
+ },
+ {
+  "id": "p58",
+  "name": "Pranav Bhargan",
+  "country": "India",
+  "role": "Fast bowler",
+  "overseas": false,
+  "basePrice": 0.5,
+  "rating": 69,
+  "stats": {
+   "matches": 96,
+   "wickets": 75,
+   "economy": 9.1
+  }
+ },
+ {
+  "id": "p59",
+  "name": "Kabir Tarakesh",
+  "country": "India",
+  "role": "All-rounder",
+  "overseas": false,
+  "basePrice": 1,
+  "rating": 72,
+  "stats": {
+   "matches": 135,
+   "runs": 3097,
+   "strikeRate": 139,
+   "wickets": 121,
+   "economy": 8.9
+  }
+ },
+ {
+  "id": "p60",
+  "name": "Wian Steyler",
+  "country": "South Africa",
+  "role": "Batter",
+  "overseas": true,
+  "basePrice": 1,
+  "rating": 79,
+  "stats": {
+   "matches": 101,
+   "runs": 2736,
+   "strikeRate": 141
+  }
+ },
+ {
+  "id": "p61",
+  "name": "Rohan Nandivar",
+  "country": "India",
+  "role": "Fast bowler",
+  "overseas": false,
+  "basePrice": 2,
+  "rating": 95,
+  "stats": {
+   "matches": 28,
+   "wickets": 42,
+   "economy": 7.1
+  }
+ },
+ {
+  "id": "p62",
+  "name": "Cooper Ashcombe",
+  "country": "Australia",
+  "role": "Wicketkeeper",
+  "overseas": true,
+  "basePrice": 1,
+  "rating": 74,
+  "stats": {
+   "matches": 100,
+   "runs": 2013,
+   "strikeRate": 143
+  }
+ },
+ {
+  "id": "p63",
+  "name": "Sipho Dlamoyo",
+  "country": "South Africa",
+  "role": "Wicketkeeper",
+  "overseas": true,
+  "basePrice": 0.5,
+  "rating": 65,
+  "stats": {
+   "matches": 42,
+   "runs": 727,
+   "strikeRate": 126
+  }
+ },
+ {
+  "id": "p64",
+  "name": "Finn Marlowe",
+  "country": "New Zealand",
+  "role": "Wicketkeeper",
+  "overseas": true,
+  "basePrice": 1,
+  "rating": 81,
+  "stats": {
+   "matches": 146,
+   "runs": 3608,
+   "strikeRate": 144
+  }
+ },
+ {
+  "id": "p65",
+  "name": "Dev Tarakesh",
+  "country": "India",
+  "role": "All-rounder",
+  "overseas": false,
+  "basePrice": 1,
+  "rating": 77,
+  "stats": {
+   "matches": 147,
+   "runs": 3151,
+   "strikeRate": 144,
+   "wickets": 152,
+   "economy": 8.8
+  }
+ },
+ {
+  "id": "p66",
+  "name": "Nikhil Velmore",
+  "country": "India",
+  "role": "Spin bowler",
+  "overseas": false,
+  "basePrice": 0.5,
+  "rating": 68,
+  "stats": {
+   "matches": 139,
+   "wickets": 108,
+   "economy": 9
+  }
+ },
+ {
+  "id": "p67",
+  "name": "Shimron Marchmont",
+  "country": "West Indies",
+  "role": "Batter",
+  "overseas": true,
+  "basePrice": 1.5,
+  "rating": 89,
+  "stats": {
+   "matches": 158,
+   "runs": 4742,
+   "strikeRate": 157
+  }
+ },
+ {
+  "id": "p68",
+  "name": "Surya Tarakesh",
+  "country": "India",
+  "role": "All-rounder",
+  "overseas": false,
+  "basePrice": 1,
+  "rating": 76,
+  "stats": {
+   "matches": 35,
+   "runs": 769,
+   "strikeRate": 138,
+   "wickets": 33,
+   "economy": 8.7
+  }
+ },
+ {
+  "id": "p69",
+  "name": "Freddie Pemberly",
+  "country": "England",
+  "role": "Batter",
+  "overseas": true,
+  "basePrice": 1,
+  "rating": 73,
+  "stats": {
+   "matches": 152,
+   "runs": 3016,
+   "strikeRate": 145
+  }
+ },
+ {
+  "id": "p70",
+  "name": "Dinesh Weeraratne",
+  "country": "Sri Lanka",
+  "role": "Batter",
+  "overseas": true,
+  "basePrice": 1.5,
+  "rating": 85,
+  "stats": {
+   "matches": 14,
+   "runs": 388,
+   "strikeRate": 157
+  }
+ },
+ {
+  "id": "p71",
+  "name": "Surya Nandivar",
+  "country": "India",
+  "role": "Wicketkeeper",
+  "overseas": false,
+  "basePrice": 2,
+  "rating": 91,
+  "stats": {
+   "matches": 154,
+   "runs": 4728,
+   "strikeRate": 158
+  }
+ },
+ {
+  "id": "p72",
+  "name": "Ishaan Chettur",
+  "country": "India",
+  "role": "Fast bowler",
+  "overseas": false,
+  "basePrice": 1,
+  "rating": 73,
+  "stats": {
+   "matches": 72,
+   "wickets": 70,
+   "economy": 9
+  }
+ },
+ {
+  "id": "p73",
+  "name": "Tane Rangihau",
+  "country": "New Zealand",
+  "role": "All-rounder",
+  "overseas": true,
+  "basePrice": 0.5,
+  "rating": 68,
+  "stats": {
+   "matches": 65,
+   "runs": 982,
+   "strikeRate": 139,
+   "wickets": 52,
+   "economy": 9.3
+  }
+ },
+ {
+  "id": "p74",
+  "name": "Surya Malhan",
+  "country": "India",
+  "role": "Fast bowler",
+  "overseas": false,
+  "basePrice": 0.5,
+  "rating": 67,
+  "stats": {
+   "matches": 66,
+   "wickets": 60,
+   "economy": 9.5
+  }
+ },
+ {
+  "id": "p75",
+  "name": "Karthik Ravendra",
+  "country": "India",
+  "role": "Spin bowler",
+  "overseas": false,
+  "basePrice": 1.5,
+  "rating": 89,
+  "stats": {
+   "matches": 44,
+   "wickets": 60,
+   "economy": 7.8
+  }
+ },
+ {
+  "id": "p76",
+  "name": "Pranav Chettur",
+  "country": "India",
+  "role": "Fast bowler",
+  "overseas": false,
+  "basePrice": 1.5,
+  "rating": 89,
+  "stats": {
+   "matches": 42,
+   "wickets": 56,
+   "economy": 7.8
+  }
+ },
+ {
+  "id": "p77",
+  "name": "Zahir Zadranzai",
+  "country": "Afghanistan",
+  "role": "Batter",
+  "overseas": true,
+  "basePrice": 1,
+  "rating": 75,
+  "stats": {
+   "matches": 27,
+   "runs": 635,
+   "strikeRate": 141
+  }
+ },
+ {
+  "id": "p78",
+  "name": "Arjun Tarakesh",
+  "country": "India",
+  "role": "All-rounder",
+  "overseas": false,
+  "basePrice": 0.5,
+  "rating": 67,
+  "stats": {
+   "matches": 112,
+   "runs": 2119,
+   "strikeRate": 128,
+   "wickets": 96,
+   "economy": 9.5
+  }
+ },
+ {
+  "id": "p79",
+  "name": "Pranav Velmore",
+  "country": "India",
+  "role": "Spin bowler",
+  "overseas": false,
+  "basePrice": 0.5,
+  "rating": 71,
+  "stats": {
+   "matches": 151,
+   "wickets": 152,
+   "economy": 9
+  }
+ },
+ {
+  "id": "p80",
+  "name": "Karthik Kolluru",
+  "country": "India",
+  "role": "Wicketkeeper",
+  "overseas": false,
+  "basePrice": 1,
+  "rating": 80,
+  "stats": {
+   "matches": 140,
+   "runs": 3365,
+   "strikeRate": 140
+  }
+ }
+]

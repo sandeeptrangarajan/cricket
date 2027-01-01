@@ -1,8 +1,0 @@
-[
-  { "id": "s01", "name": "SAMPLE Batter One", "country": "India", "role": "Top-order Batter", "overseas": false, "basePrice": 2.0, "sample": true },
-  { "id": "s02", "name": "SAMPLE Bowler Two", "country": "Australia", "role": "Fast Bowler", "overseas": true, "basePrice": 2.0, "sample": true },
-  { "id": "s03", "name": "SAMPLE All-rounder Three", "country": "England", "role": "All-rounder", "overseas": true, "basePrice": 1.5, "sample": true },
-  { "id": "s04", "name": "SAMPLE Keeper Four", "country": "South Africa", "role": "Wicketkeeper Batter", "overseas": true, "basePrice": 1.0, "sample": true },
-  { "id": "s05", "name": "SAMPLE Spinner Five", "country": "India", "role": "Spin Bowler", "overseas": false, "basePrice": 0.5, "sample": true },
-  { "id": "s06", "name": "SAMPLE Finisher Six", "country": "New Zealand", "role": "Finisher", "overseas": true, "basePrice": 1.0, "sample": true }
-]

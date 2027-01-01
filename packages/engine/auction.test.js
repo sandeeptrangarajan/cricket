@@ -98,3 +98,21 @@ test('summary reports spend and counts', () => {
   assert.equal(sum.sold, 1);
   assert.equal(sum.teams.find(t => t.id === 'a').spent, 2);
 });
+
+test('no bids during the break before a lot opens', () => {
+  const s = setup(); s.status = 'live'; E.nextPlayer(s, 0, 3000);
+  assert.throws(() => E.placeBid(s, { teamId: 'a', amount: 1 }, 1000), { code: 'NOT_OPEN' });
+  E.placeBid(s, { teamId: 'a', amount: 1 }, 3000);
+});
+
+test('removing the leading team voids its bid', () => {
+  const s = setup(); E.startAuction(s, 0);
+  E.placeBid(s, { teamId: 'a', amount: 1 }, 0);
+  E.removeTeam(s, 'a');
+  assert.deepEqual(E.settleIfExpired(s, 10_000), { type: 'unsold' });
+});
+
+test('squad score counts at most 4 overseas players in the XI', () => {
+  const squad = Array.from({ length: 8 }, (_, i) => ({ id: 'o' + i, rating: 90, overseas: true, role: 'Batter' }));
+  assert.equal(E.scoreSquad(squad).xi.length, 4);
+});

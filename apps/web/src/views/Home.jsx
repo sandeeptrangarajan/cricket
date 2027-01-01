@@ -1,69 +1,104 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../api.js';
+import { PlayerCard } from '../components/bits.jsx';
+import Gallery from '../components/Gallery.jsx';
 
-export default function Home({ session, onEnter }) {
-  const [form, setForm] = useState({ name: '', budget: 100, timerSeconds: 20, increment: 0.25, maxTeams: 8, isPublic: true });
-  const [joinCode, setJoinCode] = useState('');
-  const [publicRooms, setPublicRooms] = useState([]);
+export default function Home({ session, invite, signIn, onEnter }) {
+  const [name, setName] = useState(session?.user.username || '');
+  const [form, setForm] = useState({ pool: 'quick', budget: 100, timerSeconds: 15, increment: 0.25, maxTeams: 8, isPublic: true, approval: false });
+  const [joinCode, setJoinCode] = useState(invite || '');
+  const [rooms, setRooms] = useState([]);
+  const [stars, setStars] = useState([]);
+  const [gallery, setGallery] = useState(false);
   const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
 
-  useEffect(() => { api('/api/rooms').then(setPublicRooms).catch(() => {}); }, []);
+  useEffect(() => {
+    const load = () => api('/api/rooms').then(setRooms).catch(() => {});
+    load(); const t = setInterval(load, 8000);
+    api('/api/players').then(p => setStars([...p].sort((a, b) => b.rating - a.rating)
+      .filter((x, i, a) => a.findIndex(y => y.role === x.role) === i).slice(0, 3))).catch(() => {});
+    return () => clearInterval(t);
+  }, []);
 
-  const create = async (e) => {
-    e.preventDefault(); setError('');
-    try {
-      const { code } = await api('/api/rooms', { method: 'POST', token: session.token, body: {
-        ...form, budget: Number(form.budget), timerSeconds: Number(form.timerSeconds),
-        increment: Number(form.increment), maxTeams: Number(form.maxTeams) } });
-      onEnter(code);
-    } catch (err) { setError(err.message); }
+  const run = async (fn) => {
+    if (!name.trim()) { setError('Enter your name first.'); document.getElementById('name').focus(); return; }
+    setError(''); setBusy(true);
+    try { await fn(await signIn(name)); } catch (e) { setError(e.message); }
+    setBusy(false);
   };
-
-  const join = async (e) => {
-    e.preventDefault(); setError('');
-    try { await api('/api/rooms/' + joinCode, { token: session.token }); onEnter(joinCode); }
-    catch (err) { setError(err.message); }
-  };
+  const join = (code) => run(async (s) => {
+    await api(`/api/rooms/${code}`, { token: s.token });
+    onEnter(code);
+  });
+  const create = () => run(async (s) => {
+    const { code } = await api('/api/rooms', { method: 'POST', token: s.token, body: {
+      ...form, budget: Number(form.budget), timerSeconds: Number(form.timerSeconds),
+      increment: Number(form.increment), maxTeams: Number(form.maxTeams) } });
+    onEnter(code);
+  });
 
   return (
-    <main className="grid2">
-      <form className="card" onSubmit={create}>
-        <h2>Host an auction</h2>
-        <label>Auction name<input required value={form.name} onChange={set('name')} /></label>
-        <label>Team budget (₹ Cr, 50–120)
-          <input type="number" min={50} max={120} step={1} value={form.budget} onChange={set('budget')} /></label>
-        <label>Bidding timer
-          <select value={form.timerSeconds} onChange={set('timerSeconds')}>
-            {[10, 15, 20, 30, 45, 60].map(s => <option key={s} value={s}>{s} seconds</option>)}
-          </select></label>
-        <label>Minimum increment (₹ Cr)
-          <select value={form.increment} onChange={set('increment')}>
-            {[0.1, 0.25, 0.5, 1].map(s => <option key={s} value={s}>₹{s} Cr</option>)}
-          </select></label>
-        <label>Maximum teams (2–20)
-          <input type="number" min={2} max={20} value={form.maxTeams} onChange={set('maxTeams')} /></label>
-        <label className="check"><input type="checkbox" checked={form.isPublic} onChange={set('isPublic')} /> Public room</label>
-        <button className="primary" type="submit">Create room</button>
-      </form>
+    <main className="home">
+      <section className="hero">
+        <h1>Global T20 Auction</h1>
+        <p>Bid against your friends for 80 cricketers. The strongest XI wins the night.</p>
+        <div className="fan">{stars.map(p => <PlayerCard key={p.id} player={p} />)}</div>
+        <button className="ghost" onClick={() => setGallery(true)}>See all players</button>
+      </section>
 
-      <div className="stack">
-        <form className="card" onSubmit={join}>
-          <h2>Join with room code</h2>
-          <input placeholder="6-digit code" maxLength={6} value={joinCode} onChange={(e) => setJoinCode(e.target.value.replace(/\D/g, ''))} />
-          <button className="primary" type="submit" disabled={joinCode.length !== 6}>Join</button>
+      <section className="panel">
+        <label htmlFor="name">Your name</label>
+        <input id="name" value={name} maxLength={24} autoComplete="nickname" placeholder="What should others call you?" onChange={(e) => setName(e.target.value)} />
+        {error && <p className="error" role="alert">{error}</p>}
+
+        <form className="joinrow" onSubmit={(e) => { e.preventDefault(); if (joinCode.length === 6) join(joinCode); }}>
+          <input aria-label="Room code" inputMode="numeric" placeholder="6-digit room code" value={joinCode} onChange={(e) => setJoinCode(e.target.value.replace(/\D/g, '').slice(0, 6))} />
+          <button className={invite ? 'primary' : ''} disabled={busy || joinCode.length !== 6}>Join room</button>
         </form>
-        <div className="card">
-          <h2>Public rooms</h2>
-          {publicRooms.length === 0 && <p className="muted">No public rooms right now.</p>}
-          {publicRooms.map(r => (
-            <button key={r.code} className="roomrow" onClick={() => onEnter(r.code)}>
-              <span>{r.name}</span><span className="muted">{r.code} · {r.teams}/{r.maxTeams} teams · {r.status}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-      {error && <div className="error span2">{error}</div>}
+
+        {rooms.length > 0 && (
+          <div className="rooms">
+            <h3>Open rooms</h3>
+            {rooms.map(r => (
+              <button key={r.code} className="roomrow" onClick={() => join(r.code)}>
+                <b>{r.name}</b><span>{r.teams} of {r.maxTeams} teams</span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        <h2>Host a new auction</h2>
+        <form onSubmit={(e) => { e.preventDefault(); create(); }}>
+          <div className="fields">
+            <label>Length
+              <select value={form.pool} onChange={set('pool')}>
+                <option value="quick">Quick, 30 players</option>
+                <option value="standard">Standard, 50 players</option>
+                <option value="full">Full, 80 players</option>
+              </select></label>
+            <label>Purse per team (₹ Cr)
+              <input type="number" min={50} max={120} value={form.budget} onChange={set('budget')} /></label>
+            <label>Bidding timer
+              <select value={form.timerSeconds} onChange={set('timerSeconds')}>
+                {[10, 15, 20, 30].map(s => <option key={s} value={s}>{s} seconds</option>)}
+              </select></label>
+            <label>Bid step
+              <select value={form.increment} onChange={set('increment')}>
+                {[0.25, 0.5, 1].map(s => <option key={s} value={s}>₹{s} Cr</option>)}
+              </select></label>
+            <label>Most teams
+              <select value={form.maxTeams} onChange={set('maxTeams')}>
+                {[2, 4, 6, 8, 10].map(s => <option key={s} value={s}>{s}</option>)}
+              </select></label>
+          </div>
+          <label className="check"><input type="checkbox" checked={form.isPublic} onChange={set('isPublic')} /> List under open rooms</label>
+          <label className="check"><input type="checkbox" checked={form.approval} onChange={set('approval')} /> I approve each player who joins</label>
+          <button className="primary wide" disabled={busy}>{busy ? 'Working…' : 'Create room'}</button>
+        </form>
+      </section>
+      {gallery && <Gallery onClose={() => setGallery(false)} />}
     </main>
   );
 }

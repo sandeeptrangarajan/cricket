@@ -48,24 +48,31 @@ function startAuction(state, now = Date.now()) {
 function pause(state, now) {
   if (state.status !== 'live') throw new AuctionError('STATE', 'Not live');
   state.status = 'paused';
-  if (state.current) state.current.remainingMs = Math.max(0, state.current.endsAt - now);
+  if (state.current) {
+    state.current.remainingMs = Math.max(0, state.current.endsAt - now);
+    state.current.breakMs = Math.max(0, state.current.opensAt - now);
+  }
   return state;
 }
 
 function resume(state, now) {
   if (state.status !== 'paused') throw new AuctionError('STATE', 'Not paused');
   state.status = 'live';
-  if (state.current) state.current.endsAt = now + (state.current.remainingMs ?? state.timerSeconds * 1000);
+  if (state.current) {
+    state.current.endsAt = now + (state.current.remainingMs ?? state.timerSeconds * 1000);
+    state.current.opensAt = now + (state.current.breakMs ?? 0);
+  }
   return state;
 }
 
-function nextPlayer(state, now = Date.now()) {
+// delayMs is a short break (to show SOLD / UNSOLD) before bidding opens.
+function nextPlayer(state, now = Date.now(), delayMs = 0) {
   if (state.current) throw new AuctionError('BUSY', 'A player is already on the block');
   if (state.queue.length === 0) return finish(state);
   const player = state.queue.shift();
   state.current = {
     player, base: player.basePrice, bid: 0, bidderId: null,
-    endsAt: now + state.timerSeconds * 1000, bids: [],
+    opensAt: now + delayMs, endsAt: now + delayMs + state.timerSeconds * 1000, bids: [],
   };
   return state;
 }
@@ -77,6 +84,7 @@ function placeBid(state, { teamId, amount }, now) {
   if (!c) throw new AuctionError('NO_PLAYER', 'No player on the block');
   const team = state.teams[teamId];
   if (!team) throw new AuctionError('NO_TEAM', 'Unknown team');
+  if (now < c.opensAt) throw new AuctionError('NOT_OPEN', 'Bidding opens in a moment');
   if (now >= c.endsAt) throw new AuctionError('EXPIRED', 'Bidding window has closed');
   if (c.bidderId === teamId) throw new AuctionError('ALREADY_HIGHEST', 'Your team is already the highest bidder');
   if (team.squad.length >= state.squadMax) throw new AuctionError('SQUAD_FULL', 'Squad is full');
@@ -160,11 +168,42 @@ function finish(state) {
   return state;
 }
 
+// Removing a franchise voids its standing bid.
+function removeTeam(state, teamId) {
+  delete state.teams[teamId];
+  if (state.current && state.current.bidderId === teamId) Object.assign(state.current, { bid: 0, bidderId: null });
+  return state;
+}
+
+// Squad strength: the best XI (max 4 overseas, one keeper and four bowling options
+// picked first). Each missing place in the XI scores nothing.
+function scoreSquad(squad) {
+  const pool = [...squad].sort((a, b) => (b.rating || 0) - (a.rating || 0));
+  const xi = [];
+  const take = (match, count) => {
+    for (const p of pool) {
+      if (count <= 0 || xi.length >= 11) return;
+      if (xi.includes(p) || !match(p)) continue;
+      if (p.overseas && xi.filter(x => x.overseas).length >= 4) continue;
+      xi.push(p); count--;
+    }
+  };
+  take(p => p.role === 'Wicketkeeper', 1);
+  take(p => /bowler|All-rounder/.test(p.role || ''), 4);
+  take(() => true, 11);
+  const base = xi.reduce((n, p) => n + (p.rating || 0), 0);
+  const keeper = xi.some(p => p.role === 'Wicketkeeper');
+  const bowling = xi.filter(p => /bowler|All-rounder/.test(p.role || '')).length;
+  const bonus = (keeper ? 25 : 0) + (bowling >= 5 ? 25 : 0);
+  return { score: base + bonus, xi: xi.map(p => p.id), keeper, bowling };
+}
+
 function summary(state) {
   const teams = Object.values(state.teams).map(t => ({
     id: t.id, name: t.name, purse: t.purse,
     spent: Math.round((state.budget - t.purse) * 100) / 100, count: t.squad.length,
-  }));
+    ...scoreSquad(t.squad),
+  })).sort((a, b) => b.score - a.score || b.purse - a.purse);
   const sold = state.history.filter(h => h.type === 'sold');
   const prices = sold.map(h => h.price);
   return {
@@ -180,5 +219,5 @@ function summary(state) {
 module.exports = {
   AuctionError, MIN_BUDGET, MAX_BUDGET, createAuctionState, addTeam, startAuction,
   pause, resume, nextPlayer, placeBid, settleIfExpired, settle, markSold, markUnsold,
-  reBid, skip, reAuction, finish, summary,
+  reBid, skip, reAuction, finish, summary, removeTeam, scoreSquad,
 };

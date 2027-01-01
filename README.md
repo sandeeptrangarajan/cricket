@@ -1,36 +1,37 @@
 # Global T20 Auction
 
-A real-time multiplayer cricket auction. Hosts create rooms, teams bid live, and the
-server settles every player.
+A real-time multiplayer cricket auction game. One person hosts, friends join from an
+invite link, everyone bids live, and the strongest XI wins.
 
-## Layout
-- `packages/engine`: pure auction rules (budgets, bid validation, timers, settlement) with unit tests
-- `apps/server`: Express REST API (auth, rooms) and Socket.IO realtime layer, with an end-to-end test
-- `apps/web`: React + Vite client
-- `seed/players.sample.json`: SAMPLE data only. Not real players or prices.
+## Play
+1. Enter your name and create a room.
+2. Share the invite link. Add computer teams if you want more rivals.
+3. Each player creates a team; the host starts the auction.
+4. Results rank teams by the ratings of their best XI (max 4 overseas), plus bonuses
+   for a wicketkeeper and five bowling options.
 
 ## Run locally
-    npm install
-    npm run dev:server          # http://localhost:4000
-    npm --prefix apps/web run dev   # http://localhost:5173 (copy apps/web/.env.example to .env)
+    npm ci
+    npm run build && npm start        # http://localhost:4000
+
+For live reload, run `npm run dev:server` and `npm run dev:web` (http://localhost:5173).
 
 ## Test
-    node --test packages/engine/auction.test.js
-    cd apps/server && node --test --test-force-exit e2e.test.js
+    npm test
 
-## Rules enforced on the server
-- Budget ₹50–120 Cr; 2–20 teams; one team per owner
-- Bids must meet base or current + increment; highest bidder cannot raise own bid
-- Bids rejected after the server deadline; a valid bid resets the countdown
-- Purse, squad max and overseas limits checked on every bid
-- Team identity comes from the authenticated session, never the client payload
-- Only the host can approve, start, pause, skip, sell, re-auction or end
+## Deploy on Render
+New > Blueprint and pick this repo (uses `render.yaml`), or create one Web Service:
+- Build: `npm ci --include=dev && npm run build`
+- Start: `npm start`
+- Health check: `/api/health`
+- Environment: `JWT_SECRET` set to a long random string
 
-## Known gaps (not yet built)
-- **Persistence:** users and rooms are in memory and lost on restart. Next step: Mongoose models for Users, Auctions, Teams, Bids, Results, ChatMessages.
-- **Player database:** only 6 SAMPLE players. Verified data and CSV/Excel import are not built.
-- **Right to Match, PDF/Excel export, analytics charts, spectator mode, image upload, team logos and colours:** not built.
-- **Playing XI / impact player arrangement:** not built.
-- **Chat moderation:** mute is enforced in the engine path but has no UI yet; message removal is not built.
-- **Host approval is basic:** no pending list in the UI beyond the lobby.
-- **Auth:** JWT in localStorage; no refresh tokens or password reset.
+One service runs both the website and the realtime server.
+
+## Players and images
+All 80 players in `seed/players.json` are fictional, with illustrated portraits.
+To use your own photos, see `apps/web/public/players/README.txt`.
+
+## Limits
+- Rooms are kept in memory. A restart or redeploy ends running games.
+- Render's free plan sleeps when idle, so the first visit can take about a minute.

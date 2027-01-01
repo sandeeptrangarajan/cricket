@@ -1,31 +1,29 @@
-import React, { useEffect, useState } from 'react';
-import { api } from './api.js';
-import Auth from './views/Auth.jsx';
+import React, { useCallback, useState } from 'react';
+import { api, store } from './api.js';
 import Home from './views/Home.jsx';
 import Room from './views/Room.jsx';
 
+const roomFromUrl = () => new URLSearchParams(location.search).get('room')?.match(/^\d{6}$/)?.[0] || null;
+
 export default function App() {
-  const [session, setSession] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('t20session')); } catch { return null; }
-  });
-  const [code, setCode] = useState(null);
+  const [session, setSession] = useState(store.get);
+  const [code, setCode] = useState(roomFromUrl);
 
-  const save = (s) => { setSession(s); s ? localStorage.setItem('t20session', JSON.stringify(s)) : localStorage.removeItem('t20session'); };
-  const logout = () => { save(null); setCode(null); };
+  const save = (s) => { setSession(s); store.set(s); };
+  const go = useCallback((c) => {
+    setCode(c);
+    history.replaceState(null, '', c ? `?room=${c}` : location.pathname);
+  }, []);
+  const expired = useCallback(() => { setSession(null); store.set(null); }, []);
 
-  if (!session) return <Auth onAuthed={save} />;
-  return (
-    <div className="shell">
-      <header className="topbar">
-        <div className="brand" onClick={() => setCode(null)}>GLOBAL <span>T20</span> AUCTION</div>
-        <div className="userbox">
-          <span>{session.user.username}</span>
-          <button className="ghost" onClick={logout}>Log out</button>
-        </div>
-      </header>
-      {code
-        ? <Room code={code} session={session} onLeave={() => setCode(null)} />
-        : <Home session={session} onEnter={setCode} />}
-    </div>
-  );
+  // Keep the same identity (and team) across refreshes unless the name changes.
+  const signIn = async (name) => {
+    if (session && session.user.username === name.trim()) return session;
+    const s = await api('/api/session', { method: 'POST', body: { name } });
+    save(s);
+    return s;
+  };
+
+  if (code && session) return <Room code={code} session={session} onLeave={() => go(null)} onExpired={expired} />;
+  return <Home session={session} invite={code} signIn={signIn} onEnter={go} />;
 }
