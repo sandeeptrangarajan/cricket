@@ -129,3 +129,10 @@ li.leading { background: var(--deep); border-radius: 10px; }
   .result div:last-child { align-items: center; } .result strong { align-self: center; }
   .fan .pcard figcaption { font-size: .68rem; } .fan .pcard figcaption b { font-size: .8rem; }
 }
+
+.intro { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem; text-align: center; padding: 1.5rem; }
+.intro h1 { font-size: clamp(3rem, 11vw, 7rem); font-stretch: 80%; font-weight: 800; line-height: .92; max-width: 8em; }
+.intro p { color: var(--soft); font-size: 1.15rem; }
+.intro .primary { font-size: 1.25rem; padding: .9rem 2rem; margin-top: 1rem; }
+button.link { background: none; border: none; color: var(--soft); font-weight: 400; text-decoration: underline; }
+.filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; } .filters > * { flex: 1 1 200px; width: auto; }

@@ -189,11 +189,11 @@ function scoreSquad(squad) {
     }
   };
   take(p => p.role === 'Wicketkeeper', 1);
-  take(p => /bowler|All-rounder/.test(p.role || ''), 4);
+  take(p => /bowler|All-rounder/i.test(p.role || ''), 4);
   take(() => true, 11);
   const base = xi.reduce((n, p) => n + (p.rating || 0), 0);
   const keeper = xi.some(p => p.role === 'Wicketkeeper');
-  const bowling = xi.filter(p => /bowler|All-rounder/.test(p.role || '')).length;
+  const bowling = xi.filter(p => /bowler|All-rounder/i.test(p.role || '')).length;
   const bonus = (keeper ? 25 : 0) + (bowling >= 5 ? 25 : 0);
   return { score: base + bonus, xi: xi.map(p => p.id), keeper, bowling };
 }

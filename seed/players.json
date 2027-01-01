@@ -8,20 +8,12 @@
   "basePrice": 2
  },
  {
-  "id": "jasprit-bumrah",
-  "name": "Jasprit Bumrah",
+  "id": "rinku-singh",
+  "name": "Rinku Singh",
   "country": "India",
-  "role": "Fast bowler",
-  "rating": 96,
-  "basePrice": 2
- },
- {
-  "id": "hardik-pandya",
-  "name": "Hardik Pandya",
-  "country": "India",
-  "role": "All-rounder",
-  "rating": 92,
-  "basePrice": 2
+  "role": "Batter",
+  "rating": 81,
+  "basePrice": 1
  },
  {
   "id": "abhishek-sharma",
@@ -30,6 +22,14 @@
   "role": "Batter",
   "rating": 93,
   "basePrice": 2
+ },
+ {
+  "id": "tilak-varma",
+  "name": "Tilak Varma",
+  "country": "India",
+  "role": "Batter",
+  "rating": 88,
+  "basePrice": 1.5
  },
  {
   "id": "sanju-samson",
@@ -48,20 +48,20 @@
   "basePrice": 1.5
  },
  {
-  "id": "tilak-varma",
-  "name": "Tilak Varma",
-  "country": "India",
-  "role": "Batter",
-  "rating": 88,
-  "basePrice": 1.5
- },
- {
   "id": "shivam-dube",
   "name": "Shivam Dube",
   "country": "India",
   "role": "All-rounder",
   "rating": 84,
   "basePrice": 1.5
+ },
+ {
+  "id": "hardik-pandya",
+  "name": "Hardik Pandya",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 92,
+  "basePrice": 2
  },
  {
   "id": "axar-patel",
@@ -80,44 +80,52 @@
   "basePrice": 1
  },
  {
-  "id": "rinku-singh",
-  "name": "Rinku Singh",
-  "country": "India",
-  "role": "Batter",
-  "rating": 81,
-  "basePrice": 1
- },
- {
   "id": "arshdeep-singh",
   "name": "Arshdeep Singh",
   "country": "India",
-  "role": "Fast bowler",
+  "role": "Bowler",
   "rating": 87,
+  "basePrice": 1.5
+ },
+ {
+  "id": "jasprit-bumrah",
+  "name": "Jasprit Bumrah",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 96,
+  "basePrice": 2
+ },
+ {
+  "id": "harshit-rana",
+  "name": "Harshit Rana",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 78,
+  "basePrice": 1
+ },
+ {
+  "id": "varun-chakaravarthy",
+  "name": "Varun Chakaravarthy",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 89,
   "basePrice": 1.5
  },
  {
   "id": "kuldeep-yadav",
   "name": "Kuldeep Yadav",
   "country": "India",
-  "role": "Spin bowler",
+  "role": "Bowler",
   "rating": 88,
   "basePrice": 1.5
  },
  {
-  "id": "varun-chakaravarthy",
-  "name": "Varun Chakaravarthy",
-  "country": "India",
-  "role": "Spin bowler",
-  "rating": 89,
+  "id": "tim-david",
+  "name": "Tim David",
+  "country": "Australia",
+  "role": "Batter",
+  "rating": 86,
   "basePrice": 1.5
- },
- {
-  "id": "harshit-rana",
-  "name": "Harshit Rana",
-  "country": "India",
-  "role": "Fast bowler",
-  "rating": 78,
-  "basePrice": 1
  },
  {
   "id": "travis-head",
@@ -128,6 +136,22 @@
   "basePrice": 2
  },
  {
+  "id": "matthew-renshaw",
+  "name": "Matthew Renshaw",
+  "country": "Australia",
+  "role": "Batter",
+  "rating": 74,
+  "basePrice": 0.5
+ },
+ {
+  "id": "josh-inglis",
+  "name": "Josh Inglis",
+  "country": "Australia",
+  "role": "Wicketkeeper",
+  "rating": 83,
+  "basePrice": 1
+ },
+ {
   "id": "mitchell-marsh",
   "name": "Mitchell Marsh",
   "country": "Australia",
@@ -136,20 +160,12 @@
   "basePrice": 1.5
  },
  {
-  "id": "glenn-maxwell",
-  "name": "Glenn Maxwell",
+  "id": "cooper-connolly",
+  "name": "Cooper Connolly",
   "country": "Australia",
   "role": "All-rounder",
-  "rating": 85,
-  "basePrice": 1.5
- },
- {
-  "id": "tim-david",
-  "name": "Tim David",
-  "country": "Australia",
-  "role": "Batter",
-  "rating": 86,
-  "basePrice": 1.5
+  "rating": 76,
+  "basePrice": 0.5
  },
  {
   "id": "cameron-green",
@@ -168,59 +184,67 @@
   "basePrice": 1
  },
  {
-  "id": "josh-inglis",
-  "name": "Josh Inglis",
+  "id": "xavier-bartlett",
+  "name": "Xavier Bartlett",
   "country": "Australia",
-  "role": "Wicketkeeper",
-  "rating": 83,
-  "basePrice": 1
+  "role": "Bowler",
+  "rating": 73,
+  "basePrice": 0.5
  },
  {
-  "id": "adam-zampa",
-  "name": "Adam Zampa",
+  "id": "ben-dwarshuis",
+  "name": "Ben Dwarshuis",
   "country": "Australia",
-  "role": "Spin bowler",
-  "rating": 86,
-  "basePrice": 1.5
+  "role": "Bowler",
+  "rating": 72,
+  "basePrice": 0.5
  },
  {
   "id": "nathan-ellis",
   "name": "Nathan Ellis",
   "country": "Australia",
-  "role": "Fast bowler",
+  "role": "Bowler",
   "rating": 82,
   "basePrice": 1
- },
- {
-  "id": "matthew-renshaw",
-  "name": "Matthew Renshaw",
-  "country": "Australia",
-  "role": "Batter",
-  "rating": 74,
-  "basePrice": 0.5
- },
- {
-  "id": "cooper-connolly",
-  "name": "Cooper Connolly",
-  "country": "Australia",
-  "role": "All-rounder",
-  "rating": 76,
-  "basePrice": 0.5
- },
- {
-  "id": "xavier-bartlett",
-  "name": "Xavier Bartlett",
-  "country": "Australia",
-  "role": "Fast bowler",
-  "rating": 73,
-  "basePrice": 0.5
  },
  {
   "id": "matthew-kuhnemann",
   "name": "Matthew Kuhnemann",
   "country": "Australia",
-  "role": "Spin bowler",
+  "role": "Bowler",
   "rating": 70,
+  "basePrice": 0.5
+ },
+ {
+  "id": "adam-zampa",
+  "name": "Adam Zampa",
+  "country": "Australia",
+  "role": "Bowler",
+  "rating": 86,
+  "basePrice": 1.5
+ },
+ {
+  "id": "harry-brook",
+  "name": "Harry Brook",
+  "country": "England",
+  "role": "Batter",
+  "rating": 89,
+  "basePrice": 1.5
+ },
+ {
+  "id": "ben-duckett",
+  "name": "Ben Duckett",
+  "country": "England",
+  "role": "Batter",
+  "rating": 79,
+  "basePrice": 1
+ },
+ {
+  "id": "tom-banton",
+  "name": "Tom Banton",
+  "country": "England",
+  "role": "Wicketkeeper",
+  "rating": 75,
   "basePrice": 0.5
  },
  {
@@ -240,44 +264,12 @@
   "basePrice": 1.5
  },
  {
-  "id": "harry-brook",
-  "name": "Harry Brook",
-  "country": "England",
-  "role": "Batter",
-  "rating": 89,
-  "basePrice": 1.5
- },
- {
-  "id": "jofra-archer",
-  "name": "Jofra Archer",
-  "country": "England",
-  "role": "Fast bowler",
-  "rating": 89,
-  "basePrice": 1.5
- },
- {
-  "id": "adil-rashid",
-  "name": "Adil Rashid",
-  "country": "England",
-  "role": "Spin bowler",
-  "rating": 88,
-  "basePrice": 1.5
- },
- {
-  "id": "sam-curran",
-  "name": "Sam Curran",
+  "id": "rehan-ahmed",
+  "name": "Rehan Ahmed",
   "country": "England",
   "role": "All-rounder",
-  "rating": 84,
-  "basePrice": 1.5
- },
- {
-  "id": "will-jacks",
-  "name": "Will Jacks",
-  "country": "England",
-  "role": "All-rounder",
-  "rating": 83,
-  "basePrice": 1
+  "rating": 74,
+  "basePrice": 0.5
  },
  {
   "id": "jacob-bethell",
@@ -288,20 +280,28 @@
   "basePrice": 1
  },
  {
-  "id": "ben-duckett",
-  "name": "Ben Duckett",
+  "id": "sam-curran",
+  "name": "Sam Curran",
   "country": "England",
-  "role": "Batter",
-  "rating": 79,
-  "basePrice": 1
+  "role": "All-rounder",
+  "rating": 84,
+  "basePrice": 1.5
  },
  {
-  "id": "tom-banton",
-  "name": "Tom Banton",
+  "id": "liam-dawson",
+  "name": "Liam Dawson",
   "country": "England",
-  "role": "Wicketkeeper",
-  "rating": 75,
+  "role": "All-rounder",
+  "rating": 73,
   "basePrice": 0.5
+ },
+ {
+  "id": "will-jacks",
+  "name": "Will Jacks",
+  "country": "England",
+  "role": "All-rounder",
+  "rating": 83,
+  "basePrice": 1
  },
  {
   "id": "jamie-overton",
@@ -312,10 +312,34 @@
   "basePrice": 0.5
  },
  {
+  "id": "jofra-archer",
+  "name": "Jofra Archer",
+  "country": "England",
+  "role": "Bowler",
+  "rating": 89,
+  "basePrice": 1.5
+ },
+ {
+  "id": "adil-rashid",
+  "name": "Adil Rashid",
+  "country": "England",
+  "role": "Bowler",
+  "rating": 88,
+  "basePrice": 1.5
+ },
+ {
+  "id": "josh-tongue",
+  "name": "Josh Tongue",
+  "country": "England",
+  "role": "Bowler",
+  "rating": 71,
+  "basePrice": 0.5
+ },
+ {
   "id": "luke-wood",
   "name": "Luke Wood",
   "country": "England",
-  "role": "Fast bowler",
+  "role": "Bowler",
   "rating": 70,
   "basePrice": 0.5
  },
@@ -328,20 +352,12 @@
   "basePrice": 1.5
  },
  {
-  "id": "quinton-de-kock",
-  "name": "Quinton de Kock",
-  "country": "South Africa",
-  "role": "Wicketkeeper",
-  "rating": 86,
-  "basePrice": 1.5
- },
- {
-  "id": "david-miller",
-  "name": "David Miller",
+  "id": "tony-de-zorzi",
+  "name": "Tony de Zorzi",
   "country": "South Africa",
   "role": "Batter",
-  "rating": 84,
-  "basePrice": 1.5
+  "rating": 72,
+  "basePrice": 0.5
  },
  {
   "id": "dewald-brevis",
@@ -352,52 +368,44 @@
   "basePrice": 1
  },
  {
+  "id": "david-miller",
+  "name": "David Miller",
+  "country": "South Africa",
+  "role": "Batter",
+  "rating": 84,
+  "basePrice": 1.5
+ },
+ {
+  "id": "jason-smith",
+  "name": "Jason Smith",
+  "country": "South Africa",
+  "role": "Batter",
+  "rating": 68,
+  "basePrice": 0.5
+ },
+ {
+  "id": "quinton-de-kock",
+  "name": "Quinton de Kock",
+  "country": "South Africa",
+  "role": "Wicketkeeper",
+  "rating": 86,
+  "basePrice": 1.5
+ },
+ {
+  "id": "donovan-ferreira",
+  "name": "Donovan Ferreira",
+  "country": "South Africa",
+  "role": "All-rounder",
+  "rating": 74,
+  "basePrice": 0.5
+ },
+ {
   "id": "marco-jansen",
   "name": "Marco Jansen",
   "country": "South Africa",
   "role": "All-rounder",
   "rating": 85,
   "basePrice": 1.5
- },
- {
-  "id": "kagiso-rabada",
-  "name": "Kagiso Rabada",
-  "country": "South Africa",
-  "role": "Fast bowler",
-  "rating": 88,
-  "basePrice": 1.5
- },
- {
-  "id": "keshav-maharaj",
-  "name": "Keshav Maharaj",
-  "country": "South Africa",
-  "role": "Spin bowler",
-  "rating": 82,
-  "basePrice": 1
- },
- {
-  "id": "lungi-ngidi",
-  "name": "Lungi Ngidi",
-  "country": "South Africa",
-  "role": "Fast bowler",
-  "rating": 80,
-  "basePrice": 1
- },
- {
-  "id": "anrich-nortje",
-  "name": "Anrich Nortje",
-  "country": "South Africa",
-  "role": "Fast bowler",
-  "rating": 80,
-  "basePrice": 1
- },
- {
-  "id": "corbin-bosch",
-  "name": "Corbin Bosch",
-  "country": "South Africa",
-  "role": "All-rounder",
-  "rating": 76,
-  "basePrice": 0.5
  },
  {
   "id": "george-linde",
@@ -408,12 +416,52 @@
   "basePrice": 0.5
  },
  {
+  "id": "corbin-bosch",
+  "name": "Corbin Bosch",
+  "country": "South Africa",
+  "role": "All-rounder",
+  "rating": 76,
+  "basePrice": 0.5
+ },
+ {
+  "id": "keshav-maharaj",
+  "name": "Keshav Maharaj",
+  "country": "South Africa",
+  "role": "Bowler",
+  "rating": 82,
+  "basePrice": 1
+ },
+ {
+  "id": "kagiso-rabada",
+  "name": "Kagiso Rabada",
+  "country": "South Africa",
+  "role": "Bowler",
+  "rating": 88,
+  "basePrice": 1.5
+ },
+ {
   "id": "kwena-maphaka",
   "name": "Kwena Maphaka",
   "country": "South Africa",
-  "role": "Fast bowler",
+  "role": "Bowler",
   "rating": 71,
   "basePrice": 0.5
+ },
+ {
+  "id": "lungi-ngidi",
+  "name": "Lungi Ngidi",
+  "country": "South Africa",
+  "role": "Bowler",
+  "rating": 80,
+  "basePrice": 1
+ },
+ {
+  "id": "anrich-nortje",
+  "name": "Anrich Nortje",
+  "country": "South Africa",
+  "role": "Bowler",
+  "rating": 80,
+  "basePrice": 1
  },
  {
   "id": "finn-allen",
@@ -440,6 +488,46 @@
   "basePrice": 1
  },
  {
+  "id": "mitchell-santner",
+  "name": "Mitchell Santner",
+  "country": "New Zealand",
+  "role": "All-rounder",
+  "rating": 86,
+  "basePrice": 1.5
+ },
+ {
+  "id": "michael-bracewell",
+  "name": "Michael Bracewell",
+  "country": "New Zealand",
+  "role": "All-rounder",
+  "rating": 77,
+  "basePrice": 0.5
+ },
+ {
+  "id": "mark-chapman",
+  "name": "Mark Chapman",
+  "country": "New Zealand",
+  "role": "All-rounder",
+  "rating": 76,
+  "basePrice": 0.5
+ },
+ {
+  "id": "daryl-mitchell",
+  "name": "Daryl Mitchell",
+  "country": "New Zealand",
+  "role": "All-rounder",
+  "rating": 81,
+  "basePrice": 1
+ },
+ {
+  "id": "james-neesham",
+  "name": "James Neesham",
+  "country": "New Zealand",
+  "role": "All-rounder",
+  "rating": 74,
+  "basePrice": 0.5
+ },
+ {
   "id": "glenn-phillips",
   "name": "Glenn Phillips",
   "country": "New Zealand",
@@ -456,44 +544,44 @@
   "basePrice": 1
  },
  {
-  "id": "daryl-mitchell",
-  "name": "Daryl Mitchell",
+  "id": "jacob-duffy",
+  "name": "Jacob Duffy",
   "country": "New Zealand",
-  "role": "All-rounder",
-  "rating": 81,
+  "role": "Bowler",
+  "rating": 82,
   "basePrice": 1
- },
- {
-  "id": "mitchell-santner",
-  "name": "Mitchell Santner",
-  "country": "New Zealand",
-  "role": "All-rounder",
-  "rating": 86,
-  "basePrice": 1.5
- },
- {
-  "id": "matt-henry",
-  "name": "Matt Henry",
-  "country": "New Zealand",
-  "role": "Fast bowler",
-  "rating": 84,
-  "basePrice": 1.5
  },
  {
   "id": "lockie-ferguson",
   "name": "Lockie Ferguson",
   "country": "New Zealand",
-  "role": "Fast bowler",
+  "role": "Bowler",
   "rating": 79,
   "basePrice": 1
  },
  {
-  "id": "shai-hope",
-  "name": "Shai Hope",
-  "country": "West Indies",
-  "role": "Wicketkeeper",
-  "rating": 80,
-  "basePrice": 1
+  "id": "matt-henry",
+  "name": "Matt Henry",
+  "country": "New Zealand",
+  "role": "Bowler",
+  "rating": 84,
+  "basePrice": 1.5
+ },
+ {
+  "id": "kyle-jamieson",
+  "name": "Kyle Jamieson",
+  "country": "New Zealand",
+  "role": "Bowler",
+  "rating": 73,
+  "basePrice": 0.5
+ },
+ {
+  "id": "ish-sodhi",
+  "name": "Ish Sodhi",
+  "country": "New Zealand",
+  "role": "Bowler",
+  "rating": 72,
+  "basePrice": 0.5
  },
  {
   "id": "shimron-hetmyer",
@@ -504,12 +592,60 @@
   "basePrice": 1
  },
  {
+  "id": "brandon-king",
+  "name": "Brandon King",
+  "country": "West Indies",
+  "role": "Batter",
+  "rating": 76,
+  "basePrice": 0.5
+ },
+ {
   "id": "rovman-powell",
   "name": "Rovman Powell",
   "country": "West Indies",
   "role": "Batter",
   "rating": 78,
   "basePrice": 1
+ },
+ {
+  "id": "sherfane-rutherford",
+  "name": "Sherfane Rutherford",
+  "country": "West Indies",
+  "role": "Batter",
+  "rating": 77,
+  "basePrice": 0.5
+ },
+ {
+  "id": "quentin-sampson",
+  "name": "Quentin Sampson",
+  "country": "West Indies",
+  "role": "Batter",
+  "rating": 66,
+  "basePrice": 0.5
+ },
+ {
+  "id": "shai-hope",
+  "name": "Shai Hope",
+  "country": "West Indies",
+  "role": "Wicketkeeper",
+  "rating": 80,
+  "basePrice": 1
+ },
+ {
+  "id": "johnson-charles",
+  "name": "Johnson Charles",
+  "country": "West Indies",
+  "role": "Wicketkeeper",
+  "rating": 70,
+  "basePrice": 0.5
+ },
+ {
+  "id": "roston-chase",
+  "name": "Roston Chase",
+  "country": "West Indies",
+  "role": "All-rounder",
+  "rating": 73,
+  "basePrice": 0.5
  },
  {
   "id": "jason-holder",
@@ -528,10 +664,18 @@
   "basePrice": 1
  },
  {
+  "id": "matthew-forde",
+  "name": "Matthew Forde",
+  "country": "West Indies",
+  "role": "Bowler",
+  "rating": 70,
+  "basePrice": 0.5
+ },
+ {
   "id": "akeal-hosein",
   "name": "Akeal Hosein",
   "country": "West Indies",
-  "role": "Spin bowler",
+  "role": "Bowler",
   "rating": 81,
   "basePrice": 1
  },
@@ -539,8 +683,32 @@
   "id": "shamar-joseph",
   "name": "Shamar Joseph",
   "country": "West Indies",
-  "role": "Fast bowler",
+  "role": "Bowler",
   "rating": 72,
+  "basePrice": 0.5
+ },
+ {
+  "id": "gudakesh-motie",
+  "name": "Gudakesh Motie",
+  "country": "West Indies",
+  "role": "Bowler",
+  "rating": 76,
+  "basePrice": 0.5
+ },
+ {
+  "id": "jayden-seales",
+  "name": "Jayden Seales",
+  "country": "West Indies",
+  "role": "Bowler",
+  "rating": 73,
+  "basePrice": 0.5
+ },
+ {
+  "id": "kamil-mishara",
+  "name": "Kamil Mishara",
+  "country": "Sri Lanka",
+  "role": "Batter",
+  "rating": 68,
   "basePrice": 0.5
  },
  {
@@ -552,11 +720,43 @@
   "basePrice": 1.5
  },
  {
+  "id": "pavan-rathnayake",
+  "name": "Pavan Rathnayake",
+  "country": "Sri Lanka",
+  "role": "Batter",
+  "rating": 66,
+  "basePrice": 0.5
+ },
+ {
   "id": "kusal-mendis",
   "name": "Kusal Mendis",
   "country": "Sri Lanka",
   "role": "Wicketkeeper",
   "rating": 80,
+  "basePrice": 1
+ },
+ {
+  "id": "kusal-perera",
+  "name": "Kusal Perera",
+  "country": "Sri Lanka",
+  "role": "Wicketkeeper",
+  "rating": 76,
+  "basePrice": 0.5
+ },
+ {
+  "id": "dasun-shanaka",
+  "name": "Dasun Shanaka",
+  "country": "Sri Lanka",
+  "role": "All-rounder",
+  "rating": 73,
+  "basePrice": 0.5
+ },
+ {
+  "id": "charith-asalanka",
+  "name": "Charith Asalanka",
+  "country": "Sri Lanka",
+  "role": "All-rounder",
+  "rating": 78,
   "basePrice": 1
  },
  {
@@ -568,44 +768,60 @@
   "basePrice": 1.5
  },
  {
-  "id": "dasun-shanaka",
-  "name": "Dasun Shanaka",
+  "id": "janith-liyanage",
+  "name": "Janith Liyanage",
   "country": "Sri Lanka",
   "role": "All-rounder",
-  "rating": 73,
+  "rating": 68,
+  "basePrice": 0.5
+ },
+ {
+  "id": "kamindu-mendis",
+  "name": "Kamindu Mendis",
+  "country": "Sri Lanka",
+  "role": "All-rounder",
+  "rating": 77,
+  "basePrice": 0.5
+ },
+ {
+  "id": "dushmantha-chameera",
+  "name": "Dushmantha Chameera",
+  "country": "Sri Lanka",
+  "role": "Bowler",
+  "rating": 75,
+  "basePrice": 0.5
+ },
+ {
+  "id": "matheesha-pathirana",
+  "name": "Matheesha Pathirana",
+  "country": "Sri Lanka",
+  "role": "Bowler",
+  "rating": 82,
+  "basePrice": 1
+ },
+ {
+  "id": "pramod-madushan",
+  "name": "Pramod Madushan",
+  "country": "Sri Lanka",
+  "role": "Bowler",
+  "rating": 66,
   "basePrice": 0.5
  },
  {
   "id": "maheesh-theekshana",
   "name": "Maheesh Theekshana",
   "country": "Sri Lanka",
-  "role": "Spin bowler",
+  "role": "Bowler",
   "rating": 79,
   "basePrice": 1
  },
  {
-  "id": "matheesha-pathirana",
-  "name": "Matheesha Pathirana",
+  "id": "dunith-wellalage",
+  "name": "Dunith Wellalage",
   "country": "Sri Lanka",
-  "role": "Fast bowler",
-  "rating": 82,
-  "basePrice": 1
- },
- {
-  "id": "rashid-khan",
-  "name": "Rashid Khan",
-  "country": "Afghanistan",
-  "role": "All-rounder",
-  "rating": 95,
-  "basePrice": 2
- },
- {
-  "id": "rahmanullah-gurbaz",
-  "name": "Rahmanullah Gurbaz",
-  "country": "Afghanistan",
-  "role": "Wicketkeeper",
-  "rating": 82,
-  "basePrice": 1
+  "role": "Bowler",
+  "rating": 73,
+  "basePrice": 0.5
  },
  {
   "id": "ibrahim-zadran",
@@ -616,6 +832,62 @@
   "basePrice": 1
  },
  {
+  "id": "darwish-rasooli",
+  "name": "Darwish Rasooli",
+  "country": "Afghanistan",
+  "role": "Batter",
+  "rating": 66,
+  "basePrice": 0.5
+ },
+ {
+  "id": "sediqullah-atal",
+  "name": "Sediqullah Atal",
+  "country": "Afghanistan",
+  "role": "Batter",
+  "rating": 72,
+  "basePrice": 0.5
+ },
+ {
+  "id": "rahmanullah-gurbaz",
+  "name": "Rahmanullah Gurbaz",
+  "country": "Afghanistan",
+  "role": "Wicketkeeper",
+  "rating": 82,
+  "basePrice": 1
+ },
+ {
+  "id": "mohammad-ishaq",
+  "name": "Mohammad Ishaq",
+  "country": "Afghanistan",
+  "role": "Wicketkeeper",
+  "rating": 64,
+  "basePrice": 0.5
+ },
+ {
+  "id": "rashid-khan",
+  "name": "Rashid Khan",
+  "country": "Afghanistan",
+  "role": "All-rounder",
+  "rating": 95,
+  "basePrice": 2
+ },
+ {
+  "id": "mohammad-nabi",
+  "name": "Mohammad Nabi",
+  "country": "Afghanistan",
+  "role": "All-rounder",
+  "rating": 79,
+  "basePrice": 1
+ },
+ {
+  "id": "gulbadin-naib",
+  "name": "Gulbadin Naib",
+  "country": "Afghanistan",
+  "role": "All-rounder",
+  "rating": 72,
+  "basePrice": 0.5
+ },
+ {
   "id": "azmatullah-omarzai",
   "name": "Azmatullah Omarzai",
   "country": "Afghanistan",
@@ -624,19 +896,1107 @@
   "basePrice": 1.5
  },
  {
+  "id": "shahidullah-kamal",
+  "name": "Shahidullah Kamal",
+  "country": "Afghanistan",
+  "role": "All-rounder",
+  "rating": 62,
+  "basePrice": 0.5
+ },
+ {
   "id": "noor-ahmad",
   "name": "Noor Ahmad",
   "country": "Afghanistan",
-  "role": "Spin bowler",
+  "role": "Bowler",
   "rating": 85,
   "basePrice": 1.5
+ },
+ {
+  "id": "abdullah-ahmadzai",
+  "name": "Abdullah Ahmadzai",
+  "country": "Afghanistan",
+  "role": "Bowler",
+  "rating": 63,
+  "basePrice": 0.5
  },
  {
   "id": "fazalhaq-farooqi",
   "name": "Fazalhaq Farooqi",
   "country": "Afghanistan",
-  "role": "Fast bowler",
+  "role": "Bowler",
   "rating": 77,
+  "basePrice": 0.5
+ },
+ {
+  "id": "naveen-ul-haq",
+  "name": "Naveen Ul Haq",
+  "country": "Afghanistan",
+  "role": "Bowler",
+  "rating": 76,
+  "basePrice": 0.5
+ },
+ {
+  "id": "mujeeb-ur-rahman",
+  "name": "Mujeeb Ur Rahman",
+  "country": "Afghanistan",
+  "role": "Bowler",
+  "rating": 78,
+  "basePrice": 1
+ },
+ {
+  "id": "babar-azam",
+  "name": "Babar Azam",
+  "country": "Pakistan",
+  "role": "Batter",
+  "rating": 87,
+  "basePrice": 1.5
+ },
+ {
+  "id": "fakhar-zaman",
+  "name": "Fakhar Zaman",
+  "country": "Pakistan",
+  "role": "Batter",
+  "rating": 80,
+  "basePrice": 1
+ },
+ {
+  "id": "sahibzada-farhan",
+  "name": "Sahibzada Farhan",
+  "country": "Pakistan",
+  "role": "Batter",
+  "rating": 82,
+  "basePrice": 1
+ },
+ {
+  "id": "khawaja-nafay",
+  "name": "Khawaja Nafay",
+  "country": "Pakistan",
+  "role": "Wicketkeeper",
+  "rating": 68,
+  "basePrice": 0.5
+ },
+ {
+  "id": "usman-khan",
+  "name": "Usman Khan",
+  "country": "Pakistan",
+  "role": "Wicketkeeper",
+  "rating": 72,
+  "basePrice": 0.5
+ },
+ {
+  "id": "salman-agha",
+  "name": "Salman Agha",
+  "country": "Pakistan",
+  "role": "All-rounder",
+  "rating": 78,
+  "basePrice": 1
+ },
+ {
+  "id": "faheem-ashraf",
+  "name": "Faheem Ashraf",
+  "country": "Pakistan",
+  "role": "All-rounder",
+  "rating": 73,
+  "basePrice": 0.5
+ },
+ {
+  "id": "mohammad-nawaz",
+  "name": "Mohammad Nawaz",
+  "country": "Pakistan",
+  "role": "All-rounder",
+  "rating": 79,
+  "basePrice": 1
+ },
+ {
+  "id": "saim-ayub",
+  "name": "Saim Ayub",
+  "country": "Pakistan",
+  "role": "All-rounder",
+  "rating": 83,
+  "basePrice": 1
+ },
+ {
+  "id": "shadab-khan",
+  "name": "Shadab Khan",
+  "country": "Pakistan",
+  "role": "All-rounder",
+  "rating": 80,
+  "basePrice": 1
+ },
+ {
+  "id": "abrar-ahmed",
+  "name": "Abrar Ahmed",
+  "country": "Pakistan",
+  "role": "Bowler",
+  "rating": 81,
+  "basePrice": 1
+ },
+ {
+  "id": "naseem-shah",
+  "name": "Naseem Shah",
+  "country": "Pakistan",
+  "role": "Bowler",
+  "rating": 79,
+  "basePrice": 1
+ },
+ {
+  "id": "salman-mirza",
+  "name": "Salman Mirza",
+  "country": "Pakistan",
+  "role": "Bowler",
+  "rating": 68,
+  "basePrice": 0.5
+ },
+ {
+  "id": "shaheen-shah-afridi",
+  "name": "Shaheen Shah Afridi",
+  "country": "Pakistan",
+  "role": "Bowler",
+  "rating": 87,
+  "basePrice": 1.5
+ },
+ {
+  "id": "usman-tariq",
+  "name": "Usman Tariq",
+  "country": "Pakistan",
+  "role": "Bowler",
+  "rating": 74,
+  "basePrice": 0.5
+ },
+ {
+  "id": "paul-stirling",
+  "name": "Paul Stirling",
+  "country": "Ireland",
+  "role": "All-rounder",
+  "rating": 76,
+  "basePrice": 0.5
+ },
+ {
+  "id": "harry-tector",
+  "name": "Harry Tector",
+  "country": "Ireland",
+  "role": "Batter",
+  "rating": 74,
+  "basePrice": 0.5
+ },
+ {
+  "id": "josh-little",
+  "name": "Josh Little",
+  "country": "Ireland",
+  "role": "Bowler",
+  "rating": 73,
+  "basePrice": 0.5
+ },
+ {
+  "id": "mark-adair",
+  "name": "Mark Adair",
+  "country": "Ireland",
+  "role": "All-rounder",
+  "rating": 72,
+  "basePrice": 0.5
+ },
+ {
+  "id": "curtis-campher",
+  "name": "Curtis Campher",
+  "country": "Ireland",
+  "role": "All-rounder",
+  "rating": 71,
+  "basePrice": 0.5
+ },
+ {
+  "id": "lorcan-tucker",
+  "name": "Lorcan Tucker",
+  "country": "Ireland",
+  "role": "Wicketkeeper",
+  "rating": 70,
+  "basePrice": 0.5
+ },
+ {
+  "id": "george-dockrell",
+  "name": "George Dockrell",
+  "country": "Ireland",
+  "role": "All-rounder",
+  "rating": 67,
+  "basePrice": 0.5
+ },
+ {
+  "id": "gareth-delany",
+  "name": "Gareth Delany",
+  "country": "Ireland",
+  "role": "All-rounder",
+  "rating": 65,
+  "basePrice": 0.5
+ },
+ {
+  "id": "ross-adair",
+  "name": "Ross Adair",
+  "country": "Ireland",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5
+ },
+ {
+  "id": "barry-mccarthy",
+  "name": "Barry McCarthy",
+  "country": "Ireland",
+  "role": "Bowler",
+  "rating": 63,
+  "basePrice": 0.5
+ },
+ {
+  "id": "ben-white",
+  "name": "Ben White",
+  "country": "Ireland",
+  "role": "Bowler",
+  "rating": 62,
+  "basePrice": 0.5
+ },
+ {
+  "id": "matthew-humphreys",
+  "name": "Matthew Humphreys",
+  "country": "Ireland",
+  "role": "Bowler",
+  "rating": 61,
+  "basePrice": 0.5
+ },
+ {
+  "id": "sikandar-raza",
+  "name": "Sikandar Raza",
+  "country": "Zimbabwe",
+  "role": "All-rounder",
+  "rating": 83,
+  "basePrice": 1
+ },
+ {
+  "id": "blessing-muzarabani",
+  "name": "Blessing Muzarabani",
+  "country": "Zimbabwe",
+  "role": "Bowler",
+  "rating": 77,
+  "basePrice": 0.5
+ },
+ {
+  "id": "richard-ngarava",
+  "name": "Richard Ngarava",
+  "country": "Zimbabwe",
+  "role": "Bowler",
+  "rating": 73,
+  "basePrice": 0.5
+ },
+ {
+  "id": "brian-bennett",
+  "name": "Brian Bennett",
+  "country": "Zimbabwe",
+  "role": "All-rounder",
+  "rating": 72,
+  "basePrice": 0.5
+ },
+ {
+  "id": "ryan-burl",
+  "name": "Ryan Burl",
+  "country": "Zimbabwe",
+  "role": "All-rounder",
+  "rating": 68,
+  "basePrice": 0.5
+ },
+ {
+  "id": "wellington-masakadza",
+  "name": "Wellington Masakadza",
+  "country": "Zimbabwe",
+  "role": "Bowler",
+  "rating": 66,
+  "basePrice": 0.5
+ },
+ {
+  "id": "brendan-taylor",
+  "name": "Brendan Taylor",
+  "country": "Zimbabwe",
+  "role": "Wicketkeeper",
+  "rating": 65,
+  "basePrice": 0.5
+ },
+ {
+  "id": "brad-evans",
+  "name": "Brad Evans",
+  "country": "Zimbabwe",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5
+ },
+ {
+  "id": "tadiwanashe-marumani",
+  "name": "Tadiwanashe Marumani",
+  "country": "Zimbabwe",
+  "role": "Batter",
+  "rating": 63,
+  "basePrice": 0.5
+ },
+ {
+  "id": "dion-myers",
+  "name": "Dion Myers",
+  "country": "Zimbabwe",
+  "role": "Batter",
+  "rating": 62,
+  "basePrice": 0.5
+ },
+ {
+  "id": "clive-madande",
+  "name": "Clive Madande",
+  "country": "Zimbabwe",
+  "role": "Wicketkeeper",
+  "rating": 61,
+  "basePrice": 0.5
+ },
+ {
+  "id": "tony-munyonga",
+  "name": "Tony Munyonga",
+  "country": "Zimbabwe",
+  "role": "All-rounder",
+  "rating": 59,
+  "basePrice": 0.5
+ },
+ {
+  "id": "bas-de-leede",
+  "name": "Bas de Leede",
+  "country": "Netherlands",
+  "role": "All-rounder",
+  "rating": 72,
+  "basePrice": 0.5
+ },
+ {
+  "id": "paul-van-meekeren",
+  "name": "Paul van Meekeren",
+  "country": "Netherlands",
+  "role": "Bowler",
+  "rating": 71,
+  "basePrice": 0.5
+ },
+ {
+  "id": "logan-van-beek",
+  "name": "Logan van Beek",
+  "country": "Netherlands",
+  "role": "Bowler",
+  "rating": 70,
+  "basePrice": 0.5
+ },
+ {
+  "id": "scott-edwards",
+  "name": "Scott Edwards",
+  "country": "Netherlands",
+  "role": "Wicketkeeper",
+  "rating": 69,
+  "basePrice": 0.5
+ },
+ {
+  "id": "aryan-dutt",
+  "name": "Aryan Dutt",
+  "country": "Netherlands",
+  "role": "Bowler",
+  "rating": 68,
+  "basePrice": 0.5
+ },
+ {
+  "id": "max-o-dowd",
+  "name": "Max O'Dowd",
+  "country": "Netherlands",
+  "role": "Batter",
+  "rating": 67,
+  "basePrice": 0.5
+ },
+ {
+  "id": "colin-ackermann",
+  "name": "Colin Ackermann",
+  "country": "Netherlands",
+  "role": "All-rounder",
+  "rating": 66,
+  "basePrice": 0.5
+ },
+ {
+  "id": "roelof-van-der-merwe",
+  "name": "Roelof van der Merwe",
+  "country": "Netherlands",
+  "role": "All-rounder",
+  "rating": 65,
+  "basePrice": 0.5
+ },
+ {
+  "id": "michael-levitt",
+  "name": "Michael Levitt",
+  "country": "Netherlands",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5
+ },
+ {
+  "id": "fred-klaassen",
+  "name": "Fred Klaassen",
+  "country": "Netherlands",
+  "role": "Bowler",
+  "rating": 60,
+  "basePrice": 0.5
+ },
+ {
+  "id": "kyle-klein",
+  "name": "Kyle Klein",
+  "country": "Netherlands",
+  "role": "Bowler",
+  "rating": 59,
+  "basePrice": 0.5
+ },
+ {
+  "id": "dipendra-singh-airee",
+  "name": "Dipendra Singh Airee",
+  "country": "Nepal",
+  "role": "Batter",
+  "rating": 75,
+  "basePrice": 0.5
+ },
+ {
+  "id": "sandeep-lamichhane",
+  "name": "Sandeep Lamichhane",
+  "country": "Nepal",
+  "role": "Bowler",
+  "rating": 74,
+  "basePrice": 0.5
+ },
+ {
+  "id": "rohit-paudel",
+  "name": "Rohit Paudel",
+  "country": "Nepal",
+  "role": "All-rounder",
+  "rating": 68,
+  "basePrice": 0.5
+ },
+ {
+  "id": "kushal-bhurtel",
+  "name": "Kushal Bhurtel",
+  "country": "Nepal",
+  "role": "Batter",
+  "rating": 66,
+  "basePrice": 0.5
+ },
+ {
+  "id": "aasif-sheikh",
+  "name": "Aasif Sheikh",
+  "country": "Nepal",
+  "role": "Wicketkeeper",
+  "rating": 65,
+  "basePrice": 0.5
+ },
+ {
+  "id": "karan-kc",
+  "name": "Karan KC",
+  "country": "Nepal",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5
+ },
+ {
+  "id": "gulsan-jha",
+  "name": "Gulsan Jha",
+  "country": "Nepal",
+  "role": "All-rounder",
+  "rating": 63,
+  "basePrice": 0.5
+ },
+ {
+  "id": "sompal-kami",
+  "name": "Sompal Kami",
+  "country": "Nepal",
+  "role": "All-rounder",
+  "rating": 61,
+  "basePrice": 0.5
+ },
+ {
+  "id": "lalit-rajbanshi",
+  "name": "Lalit Rajbanshi",
+  "country": "Nepal",
+  "role": "Bowler",
+  "rating": 60,
+  "basePrice": 0.5
+ },
+ {
+  "id": "sundeep-jora",
+  "name": "Sundeep Jora",
+  "country": "Nepal",
+  "role": "Batter",
+  "rating": 59,
+  "basePrice": 0.5
+ },
+ {
+  "id": "aarif-sheikh",
+  "name": "Aarif Sheikh",
+  "country": "Nepal",
+  "role": "Batter",
+  "rating": 58,
+  "basePrice": 0.5
+ },
+ {
+  "id": "george-munsey",
+  "name": "George Munsey",
+  "country": "Scotland",
+  "role": "Batter",
+  "rating": 72,
+  "basePrice": 0.5
+ },
+ {
+  "id": "brandon-mcmullen",
+  "name": "Brandon McMullen",
+  "country": "Scotland",
+  "role": "All-rounder",
+  "rating": 71,
+  "basePrice": 0.5
+ },
+ {
+  "id": "mark-watt",
+  "name": "Mark Watt",
+  "country": "Scotland",
+  "role": "Bowler",
+  "rating": 69,
+  "basePrice": 0.5
+ },
+ {
+  "id": "richie-berrington",
+  "name": "Richie Berrington",
+  "country": "Scotland",
+  "role": "Batter",
+  "rating": 67,
+  "basePrice": 0.5
+ },
+ {
+  "id": "michael-leask",
+  "name": "Michael Leask",
+  "country": "Scotland",
+  "role": "All-rounder",
+  "rating": 65,
+  "basePrice": 0.5
+ },
+ {
+  "id": "michael-jones",
+  "name": "Michael Jones",
+  "country": "Scotland",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5
+ },
+ {
+  "id": "tom-bruce",
+  "name": "Tom Bruce",
+  "country": "Scotland",
+  "role": "Batter",
+  "rating": 63,
+  "basePrice": 0.5
+ },
+ {
+  "id": "brad-currie",
+  "name": "Brad Currie",
+  "country": "Scotland",
+  "role": "Bowler",
+  "rating": 62,
+  "basePrice": 0.5
+ },
+ {
+  "id": "matthew-cross",
+  "name": "Matthew Cross",
+  "country": "Scotland",
+  "role": "Wicketkeeper",
+  "rating": 61,
+  "basePrice": 0.5
+ },
+ {
+  "id": "chris-greaves",
+  "name": "Chris Greaves",
+  "country": "Scotland",
+  "role": "Bowler",
+  "rating": 60,
+  "basePrice": 0.5
+ },
+ {
+  "id": "brad-wheal",
+  "name": "Brad Wheal",
+  "country": "Scotland",
+  "role": "Bowler",
+  "rating": 59,
+  "basePrice": 0.5
+ },
+ {
+  "id": "andries-gous",
+  "name": "Andries Gous",
+  "country": "USA",
+  "role": "Wicketkeeper",
+  "rating": 70,
+  "basePrice": 0.5
+ },
+ {
+  "id": "saurabh-netravalkar",
+  "name": "Saurabh Netravalkar",
+  "country": "USA",
+  "role": "Bowler",
+  "rating": 68,
+  "basePrice": 0.5
+ },
+ {
+  "id": "harmeet-singh",
+  "name": "Harmeet Singh",
+  "country": "USA",
+  "role": "All-rounder",
+  "rating": 67,
+  "basePrice": 0.5
+ },
+ {
+  "id": "monank-patel",
+  "name": "Monank Patel",
+  "country": "USA",
+  "role": "Batter",
+  "rating": 66,
+  "basePrice": 0.5
+ },
+ {
+  "id": "ali-khan",
+  "name": "Ali Khan",
+  "country": "USA",
+  "role": "Bowler",
+  "rating": 65,
+  "basePrice": 0.5
+ },
+ {
+  "id": "shadley-van-schalkwyk",
+  "name": "Shadley van Schalkwyk",
+  "country": "USA",
+  "role": "All-rounder",
+  "rating": 63,
+  "basePrice": 0.5
+ },
+ {
+  "id": "milind-kumar",
+  "name": "Milind Kumar",
+  "country": "USA",
+  "role": "All-rounder",
+  "rating": 62,
+  "basePrice": 0.5
+ },
+ {
+  "id": "sanjay-krishnamurthi",
+  "name": "Sanjay Krishnamurthi",
+  "country": "USA",
+  "role": "All-rounder",
+  "rating": 61,
+  "basePrice": 0.5
+ },
+ {
+  "id": "shubham-ranjane",
+  "name": "Shubham Ranjane",
+  "country": "USA",
+  "role": "All-rounder",
+  "rating": 60,
+  "basePrice": 0.5
+ },
+ {
+  "id": "nosthush-kenjige",
+  "name": "Nosthush Kenjige",
+  "country": "USA",
+  "role": "Bowler",
+  "rating": 59,
+  "basePrice": 0.5
+ },
+ {
+  "id": "saiteja-mukkamalla",
+  "name": "Saiteja Mukkamalla",
+  "country": "USA",
+  "role": "Batter",
+  "rating": 58,
+  "basePrice": 0.5
+ },
+ {
+  "id": "yuvraj-samra",
+  "name": "Yuvraj Samra",
+  "country": "Canada",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5
+ },
+ {
+  "id": "nicholas-kirton",
+  "name": "Nicholas Kirton",
+  "country": "Canada",
+  "role": "All-rounder",
+  "rating": 62,
+  "basePrice": 0.5
+ },
+ {
+  "id": "saad-bin-zafar",
+  "name": "Saad Bin Zafar",
+  "country": "Canada",
+  "role": "All-rounder",
+  "rating": 61,
+  "basePrice": 0.5
+ },
+ {
+  "id": "dilpreet-bajwa",
+  "name": "Dilpreet Bajwa",
+  "country": "Canada",
+  "role": "All-rounder",
+  "rating": 60,
+  "basePrice": 0.5
+ },
+ {
+  "id": "shreyas-movva",
+  "name": "Shreyas Movva",
+  "country": "Canada",
+  "role": "Wicketkeeper",
+  "rating": 58,
+  "basePrice": 0.5
+ },
+ {
+  "id": "dilon-heyliger",
+  "name": "Dilon Heyliger",
+  "country": "Canada",
+  "role": "Bowler",
+  "rating": 57,
+  "basePrice": 0.5
+ },
+ {
+  "id": "kaleem-sana",
+  "name": "Kaleem Sana",
+  "country": "Canada",
+  "role": "Bowler",
+  "rating": 56,
+  "basePrice": 0.5
+ },
+ {
+  "id": "harsh-thaker",
+  "name": "Harsh Thaker",
+  "country": "Canada",
+  "role": "All-rounder",
+  "rating": 55,
+  "basePrice": 0.5
+ },
+ {
+  "id": "ravinderpal-singh",
+  "name": "Ravinderpal Singh",
+  "country": "Canada",
+  "role": "Batter",
+  "rating": 52,
+  "basePrice": 0.5
+ },
+ {
+  "id": "ansh-patel",
+  "name": "Ansh Patel",
+  "country": "Canada",
+  "role": "Bowler",
+  "rating": 51,
+  "basePrice": 0.5
+ },
+ {
+  "id": "gerhard-erasmus",
+  "name": "Gerhard Erasmus",
+  "country": "Namibia",
+  "role": "All-rounder",
+  "rating": 69,
+  "basePrice": 0.5
+ },
+ {
+  "id": "ruben-trumpelmann",
+  "name": "Ruben Trumpelmann",
+  "country": "Namibia",
+  "role": "Bowler",
+  "rating": 68,
+  "basePrice": 0.5
+ },
+ {
+  "id": "jan-nicol-loftie-eaton",
+  "name": "Jan Nicol Loftie-Eaton",
+  "country": "Namibia",
+  "role": "All-rounder",
+  "rating": 67,
+  "basePrice": 0.5
+ },
+ {
+  "id": "jj-smit",
+  "name": "JJ Smit",
+  "country": "Namibia",
+  "role": "All-rounder",
+  "rating": 65,
+  "basePrice": 0.5
+ },
+ {
+  "id": "jan-frylinck",
+  "name": "Jan Frylinck",
+  "country": "Namibia",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5
+ },
+ {
+  "id": "bernard-scholtz",
+  "name": "Bernard Scholtz",
+  "country": "Namibia",
+  "role": "Bowler",
+  "rating": 61,
+  "basePrice": 0.5
+ },
+ {
+  "id": "zane-green",
+  "name": "Zane Green",
+  "country": "Namibia",
+  "role": "Wicketkeeper",
+  "rating": 57,
+  "basePrice": 0.5
+ },
+ {
+  "id": "malan-kruger",
+  "name": "Malan Kruger",
+  "country": "Namibia",
+  "role": "Batter",
+  "rating": 56,
+  "basePrice": 0.5
+ },
+ {
+  "id": "louren-steenkamp",
+  "name": "Louren Steenkamp",
+  "country": "Namibia",
+  "role": "Batter",
+  "rating": 55,
+  "basePrice": 0.5
+ },
+ {
+  "id": "ben-shikongo",
+  "name": "Ben Shikongo",
+  "country": "Namibia",
+  "role": "Bowler",
+  "rating": 54,
+  "basePrice": 0.5
+ },
+ {
+  "id": "muhammad-waseem",
+  "name": "Muhammad Waseem",
+  "country": "UAE",
+  "role": "Batter",
+  "rating": 74,
+  "basePrice": 0.5
+ },
+ {
+  "id": "alishan-sharafu",
+  "name": "Alishan Sharafu",
+  "country": "UAE",
+  "role": "Batter",
+  "rating": 65,
+  "basePrice": 0.5
+ },
+ {
+  "id": "junaid-siddique",
+  "name": "Junaid Siddique",
+  "country": "UAE",
+  "role": "Bowler",
+  "rating": 63,
+  "basePrice": 0.5
+ },
+ {
+  "id": "haider-ali",
+  "name": "Haider Ali",
+  "country": "UAE",
+  "role": "Bowler",
+  "rating": 60,
+  "basePrice": 0.5
+ },
+ {
+  "id": "muhammad-jawadullah",
+  "name": "Muhammad Jawadullah",
+  "country": "UAE",
+  "role": "Bowler",
+  "rating": 59,
+  "basePrice": 0.5
+ },
+ {
+  "id": "aryansh-sharma",
+  "name": "Aryansh Sharma",
+  "country": "UAE",
+  "role": "Wicketkeeper",
+  "rating": 58,
+  "basePrice": 0.5
+ },
+ {
+  "id": "dhruv-parashar",
+  "name": "Dhruv Parashar",
+  "country": "UAE",
+  "role": "All-rounder",
+  "rating": 55,
+  "basePrice": 0.5
+ },
+ {
+  "id": "muhammad-zohaib",
+  "name": "Muhammad Zohaib",
+  "country": "UAE",
+  "role": "Batter",
+  "rating": 54,
+  "basePrice": 0.5
+ },
+ {
+  "id": "muhammad-rohid",
+  "name": "Muhammad Rohid",
+  "country": "UAE",
+  "role": "Bowler",
+  "rating": 53,
+  "basePrice": 0.5
+ },
+ {
+  "id": "sohaib-khan",
+  "name": "Sohaib Khan",
+  "country": "UAE",
+  "role": "Batter",
+  "rating": 52,
+  "basePrice": 0.5
+ },
+ {
+  "id": "jatinder-singh",
+  "name": "Jatinder Singh",
+  "country": "Oman",
+  "role": "Batter",
+  "rating": 62,
+  "basePrice": 0.5
+ },
+ {
+  "id": "shakeel-ahmad",
+  "name": "Shakeel Ahmad",
+  "country": "Oman",
+  "role": "Bowler",
+  "rating": 58,
+  "basePrice": 0.5
+ },
+ {
+  "id": "shah-faisal",
+  "name": "Shah Faisal",
+  "country": "Oman",
+  "role": "Bowler",
+  "rating": 57,
+  "basePrice": 0.5
+ },
+ {
+  "id": "hammad-mirza",
+  "name": "Hammad Mirza",
+  "country": "Oman",
+  "role": "Wicketkeeper",
+  "rating": 56,
+  "basePrice": 0.5
+ },
+ {
+  "id": "mohammad-nadeem",
+  "name": "Mohammad Nadeem",
+  "country": "Oman",
+  "role": "All-rounder",
+  "rating": 55,
+  "basePrice": 0.5
+ },
+ {
+  "id": "vinayak-shukla",
+  "name": "Vinayak Shukla",
+  "country": "Oman",
+  "role": "Wicketkeeper",
+  "rating": 54,
+  "basePrice": 0.5
+ },
+ {
+  "id": "wasim-ali",
+  "name": "Wasim Ali",
+  "country": "Oman",
+  "role": "All-rounder",
+  "rating": 53,
+  "basePrice": 0.5
+ },
+ {
+  "id": "jiten-ramanandi",
+  "name": "Jiten Ramanandi",
+  "country": "Oman",
+  "role": "Bowler",
+  "rating": 52,
+  "basePrice": 0.5
+ },
+ {
+  "id": "sufyan-mehmood",
+  "name": "Sufyan Mehmood",
+  "country": "Oman",
+  "role": "Bowler",
+  "rating": 51,
+  "basePrice": 0.5
+ },
+ {
+  "id": "nadeem-khan",
+  "name": "Nadeem Khan",
+  "country": "Oman",
+  "role": "All-rounder",
+  "rating": 50,
+  "basePrice": 0.5
+ },
+ {
+  "id": "jj-smuts",
+  "name": "JJ Smuts",
+  "country": "Italy",
+  "role": "All-rounder",
+  "rating": 63,
+  "basePrice": 0.5
+ },
+ {
+  "id": "grant-stewart",
+  "name": "Grant Stewart",
+  "country": "Italy",
+  "role": "All-rounder",
+  "rating": 61,
+  "basePrice": 0.5
+ },
+ {
+  "id": "wayne-madsen",
+  "name": "Wayne Madsen",
+  "country": "Italy",
+  "role": "Batter",
+  "rating": 60,
+  "basePrice": 0.5
+ },
+ {
+  "id": "harry-manenti",
+  "name": "Harry Manenti",
+  "country": "Italy",
+  "role": "All-rounder",
+  "rating": 57,
+  "basePrice": 0.5
+ },
+ {
+  "id": "crishan-kalugamage",
+  "name": "Crishan Kalugamage",
+  "country": "Italy",
+  "role": "Bowler",
+  "rating": 56,
+  "basePrice": 0.5
+ },
+ {
+  "id": "thomas-draca",
+  "name": "Thomas Draca",
+  "country": "Italy",
+  "role": "Bowler",
+  "rating": 55,
+  "basePrice": 0.5
+ },
+ {
+  "id": "ben-manenti",
+  "name": "Ben Manenti",
+  "country": "Italy",
+  "role": "Bowler",
+  "rating": 54,
+  "basePrice": 0.5
+ },
+ {
+  "id": "justin-mosca",
+  "name": "Justin Mosca",
+  "country": "Italy",
+  "role": "Batter",
+  "rating": 53,
+  "basePrice": 0.5
+ },
+ {
+  "id": "anthony-mosca",
+  "name": "Anthony Mosca",
+  "country": "Italy",
+  "role": "Batter",
+  "rating": 52,
   "basePrice": 0.5
  }
 ]

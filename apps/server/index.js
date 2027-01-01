@@ -21,7 +21,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'dev-only-change-me';
 // The server also serves the built web app, so CORS only matters in local dev.
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
 const BREAK_MS = Number(process.env.BREAK_MS ?? 3000);
-const POOLS = { quick: 30, standard: 50, full: PLAYERS.length };
+const POOLS = { quick: 30, standard: 60, large: 120, full: PLAYERS.length };
 const COLOURS = ['#e0334c', '#f28c18', '#f2c12e', '#1fa86b', '#14a6b8', '#2f6fed', '#8652d9', '#d94a9c'];
 const BOT_NAMES = ['Harbour Hawks', 'Desert Comets', 'Monsoon Kings', 'Summit Rhinos', 'Delta Sharks',
   'Ember Foxes', 'Northern Owls', 'Coastal Cobras', 'Granite Bulls', 'Velvet Panthers'];
