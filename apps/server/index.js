@@ -44,11 +44,48 @@ const auth = (req, res, next) => {
 
 app.get('/api/health', (_, res) => res.json({ ok: true }));
 
+// ---- Admin: who has played since the server started (in memory only). ----
+const startedAt = Date.now();
+const seen = new Map(); // user id -> { id, name, first, last }
+function track(user) {
+  const now = Date.now();
+  const entry = seen.get(user.id);
+  if (entry) { entry.last = now; return; }
+  if (seen.size >= 10000) seen.delete(seen.keys().next().value);
+  seen.set(user.id, { id: user.id, name: user.username, first: now, last: now });
+}
+
+const digest = (v) => crypto.createHash('sha256').update(String(v)).digest();
+let failures = [];
+app.get('/api/admin/stats', (req, res) => {
+  const key = process.env.ADMIN_KEY;
+  if (!key) return res.status(404).json({ error: 'The admin page is not set up' });
+  failures = failures.filter(t => Date.now() - t < 60_000);
+  const ok = crypto.timingSafeEqual(digest(req.headers['x-admin-key'] || ''), digest(key));
+  // A long random key makes guessing impractical; this just slows attempts down.
+  if (!ok) {
+    if (failures.length >= 20) return res.status(429).json({ error: 'Too many wrong attempts. Wait a minute.' });
+    failures.push(Date.now());
+    return res.status(401).json({ error: 'Wrong password' });
+  }
+  const list = [...rooms.values()].map(r => ({
+    code: r.code, name: r.state.name, status: r.state.status,
+    online: [...r.participants.values()].filter(p => p.online).map(p => p.username),
+    teams: Object.values(r.state.teams).map(t => t.name),
+  }));
+  res.set('Cache-Control', 'no-store').json({
+    since: startedAt, rooms: list,
+    online: list.flatMap(r => r.online),
+    players: [...seen.values()].sort((a, b) => b.last - a.last),
+  });
+});
+
 // Guest sign-in: a display name is all a player needs.
 app.post('/api/session', (req, res) => {
   const username = clean(req.body?.name, 24);
   if (!username) return res.status(400).json({ error: 'Enter your name' });
   const user = { id: 'u_' + crypto.randomBytes(8).toString('hex'), username };
+  track(user);
   res.json({ token: jwt.sign(user, JWT_SECRET, { expiresIn: '7d' }), user });
 });
 
@@ -233,6 +270,7 @@ io.on('connection', (socket) => {
     if (!r) return reply({ error: 'Room not found. It may have closed.' });
     if (r.banned.has(uid)) return reply({ error: 'The host removed you from this room.' });
     socket.join(r.code);
+    track(socket.user);
     socket.data.room = r.code;
     const p = r.participants.get(uid);
     if (p) p.online = true;
@@ -244,6 +282,7 @@ io.on('connection', (socket) => {
   socket.on('disconnect', () => {
     const r = room();
     if (!r) return;
+    track(socket.user);
     const p = r.participants.get(uid);
     if (p) p.online = socketsIn(r.code).some(s => s.user.id === uid);
     if (![...r.participants.values()].some(x => x.online)) r.idleSince = Date.now();

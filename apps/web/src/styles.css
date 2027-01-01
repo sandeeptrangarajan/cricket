@@ -162,3 +162,10 @@ button.link { background: none; border: none; color: var(--soft); font-weight: 4
 .franchises { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .5rem; margin-bottom: 1rem; }
 .franchises button { display: flex; align-items: center; gap: .6rem; text-align: left; line-height: 1.2; padding: .5rem .6rem; }
 .franchises button span { display: flex; flex-direction: column; }
+
+.admin { display: grid; gap: 1rem; align-content: start; }
+.totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.totals strong { display: block; font: 800 2.4rem var(--display); color: var(--willow); }
+.totals span { color: var(--soft); font-size: .9rem; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: .4rem .6rem .4rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }

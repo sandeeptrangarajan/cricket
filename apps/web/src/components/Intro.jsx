@@ -11,6 +11,7 @@ export default function Intro({ onDone }) {
       <p>International and IPL stars. Your purse. Their price.</p>
       <button className="primary" autoFocus onClick={() => { playAnthem(); onDone(); }}>Enter the auction</button>
       <button className="link" onClick={onDone}>Enter without music</button>
+      <small>The organiser can see your player name and when you played.</small>
     </main>
   );
 }

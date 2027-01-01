@@ -16,7 +16,7 @@ const until = (sock, pred) => new Promise(res => {
 const send = (sock, ev, data = {}) => new Promise(res => sock.emit(ev, data, res));
 
 test('full multiplayer flow', { timeout: 30000 }, async () => {
-  const srv = spawn('node', ['index.js'], { cwd: __dirname, env: { ...process.env, PORT, BREAK_MS: '0' } });
+  const srv = spawn('node', ['index.js'], { cwd: __dirname, env: { ...process.env, PORT, BREAK_MS: '0', ADMIN_KEY: 'test-key' } });
   srv.stderr.on('data', d => process.stderr.write(d));
   await wait(800);
   const socks = [];
@@ -30,6 +30,9 @@ test('full multiplayer flow', { timeout: 30000 }, async () => {
     const [h, a, b] = await Promise.all(['Host', 'Alice', 'Bob'].map(name => post('/api/session', { name })));
     const { code } = await post('/api/rooms', { budget: 100, timerSeconds: 2, increment: 0.5 }, h.token);
     assert.match(code, /^\d{6}$/);
+    const stats = (key) => fetch(BASE + '/api/admin/stats', { headers: { 'x-admin-key': key } });
+    assert.equal((await stats('nope')).status, 401);
+    assert.equal((await (await stats('test-key')).json()).players.length, 3);
 
     const host = await connect(h), alice = await connect(a), bob = await connect(b);
     for (const s of [host, alice, bob]) assert.ok((await send(s, 'join_room', { code })).ok);

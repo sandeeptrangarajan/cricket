@@ -1,6 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { api, store } from './api.js';
 import Home from './views/Home.jsx';
+import Admin from './views/Admin.jsx';
 import Room from './views/Room.jsx';
 import Intro from './components/Intro.jsx';
 
@@ -27,6 +28,7 @@ export default function App() {
     return s;
   };
 
+  if (location.pathname === '/admin') return <Admin />;
   if (!entered) return <Intro onDone={() => setEntered(true)} />;
   if (code && session) return <Room code={code} session={session} onLeave={() => go(null)} onExpired={expired} />;
   return <Home session={session} invite={code} signIn={signIn} onEnter={go} />;

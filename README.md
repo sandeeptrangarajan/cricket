@@ -36,6 +36,10 @@ No photos are included; see `apps/web/public/players/README.txt` to add your own
 ## Entry music
 An original tune plays after "Enter the auction". To use your own licensed song, add it as `apps/web/public/entry.mp3`.
 
+## Admin page
+Set the `ADMIN_KEY` environment variable, then open `/admin`. It shows who is online, the rooms,
+and everyone who has played since the server last started. It is kept in memory only.
+
 ## Limits
 - Rooms are kept in memory. A restart or redeploy ends running games.
 - Render's free plan sleeps when idle, so the first visit can take about a minute.
