@@ -8,6 +8,7 @@ const cors = require('cors');
 const jwt = require('jsonwebtoken');
 const { Server } = require('socket.io');
 const E = require('@t20/engine');
+const FRANCHISES = require('../../seed/franchises.json');
 // Photos dropped into the web app's public/players folder are picked up at startup.
 const PHOTO_DIR = path.join(__dirname, '../web/public/players');
 const PHOTOS = fs.existsSync(PHOTO_DIR) ? fs.readdirSync(PHOTO_DIR) : [];
@@ -116,7 +117,7 @@ function view(r, viewerId) {
     code: r.code, name: s.name, status: s.status, isHost: r.hostId === viewerId, approval: r.approval,
     config: { budget: s.budget, timerSeconds: s.timerSeconds, increment: s.increment, maxTeams: s.maxTeams,
       squadMax: s.squadMax, overseasMax: s.overseasMax, indianMax: s.domesticMax, xiOverseas: E.XI_OVERSEAS },
-    teams: Object.values(s.teams).map(t => ({ id: t.id, name: t.name, colour: t.colour, purse: t.purse,
+    teams: Object.values(s.teams).map(t => ({ id: t.id, name: t.name, colour: t.colour, abbr: t.abbr, purse: t.purse,
       squad: t.squad.map(pub), isMine: t.ownerId === viewerId, isBot: r.bots.has(t.id),
       online: r.bots.has(t.id) || !!r.participants.get(t.ownerId)?.online })),
     participants: [...r.participants.values()].map(p => ({ id: p.id, username: p.username, approved: p.approved, online: p.online })),
@@ -249,17 +250,20 @@ io.on('connection', (socket) => {
     broadcast(r);
   });
 
-  const addTeam = (r, id, name, ownerId, colour) => {
-    const taken = Object.values(r.state.teams).map(t => t.colour);
-    const free = COLOURS.filter(c => !taken.includes(c));
+  const addTeam = (r, id, name, ownerId, look = {}) => {
+    const teams = Object.values(r.state.teams);
+    if (teams.some(t => t.name.toLowerCase() === name.toLowerCase())) err('NAME_TAKEN', 'Another team already has that name');
+    const free = COLOURS.filter(c => !teams.some(t => t.colour === c));
     E.addTeam(r.state, { id, name, ownerId });
-    r.state.teams[id].colour = COLOURS.includes(colour) && !taken.includes(colour) ? colour : (free[0] || COLOURS[taken.length % COLOURS.length]);
+    Object.assign(r.state.teams[id], { colour: look.colour || free[0] || COLOURS[teams.length % COLOURS.length], abbr: look.abbr });
   };
 
-  on('claim_team', (r, { name, colour }) => {
+  // Either an IPL franchise (by short code) or a team name of the player's own.
+  on('claim_team', (r, { name, franchise }) => {
     const p = r.participants.get(uid);
     if (!p?.approved) err('NOT_APPROVED', 'Waiting for the host to let you in');
-    addTeam(r, 't_' + uid, clean(name, 28) || `${p.username} XI`, uid, colour);
+    const f = FRANCHISES.find(x => x.abbr === franchise);
+    addTeam(r, 't_' + uid, f ? f.name : clean(name, 28) || `${p.username} XI`, uid, f);
   });
 
   on('add_bot', (r) => {
@@ -328,7 +332,7 @@ io.on('connection', (socket) => {
     r.state = makeState(r.cfg);
     r.lastResult = null; r.secondRound = false; r.xi = new Map();
     r.bots.forEach((_, id) => r.bots.set(id, {}));
-    old.forEach(t => addTeam(r, t.id, t.name, t.ownerId, t.colour));
+    old.forEach(t => addTeam(r, t.id, t.name, t.ownerId, { colour: t.colour, abbr: t.abbr }));
   }, { host: true });
 
   const needXI = (r) => {

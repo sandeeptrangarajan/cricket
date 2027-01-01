@@ -1,0 +1,12 @@
+[
+ {"abbr":"CSK","name":"Chennai Super Kings","colour":"#d9a300"},
+ {"abbr":"MI","name":"Mumbai Indians","colour":"#0057b8"},
+ {"abbr":"RCB","name":"Royal Challengers Bengaluru","colour":"#c8102e"},
+ {"abbr":"KKR","name":"Kolkata Knight Riders","colour":"#4b2a7a"},
+ {"abbr":"SRH","name":"Sunrisers Hyderabad","colour":"#ee6a1f"},
+ {"abbr":"RR","name":"Rajasthan Royals","colour":"#d62f86"},
+ {"abbr":"PBKS","name":"Punjab Kings","colour":"#a4161a"},
+ {"abbr":"DC","name":"Delhi Capitals","colour":"#17449b"},
+ {"abbr":"GT","name":"Gujarat Titans","colour":"#1b2a4a"},
+ {"abbr":"LSG","name":"Lucknow Super Giants","colour":"#00879e"}
+]

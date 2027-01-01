@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { api, shuffle } from '../api.js';
 import { PlayerCard } from '../components/bits.jsx';
+import ThemeButton from '../components/ThemeButton.jsx';
 import Gallery from '../components/Gallery.jsx';
 
 export default function Home({ session, invite, signIn, onEnter }) {
@@ -48,6 +49,7 @@ export default function Home({ session, invite, signIn, onEnter }) {
       </section>
 
       <section className="panel">
+        <ThemeButton />
         <label htmlFor="name">Your name</label>
         <input id="name" value={name} maxLength={24} autoComplete="nickname" placeholder="What should others call you?" onChange={(e) => setName(e.target.value)} />
         {error && <p className="error" role="alert">{error}</p>}

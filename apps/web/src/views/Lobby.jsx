@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
 import { fmt } from '../api.js';
-import { COLOURS, Crest } from '../components/bits.jsx';
+import { Crest } from '../components/bits.jsx';
+import FRANCHISES from '../../../../seed/franchises.json';
 import Chat from './Chat.jsx';
 
 export default function Lobby({ state, emit, session, flash }) {
   const [name, setName] = useState('');
-  const [colour, setColour] = useState('');
   const me = state.teams.find(t => t.isMine);
   const mine = state.participants.find(p => p.id === session.user.id);
-  const taken = state.teams.map(t => t.colour);
-  const chosen = colour && !taken.includes(colour) ? colour : COLOURS.find(c => !taken.includes(c)) || COLOURS[0];
+  const taken = state.teams.map(t => t.name.toLowerCase());
   const link = `${location.origin}${location.pathname}?room=${state.code}`;
   const copy = async () => {
     try { await navigator.clipboard.writeText(link); flash('Invite link copied'); }
@@ -42,17 +41,25 @@ export default function Lobby({ state, emit, session, flash }) {
         </ul>
 
         {!me && mine?.approved && !full && (
-          <form className="claim" onSubmit={(e) => { e.preventDefault(); emit('claim_team', { name, colour: chosen }); }}>
-            <label htmlFor="tname">Name your team</label>
-            <input id="tname" value={name} maxLength={28} placeholder={`${session.user.username} XI`} onChange={(e) => setName(e.target.value)} />
-            <div className="swatches">
-              {COLOURS.map(c => (
-                <button type="button" key={c} aria-label={`Team colour ${c}`} aria-pressed={c === chosen} disabled={taken.includes(c)}
-                  style={{ background: c }} onClick={() => setColour(c)} />
-              ))}
+          <div className="claim">
+            <h3>Pick an IPL team</h3>
+            <div className="franchises">
+              {FRANCHISES.map(f => {
+                const used = taken.includes(f.name.toLowerCase());
+                return (
+                  <button type="button" key={f.abbr} disabled={used} onClick={() => emit('claim_team', { franchise: f.abbr })}>
+                    <Crest team={f} size={34} />
+                    <span>{f.name}{used && <small>Taken</small>}</span>
+                  </button>
+                );
+              })}
             </div>
-            <button className="primary wide">Create my team</button>
-          </form>
+            <form onSubmit={(e) => { e.preventDefault(); emit('claim_team', { name }); }}>
+              <label htmlFor="tname">Or use your own team name</label>
+              <input id="tname" value={name} maxLength={28} placeholder={`${session.user.username} XI`} onChange={(e) => setName(e.target.value)} />
+              <button className="primary wide">Create my team</button>
+            </form>
+          </div>
         )}
         {!mine?.approved && <p>Waiting for the host to let you in.</p>}
 

@@ -34,6 +34,7 @@ test('full multiplayer flow', { timeout: 30000 }, async () => {
     const host = await connect(h), alice = await connect(a), bob = await connect(b);
     for (const s of [host, alice, bob]) assert.ok((await send(s, 'join_room', { code })).ok);
     assert.ok((await send(alice, 'claim_team', { name: 'Alpha' })).ok);
+    assert.match((await send(bob, 'claim_team', { name: 'alpha' })).error, /already has that name/);
     assert.ok((await send(bob, 'claim_team', { name: 'Beta' })).ok);
     assert.ok((await send(alice, 'start')).error, 'only the host can start');
     assert.ok((await send(alice, 'add_bot')).error, 'only the host can add bots');

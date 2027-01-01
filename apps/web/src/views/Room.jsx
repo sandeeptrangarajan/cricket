@@ -5,6 +5,7 @@ import { beep } from '../sound.js';
 import Lobby from './Lobby.jsx';
 import Stage from './Stage.jsx';
 import Results from './Results.jsx';
+import ThemeButton from '../components/ThemeButton.jsx';
 import Gallery from '../components/Gallery.jsx';
 
 export default function Room({ code, session, onLeave, onExpired }) {
@@ -56,6 +57,7 @@ export default function Room({ code, session, onLeave, onExpired }) {
       <header className="topbar">
         <div className="title"><h1>{state.name}</h1><span className="muted">Room {state.code}{!online && <b className="error"> Reconnecting…</b>}</span></div>
         <div className="tools">
+          <ThemeButton />
           <button onClick={() => setGallery(true)}>Players</button>
           <button onClick={() => setMuted(!muted)} aria-pressed={muted}>{muted ? 'Sound off' : 'Sound on'}</button>
           <button onClick={onLeave}>Leave</button>
