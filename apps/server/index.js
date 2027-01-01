@@ -54,14 +54,20 @@ app.post('/api/session', (req, res) => {
 app.get('/api/players', (_, res) => res.json(PLAYERS));
 
 // Best players go first in every pool, shuffled within each tier.
-// The player list is sized to the number of teams: enough Indian and overseas
-// players for every squad plus spares. Stronger players are likelier to appear.
+// The list is sized to the number of teams: enough Indian and overseas players for
+// every squad plus spares. Who is picked and the order they appear are fully random.
 function buildQueue(teams) {
-  const mix = (a) => a.map(v => [crypto.randomInt(1e9), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
-  const draw = (overseas, count) => PLAYERS.filter(p => p.overseas === overseas)
-    .map(p => [p.rating + crypto.randomInt(25), p]).sort((a, b) => b[0] - a[0]).slice(0, count).map(x => x[1]);
+  const shuffle = (list) => {
+    const a = [...list];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = crypto.randomInt(i + 1);
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const draw = (overseas, count) => shuffle(PLAYERS.filter(p => p.overseas === overseas)).slice(0, count);
   const chosen = [...draw(false, Math.ceil(teams * SQUAD.indian * 1.25)), ...draw(true, Math.ceil(teams * SQUAD.overseas * 1.6))];
-  return [chosen.filter(p => p.rating >= 85), chosen.filter(p => p.rating < 85)].flatMap(mix).map(p => ({ ...p }));
+  return shuffle(chosen).map(p => ({ ...p }));
 }
 
 function makeState(cfg) {
