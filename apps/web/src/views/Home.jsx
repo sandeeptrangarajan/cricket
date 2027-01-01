@@ -9,6 +9,7 @@ export default function Home({ session, invite, signIn, onEnter }) {
   const [joinCode, setJoinCode] = useState(invite || '');
   const [rooms, setRooms] = useState([]);
   const [stars, setStars] = useState([]);
+  const [count, setCount] = useState({ full: '', ipl: '' });
   const [gallery, setGallery] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -17,8 +18,8 @@ export default function Home({ session, invite, signIn, onEnter }) {
   useEffect(() => {
     const load = () => api('/api/rooms').then(setRooms).catch(() => {});
     load(); const t = setInterval(load, 8000);
-    api('/api/players').then(p => setStars([...p].sort((a, b) => b.rating - a.rating)
-      .filter((x, i, a) => a.findIndex(y => y.role === x.role) === i).slice(0, 3))).catch(() => {});
+    api('/api/players').then(p => { setCount({ full: p.length, ipl: p.filter(x => x.ipl).length }); setStars([...p].sort((a, b) => b.rating - a.rating)
+      .filter((x, i, a) => a.findIndex(y => y.role === x.role) === i).slice(0, 3)); }).catch(() => {});
     return () => clearInterval(t);
   }, []);
 
@@ -43,7 +44,7 @@ export default function Home({ session, invite, signIn, onEnter }) {
     <main className="home">
       <section className="hero">
         <h1>Global T20 Auction</h1>
-        <p>Bid against your friends for 250 international cricketers. The strongest XI wins the night.</p>
+        <p>Bid against your friends for {count.full} international and IPL cricketers. The strongest XI wins the night.</p>
         <div className="fan">{stars.map(p => <PlayerCard key={p.id} player={p} />)}</div>
         <button className="ghost" onClick={() => setGallery(true)}>See all players</button>
       </section>
@@ -77,7 +78,8 @@ export default function Home({ session, invite, signIn, onEnter }) {
                 <option value="quick">Quick, 30 players</option>
                 <option value="standard">Standard, 60 players</option>
                 <option value="large">Large, 120 players</option>
-                <option value="full">Full, 250 players</option>
+                <option value="ipl">IPL squads, {count.ipl} players</option>
+                <option value="full">Everyone, {count.full} players</option>
               </select></label>
             <label>Purse per team (₹ Cr)
               <input type="number" min={50} max={120} value={form.budget} onChange={set('budget')} /></label>

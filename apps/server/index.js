@@ -21,7 +21,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'dev-only-change-me';
 // The server also serves the built web app, so CORS only matters in local dev.
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
 const BREAK_MS = Number(process.env.BREAK_MS ?? 3000);
-const POOLS = { quick: 30, standard: 60, large: 120, full: PLAYERS.length };
+const POOLS = { quick: 30, standard: 60, large: 120, ipl: PLAYERS.filter(p => p.ipl).length, full: PLAYERS.length };
 const COLOURS = ['#e0334c', '#f28c18', '#f2c12e', '#1fa86b', '#14a6b8', '#2f6fed', '#8652d9', '#d94a9c'];
 const BOT_NAMES = ['Harbour Hawks', 'Desert Comets', 'Monsoon Kings', 'Summit Rhinos', 'Delta Sharks',
   'Ember Foxes', 'Northern Owls', 'Coastal Cobras', 'Granite Bulls', 'Velvet Panthers'];
@@ -54,15 +54,19 @@ app.post('/api/session', (req, res) => {
 app.get('/api/players', (_, res) => res.json(PLAYERS));
 
 // Best players go first in every pool, shuffled within each tier.
-function buildQueue(size) {
+// Short games draw from the stronger players; "ipl" uses only IPL squad members.
+function buildQueue(pool) {
+  const size = POOLS[pool];
+  const from = pool === 'ipl' ? PLAYERS.filter(p => p.ipl)
+    : [...PLAYERS].sort((a, b) => b.rating - a.rating).slice(0, pool === 'full' ? PLAYERS.length : size * 4);
   const mix = (a) => a.map(v => [crypto.randomInt(1e9), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
-  const chosen = mix(PLAYERS).slice(0, size);
+  const chosen = mix(from).slice(0, size);
   return [chosen.filter(p => p.rating >= 85), chosen.filter(p => p.rating < 85)].flatMap(mix).map(p => ({ ...p }));
 }
 
 function makeState(cfg) {
   return E.createAuctionState({ ...cfg, minTeams: 2, squadMin: 11, squadMax: 18,
-    players: buildQueue(POOLS[cfg.pool]) });
+    players: buildQueue(cfg.pool) });
 }
 
 app.post('/api/rooms', auth, (req, res) => {

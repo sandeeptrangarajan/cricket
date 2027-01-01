@@ -1,4 +1,4 @@
-// Writes seed/players.json (250 players). Run: node scripts/make-players.js
+// Writes seed/players.json (international and IPL players). Run: node scripts/make-players.js
 // Names, countries and roles: 2026 Men's T20 World Cup squad lists (cricketresolved.com).
 // Left out as retired or retiring: Glenn Maxwell, Graeme Cremer, Navneet Dhaliwal.
 // "rating" (game points) and basePrice are game values chosen for this app, NOT real statistics.
@@ -31,14 +31,63 @@ const others = {
   'Italy': [9, ['Wayne Madsen:60,Marcus Campopiano:48,Anthony Mosca:52,Justin Mosca:53,Syed Naqvi:46', 'Gian-Piero Meade:47', 'Harry Manenti:57,JJ Smuts:63,Grant Stewart:61', 'Ali Hasan:49,Thomas Draca:55,Jaspreet Singh:50,Crishan Kalugamage:56,Ben Manenti:54,Zain Ali:45']],
 };
 const ROLES = ['Batter', 'Wicketkeeper', 'All-rounder', 'Bowler'];
+const slug = (n) => n.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+const price = (r) => r >= 90 ? 2 : r >= 84 ? 1.5 : r >= 78 ? 1 : 0.5;
 const parse = (country, groups) => groups.flatMap((list, i) => list.split(',').map(row => {
   const [name, points] = row.split(':');
   const rating = Number(points);
-  return { id: name.toLowerCase().replace(/[^a-z]+/g, '-'), name, country, role: ROLES[i], rating,
-    basePrice: rating >= 90 ? 2 : rating >= 84 ? 1.5 : rating >= 78 ? 1 : 0.5 };
+  return { id: slug(name), name, country, role: ROLES[i], rating, basePrice: price(rating) };
 }));
 const players = [
   ...Object.entries(major).flatMap(([c, g]) => parse(c, g)),
   ...Object.entries(others).flatMap(([c, [n, g]]) => parse(c, g).sort((a, b) => b.rating - a.rating).slice(0, n)),
 ];
+// ---- IPL 2027 squads after the auction. Names: crickettimes.com; roles: adda247. ----
+// B batter, W wicketkeeper, A all-rounder, O bowler.
+const IPL = {
+  CSK: 'Akeal Hosein O,Anshul Kamboj A,Ayush Mhatre B,Dewald Brevis B,Gurjapneet Singh O,Jack Edwards A,Jamie Overton A,Kartik Sharma W,Mukesh Choudhary O,Noor Ahmad O,Rahul Chahar O,Ramakrishna Ghosh A,Ruturaj Gaikwad B,Sanju Samson W,Sarfaraz Khan B,Shivam Dube A,Shreyas Gopal O,Urvil Patel W,Nathan Smith O,Avesh Khan O,Tushar Deshpande O,Nitish Rana B,Prashant Veer B,Samant Jakhar A,Daksh Kamra B',
+  DC: 'Ashutosh Sharma B,Auqib Dar A,Axar Patel A,David Miller B,KL Rahul W,Kyle Jamieson O,Lungi Ngidi O,Madhav Tiwari A,Mukesh Kumar O,Prithvi Shaw B,Rishabh Pant W,Sameer Rizvi B,Tripurana Vijay A,Tristan Stubbs B,Vipraj Nigam A,Zeeshan Ansari O,Jaydev Unadkat O,Sukhdeep Singh Bajwa A,Sonny Baker O,Mahli Beardman O,Paul Walter B,Ashwin Hebbar B,Aryaman Singh A,Sahil Parakh B,Vivek Shelar O',
+  GT: 'Anuj Rawat W,Ashok Sharma O,Glenn Phillips A,Suryansh Shedge A,Harshal Patel A,Jason Holder A,Jayant Yadav O,Jos Buttler W,Kagiso Rabada O,Kumar Kushagra W,Manav Suthar O,Mohammed Siraj O,Arshad Khan O,Nishant Sindhu A,Prasidh Krishna O,Sai Kishore O,Rahul Tewatia A,Rashid Khan O,Sai Sudharsan B,Shubman Gill B,Tom Banton W,Washington Sundar A,Anrich Nortje O,Md Kounain Quraishi A,Yash Rathod A',
+  KKR: 'Angkrish Raghuvanshi B,Anukul Roy A,Cameron Green A,Finn Allen W,Harshit Rana O,Kartik Tyagi O,Manish Pandey B,Prashant Solanki O,Ramandeep Singh A,Rinku Singh B,Rovman Powell A,Sarthak Ranjan A,Saurabh Dubey O,Sunil Narine A,Tim Seifert W,Vaibhav Arora O,Varun Chakaravarthy O,Ben Stokes A,Nehal Wadhera B,Onkar Tarmale B,Dan Lawrence A,Sairaj Patil A,Yudhvir Singh O,Rahul Tripathi B,Shamar Joseph O',
+  LSG: 'Abdul Samad B,Aiden Markram B,Akash Singh O,Akshat Raghuwanshi B,Arjun Tendulkar O,Arshin Kulkarni A,Ayush Badoni A,Digvesh Rathi O,Josh Inglis W,Kuldeep Yadav O,Mayank Yadav O,Mohsin Khan O,Mukul Choudhary W,Nicholas Pooran W,Prince Yadav O,Sam Curran A,Shahbaz Ahmed A,Deepak Chahar O,Uday Saharan B,Siddharth Joon W,Rohan Rana B,Emanjot Singh Chahal A,Raj Limbani O,Spencer Johnson O,Dushmantha Chameera O',
+  MI: 'Arshdeep Singh O,Ashwani Kumar O,Corbin Bosch A,Jasprit Bumrah O,Mitchell Santner A,Naman Dhir A,Quinton de Kock W,Raghu Sharma O,Raj Angad Bawa A,Rohit Sharma B,Ryan Rickelton W,Shardul Thakur A,Sherfane Rutherford B,Suryakumar Yadav B,Tilak Varma B,Will Jacks A,Matheesha Pathirana O,Rahul Kumar B,Jhathavedh Subramanyan O,Divyansh Joshi A,Krish Bhagat B,SDNV Prasad W,Navpreet Singh O,Kartik Yadav A',
+  PBKS: 'Azmatullah Omarzai A,Ben Dwarshuis A,Cooper Connolly A,Hardik Pandya A,Harnoor Pannu B,Harpreet Brar A,Marcus Stoinis A,Musheer Khan A,Prabhsimran Singh W,Priyansh Arya B,Shashank Singh B,Shreyas Iyer B,Vishnu Vinod W,Vyshak Vijaykumar O,Xavier Bartlett O,Yash Thakur O,Yuzvendra Chahal O,Gurnoor Brar O,Akash Deep O,Trent Boult O,Tejasvi Dahiya W,Kartik Chadha O,Nikhil Chaudhary A,Richard Gleeson O,Aman Khan B',
+  RR: 'Aman Rao Perala B,Brijesh Sharma O,Dasun Shanaka A,Dhruv Jurel W,Donovan Ferreira W,Jofra Archer O,Lhuan-dre Pretorius B,Manimaran Siddharth O,Mohammed Shami O,Nandre Burger O,Ravi Bishnoi O,Ravindra Jadeja A,Riyan Parag A,Sandeep Sharma O,Shubham Dubey B,Sushant Mishra O,Vaibhav Sooryavanshi B,Yash Raj Punja O,Yashasvi Jaiswal B,Vikalp Tiwari A,Nahid Rana O,Pukhraj Mann B,James Coles A,Kodimela Himateja B,JJ Basson O',
+  RCB: 'Abhinandan Singh O,Bhuvneshwar Kumar O,Devdutt Padikkal B,Jacob Duffy O,Jitesh Sharma W,Jordan Cox B,Josh Hazlewood O,Kanishk Chouhan A,Krunal Pandya A,Nuwan Thushara O,Phil Salt W,Rajat Patidar B,Rasikh Dar O,Romario Shepherd A,Suyash Sharma O,Tim David A,Venkatesh Iyer A,Vicky Ostwal A,Virat Kohli B,Yash Dayal O,Shahrukh Khan B,Manvanth Kumar A,Pratyush Kumar O,Badal Rawat O,Tom Curran A',
+  SRH: 'Abhishek Sharma A,Aniket Verma B,Brydon Carse A,Eshan Malinga O,Harsh Dubey A,Heinrich Klaasen W,Ishan Kishan W,Khaleel Ahmed O,Krains Fuletra O,Nathan Ellis O,Nitish Kumar Reddy A,Pat Cummins O,Praful Hinge O,Sakib Hussain O,Salil Arora W,Shivang Kumar A,Smaran Ravichandran B,T. Natarajan O,Shai Hope W,Shimron Hetmyer B,Bailapudi Yeswanth O,Abhilash Shetty O,Rachin Ravindra B,Abishek Porel B,Ravi Singh O',
+};
+// Anyone new and not listed here counts as Indian (matches each squad's overseas total).
+const ABROAD = {
+  'Australia': 'Nikhil Chaudhary,Josh Hazlewood,Pat Cummins,Jack Edwards,Mahli Beardman,Spencer Johnson',
+  'England': 'Jordan Cox,Tom Curran,Ben Stokes,Dan Lawrence,Sonny Baker,Paul Walter,Richard Gleeson,James Coles,Brydon Carse',
+  'South Africa': 'Tristan Stubbs,Ryan Rickelton,Lhuan-dre Pretorius,Nandre Burger,JJ Basson,Heinrich Klaasen',
+  'New Zealand': 'Nathan Smith,Trent Boult', 'West Indies': 'Sunil Narine,Nicholas Pooran',
+  'Sri Lanka': 'Nuwan Thushara,Eshan Malinga', 'Bangladesh': 'Nahid Rana',
+};
+// Game points for better-known players; everyone else new gets 64.
+const STARS = { 'Virat Kohli': 95, 'Heinrich Klaasen': 92, 'Rohit Sharma': 90, 'Shubman Gill': 90, 'Nicholas Pooran': 90, 'Yashasvi Jaiswal': 90,
+  'KL Rahul': 89, 'Sunil Narine': 89, 'Pat Cummins': 89, 'Shreyas Iyer': 89, 'Rishabh Pant': 88, 'Sai Sudharsan': 88, 'Josh Hazlewood': 88,
+  'Mohammed Siraj': 85, 'Ravindra Jadeja': 86, 'Trent Boult': 84, 'Vaibhav Sooryavanshi': 86, 'Yuzvendra Chahal': 84, 'Tristan Stubbs': 83,
+  'Bhuvneshwar Kumar': 83, 'Ruturaj Gaikwad': 85, 'Prasidh Krishna': 83, 'Mohammed Shami': 82, 'Ben Stokes': 85, 'Ravi Bishnoi': 81,
+  'Rajat Patidar': 83, 'Riyan Parag': 80, 'Dhruv Jurel': 79, 'Ryan Rickelton': 80, 'Priyansh Arya': 79, 'Prabhsimran Singh': 79,
+  'Nitish Kumar Reddy': 78, 'Jitesh Sharma': 78, 'Devdutt Padikkal': 78, 'Krunal Pandya': 79, 'Deepak Chahar': 77, 'T. Natarajan': 78,
+  'Khaleel Ahmed': 76, 'Harshal Patel': 80, 'Shardul Thakur': 75, 'Venkatesh Iyer': 77, 'Nehal Wadhera': 74, 'Ayush Mhatre': 74,
+  'Angkrish Raghuvanshi': 73, 'Shashank Singh': 77, 'Sai Kishore': 76, 'Brydon Carse': 76, 'Lhuan-dre Pretorius': 72, 'Nuwan Thushara': 74,
+  'Spencer Johnson': 74, 'Nahid Rana': 74, 'Mayank Yadav': 74, 'Abishek Porel': 72, 'Rahul Tripathi': 72, 'Manish Pandey': 70,
+  'Rahul Tewatia': 73, 'Ayush Badoni': 73, 'Abdul Samad': 72, 'Prithvi Shaw': 70, 'Sarfaraz Khan': 70, 'Avesh Khan': 75 };
+const LETTER = { B: 'Batter', W: 'Wicketkeeper', A: 'All-rounder', O: 'Bowler' };
+const byName = new Map(players.map(p => [p.name, p]));
+for (const [team, list] of Object.entries(IPL)) {
+  for (const row of list.split(',')) {
+    const name = row.slice(0, -2), role = LETTER[row.slice(-1)];
+    let p = byName.get(name);
+    if (!p) {
+      const country = Object.keys(ABROAD).find(c => ABROAD[c].split(',').includes(name)) || 'India';
+      const rating = STARS[name] || 64;
+      p = { id: slug(name), name, country, role, rating, basePrice: price(rating) };
+      players.push(p); byName.set(name, p);
+    }
+    p.ipl = team;
+  }
+}
 fs.writeFileSync(path.join(__dirname, '..', 'seed', 'players.json'), JSON.stringify(players, null, 1) + '\n');

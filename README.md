@@ -29,7 +29,7 @@ New > Blueprint and pick this repo (uses `render.yaml`), or create one Web Servi
 One service runs both the website and the realtime server.
 
 ## Players and images
-250 real international players from 20 countries. Names, countries and roles follow the 2026 T20 World Cup squad lists.
+439 real players from the 2026 T20 World Cup and IPL 2027 squads.
 Game points and base prices are values made up for the game, not real statistics.
 No photos are included; see `apps/web/public/players/README.txt` to add your own.
 

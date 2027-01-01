@@ -5,7 +5,8 @@
   "country": "India",
   "role": "Batter",
   "rating": 94,
-  "basePrice": 2
+  "basePrice": 2,
+  "ipl": "MI"
  },
  {
   "id": "rinku-singh",
@@ -13,7 +14,8 @@
   "country": "India",
   "role": "Batter",
   "rating": 81,
-  "basePrice": 1
+  "basePrice": 1,
+  "ipl": "KKR"
  },
  {
   "id": "abhishek-sharma",
@@ -21,7 +23,8 @@
   "country": "India",
   "role": "Batter",
   "rating": 93,
-  "basePrice": 2
+  "basePrice": 2,
+  "ipl": "SRH"
  },
  {
   "id": "tilak-varma",
@@ -29,7 +32,8 @@
   "country": "India",
   "role": "Batter",
   "rating": 88,
-  "basePrice": 1.5
+  "basePrice": 1.5,
+  "ipl": "MI"
  },
  {
   "id": "sanju-samson",
@@ -37,7 +41,8 @@
   "country": "India",
   "role": "Wicketkeeper",
   "rating": 90,
-  "basePrice": 2
+  "basePrice": 2,
+  "ipl": "CSK"
  },
  {
   "id": "ishan-kishan",
@@ -45,7 +50,8 @@
   "country": "India",
   "role": "Wicketkeeper",
   "rating": 86,
-  "basePrice": 1.5
+  "basePrice": 1.5,
+  "ipl": "SRH"
  },
  {
   "id": "shivam-dube",
@@ -53,7 +59,8 @@
   "country": "India",
   "role": "All-rounder",
   "rating": 84,
-  "basePrice": 1.5
+  "basePrice": 1.5,
+  "ipl": "CSK"
  },
  {
   "id": "hardik-pandya",
@@ -61,7 +68,8 @@
   "country": "India",
   "role": "All-rounder",
   "rating": 92,
-  "basePrice": 2
+  "basePrice": 2,
+  "ipl": "PBKS"
  },
  {
   "id": "axar-patel",
@@ -69,7 +77,8 @@
   "country": "India",
   "role": "All-rounder",
   "rating": 88,
-  "basePrice": 1.5
+  "basePrice": 1.5,
+  "ipl": "DC"
  },
  {
   "id": "washington-sundar",
@@ -77,7 +86,8 @@
   "country": "India",
   "role": "All-rounder",
   "rating": 82,
-  "basePrice": 1
+  "basePrice": 1,
+  "ipl": "GT"
  },
  {
   "id": "arshdeep-singh",
@@ -85,7 +95,8 @@
   "country": "India",
   "role": "Bowler",
   "rating": 87,
-  "basePrice": 1.5
+  "basePrice": 1.5,
+  "ipl": "MI"
  },
  {
   "id": "jasprit-bumrah",
@@ -93,7 +104,8 @@
   "country": "India",
   "role": "Bowler",
   "rating": 96,
-  "basePrice": 2
+  "basePrice": 2,
+  "ipl": "MI"
  },
  {
   "id": "harshit-rana",
@@ -101,7 +113,8 @@
   "country": "India",
   "role": "Bowler",
   "rating": 78,
-  "basePrice": 1
+  "basePrice": 1,
+  "ipl": "KKR"
  },
  {
   "id": "varun-chakaravarthy",
@@ -109,7 +122,8 @@
   "country": "India",
   "role": "Bowler",
   "rating": 89,
-  "basePrice": 1.5
+  "basePrice": 1.5,
+  "ipl": "KKR"
  },
  {
   "id": "kuldeep-yadav",
@@ -117,7 +131,8 @@
   "country": "India",
   "role": "Bowler",
   "rating": 88,
-  "basePrice": 1.5
+  "basePrice": 1.5,
+  "ipl": "LSG"
  },
  {
   "id": "tim-david",
@@ -125,7 +140,8 @@
   "country": "Australia",
   "role": "Batter",
   "rating": 86,
-  "basePrice": 1.5
+  "basePrice": 1.5,
+  "ipl": "RCB"
  },
  {
   "id": "travis-head",
@@ -149,7 +165,8 @@
   "country": "Australia",
   "role": "Wicketkeeper",
   "rating": 83,
-  "basePrice": 1
+  "basePrice": 1,
+  "ipl": "LSG"
  },
  {
   "id": "mitchell-marsh",
@@ -165,7 +182,8 @@
   "country": "Australia",
   "role": "All-rounder",
   "rating": 76,
-  "basePrice": 0.5
+  "basePrice": 0.5,
+  "ipl": "PBKS"
  },
  {
   "id": "cameron-green",
@@ -173,7 +191,8 @@
   "country": "Australia",
   "role": "All-rounder",
   "rating": 85,
-  "basePrice": 1.5
+  "basePrice": 1.5,
+  "ipl": "KKR"
  },
  {
   "id": "marcus-stoinis",
@@ -181,7 +200,8 @@
   "country": "Australia",
   "role": "All-rounder",
   "rating": 82,
-  "basePrice": 1
+  "basePrice": 1,
+  "ipl": "PBKS"
  },
  {
   "id": "xavier-bartlett",
@@ -189,7 +209,8 @@
   "country": "Australia",
   "role": "Bowler",
   "rating": 73,
-  "basePrice": 0.5
+  "basePrice": 0.5,
+  "ipl": "PBKS"
  },
  {
   "id": "ben-dwarshuis",
@@ -197,7 +218,8 @@
   "country": "Australia",
   "role": "Bowler",
   "rating": 72,
-  "basePrice": 0.5
+  "basePrice": 0.5,
+  "ipl": "PBKS"
  },
  {
   "id": "nathan-ellis",
@@ -205,7 +227,8 @@
   "country": "Australia",
   "role": "Bowler",
   "rating": 82,
-  "basePrice": 1
+  "basePrice": 1,
+  "ipl": "SRH"
  },
  {
   "id": "matthew-kuhnemann",
@@ -245,7 +268,8 @@
   "country": "England",
   "role": "Wicketkeeper",
   "rating": 75,
-  "basePrice": 0.5
+  "basePrice": 0.5,
+  "ipl": "GT"
  },
  {
   "id": "jos-buttler",
@@ -253,7 +277,8 @@
   "country": "England",
   "role": "Wicketkeeper",
   "rating": 91,
-  "basePrice": 2
+  "basePrice": 2,
+  "ipl": "GT"
  },
  {
   "id": "phil-salt",
@@ -261,7 +286,8 @@
   "country": "England",
   "role": "Wicketkeeper",
   "rating": 89,
-  "basePrice": 1.5
+  "basePrice": 1.5,
+  "ipl": "RCB"
  },
  {
   "id": "rehan-ahmed",
@@ -285,7 +311,8 @@
   "country": "England",
   "role": "All-rounder",
   "rating": 84,
-  "basePrice": 1.5
+  "basePrice": 1.5,
+  "ipl": "LSG"
  },
  {
   "id": "liam-dawson",
@@ -301,7 +328,8 @@
   "country": "England",
   "role": "All-rounder",
   "rating": 83,
-  "basePrice": 1
+  "basePrice": 1,
+  "ipl": "MI"
  },
  {
   "id": "jamie-overton",
@@ -309,7 +337,8 @@
   "country": "England",
   "role": "All-rounder",
   "rating": 74,
-  "basePrice": 0.5
+  "basePrice": 0.5,
+  "ipl": "CSK"
  },
  {
   "id": "jofra-archer",
@@ -317,7 +346,8 @@
   "country": "England",
   "role": "Bowler",
   "rating": 89,
-  "basePrice": 1.5
+  "basePrice": 1.5,
+  "ipl": "RR"
  },
  {
   "id": "adil-rashid",
@@ -349,7 +379,8 @@
   "country": "South Africa",
   "role": "Batter",
   "rating": 87,
-  "basePrice": 1.5
+  "basePrice": 1.5,
+  "ipl": "LSG"
  },
  {
   "id": "tony-de-zorzi",
@@ -365,7 +396,8 @@
   "country": "South Africa",
   "role": "Batter",
   "rating": 83,
-  "basePrice": 1
+  "basePrice": 1,
+  "ipl": "CSK"
  },
  {
   "id": "david-miller",
@@ -373,7 +405,8 @@
   "country": "South Africa",
   "role": "Batter",
   "rating": 84,
-  "basePrice": 1.5
+  "basePrice": 1.5,
+  "ipl": "DC"
  },
  {
   "id": "jason-smith",
@@ -389,7 +422,8 @@
   "country": "South Africa",
   "role": "Wicketkeeper",
   "rating": 86,
-  "basePrice": 1.5
+  "basePrice": 1.5,
+  "ipl": "MI"
  },
  {
   "id": "donovan-ferreira",
@@ -397,7 +431,8 @@
   "country": "South Africa",
   "role": "All-rounder",
   "rating": 74,
-  "basePrice": 0.5
+  "basePrice": 0.5,
+  "ipl": "RR"
  },
  {
   "id": "marco-jansen",
@@ -421,7 +456,8 @@
   "country": "South Africa",
   "role": "All-rounder",
   "rating": 76,
-  "basePrice": 0.5
+  "basePrice": 0.5,
+  "ipl": "MI"
  },
  {
   "id": "keshav-maharaj",
@@ -437,7 +473,8 @@
   "country": "South Africa",
   "role": "Bowler",
   "rating": 88,
-  "basePrice": 1.5
+  "basePrice": 1.5,
+  "ipl": "GT"
  },
  {
   "id": "kwena-maphaka",
@@ -453,7 +490,8 @@
   "country": "South Africa",
   "role": "Bowler",
   "rating": 80,
-  "basePrice": 1
+  "basePrice": 1,
+  "ipl": "DC"
  },
  {
   "id": "anrich-nortje",
@@ -461,7 +499,8 @@
   "country": "South Africa",
   "role": "Bowler",
   "rating": 80,
-  "basePrice": 1
+  "basePrice": 1,
+  "ipl": "GT"
  },
  {
   "id": "finn-allen",
@@ -469,7 +508,8 @@
   "country": "New Zealand",
   "role": "Batter",
   "rating": 83,
-  "basePrice": 1
+  "basePrice": 1,
+  "ipl": "KKR"
  },
  {
   "id": "devon-conway",
@@ -485,7 +525,8 @@
   "country": "New Zealand",
   "role": "Wicketkeeper",
   "rating": 78,
-  "basePrice": 1
+  "basePrice": 1,
+  "ipl": "KKR"
  },
  {
   "id": "mitchell-santner",
@@ -493,7 +534,8 @@
   "country": "New Zealand",
   "role": "All-rounder",
   "rating": 86,
-  "basePrice": 1.5
+  "basePrice": 1.5,
+  "ipl": "MI"
  },
  {
   "id": "michael-bracewell",
@@ -533,7 +575,8 @@
   "country": "New Zealand",
   "role": "All-rounder",
   "rating": 84,
-  "basePrice": 1.5
+  "basePrice": 1.5,
+  "ipl": "GT"
  },
  {
   "id": "rachin-ravindra",
@@ -541,7 +584,8 @@
   "country": "New Zealand",
   "role": "All-rounder",
   "rating": 83,
-  "basePrice": 1
+  "basePrice": 1,
+  "ipl": "SRH"
  },
  {
   "id": "jacob-duffy",
@@ -549,7 +593,8 @@
   "country": "New Zealand",
   "role": "Bowler",
   "rating": 82,
-  "basePrice": 1
+  "basePrice": 1,
+  "ipl": "RCB"
  },
  {
   "id": "lockie-ferguson",
@@ -573,7 +618,8 @@
   "country": "New Zealand",
   "role": "Bowler",
   "rating": 73,
-  "basePrice": 0.5
+  "basePrice": 0.5,
+  "ipl": "DC"
  },
  {
   "id": "ish-sodhi",
@@ -589,7 +635,8 @@
   "country": "West Indies",
   "role": "Batter",
   "rating": 79,
-  "basePrice": 1
+  "basePrice": 1,
+  "ipl": "SRH"
  },
  {
   "id": "brandon-king",
@@ -605,7 +652,8 @@
   "country": "West Indies",
   "role": "Batter",
   "rating": 78,
-  "basePrice": 1
+  "basePrice": 1,
+  "ipl": "KKR"
  },
  {
   "id": "sherfane-rutherford",
@@ -613,7 +661,8 @@
   "country": "West Indies",
   "role": "Batter",
   "rating": 77,
-  "basePrice": 0.5
+  "basePrice": 0.5,
+  "ipl": "MI"
  },
  {
   "id": "quentin-sampson",
@@ -629,7 +678,8 @@
   "country": "West Indies",
   "role": "Wicketkeeper",
   "rating": 80,
-  "basePrice": 1
+  "basePrice": 1,
+  "ipl": "SRH"
  },
  {
   "id": "johnson-charles",
@@ -653,7 +703,8 @@
   "country": "West Indies",
   "role": "All-rounder",
   "rating": 81,
-  "basePrice": 1
+  "basePrice": 1,
+  "ipl": "GT"
  },
  {
   "id": "romario-shepherd",
@@ -661,7 +712,8 @@
   "country": "West Indies",
   "role": "All-rounder",
   "rating": 80,
-  "basePrice": 1
+  "basePrice": 1,
+  "ipl": "RCB"
  },
  {
   "id": "matthew-forde",
@@ -677,7 +729,8 @@
   "country": "West Indies",
   "role": "Bowler",
   "rating": 81,
-  "basePrice": 1
+  "basePrice": 1,
+  "ipl": "CSK"
  },
  {
   "id": "shamar-joseph",
@@ -685,7 +738,8 @@
   "country": "West Indies",
   "role": "Bowler",
   "rating": 72,
-  "basePrice": 0.5
+  "basePrice": 0.5,
+  "ipl": "KKR"
  },
  {
   "id": "gudakesh-motie",
@@ -749,7 +803,8 @@
   "country": "Sri Lanka",
   "role": "All-rounder",
   "rating": 73,
-  "basePrice": 0.5
+  "basePrice": 0.5,
+  "ipl": "RR"
  },
  {
   "id": "charith-asalanka",
@@ -789,7 +844,8 @@
   "country": "Sri Lanka",
   "role": "Bowler",
   "rating": 75,
-  "basePrice": 0.5
+  "basePrice": 0.5,
+  "ipl": "LSG"
  },
  {
   "id": "matheesha-pathirana",
@@ -797,7 +853,8 @@
   "country": "Sri Lanka",
   "role": "Bowler",
   "rating": 82,
-  "basePrice": 1
+  "basePrice": 1,
+  "ipl": "MI"
  },
  {
   "id": "pramod-madushan",
@@ -869,7 +926,8 @@
   "country": "Afghanistan",
   "role": "All-rounder",
   "rating": 95,
-  "basePrice": 2
+  "basePrice": 2,
+  "ipl": "GT"
  },
  {
   "id": "mohammad-nabi",
@@ -893,7 +951,8 @@
   "country": "Afghanistan",
   "role": "All-rounder",
   "rating": 84,
-  "basePrice": 1.5
+  "basePrice": 1.5,
+  "ipl": "PBKS"
  },
  {
   "id": "shahidullah-kamal",
@@ -909,7 +968,8 @@
   "country": "Afghanistan",
   "role": "Bowler",
   "rating": 85,
-  "basePrice": 1.5
+  "basePrice": 1.5,
+  "ipl": "CSK"
  },
  {
   "id": "abdullah-ahmadzai",
@@ -1998,5 +2058,1706 @@
   "role": "Batter",
   "rating": 52,
   "basePrice": 0.5
+ },
+ {
+  "id": "anshul-kamboj",
+  "name": "Anshul Kamboj",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "CSK"
+ },
+ {
+  "id": "ayush-mhatre",
+  "name": "Ayush Mhatre",
+  "country": "India",
+  "role": "Batter",
+  "rating": 74,
+  "basePrice": 0.5,
+  "ipl": "CSK"
+ },
+ {
+  "id": "gurjapneet-singh",
+  "name": "Gurjapneet Singh",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "CSK"
+ },
+ {
+  "id": "jack-edwards",
+  "name": "Jack Edwards",
+  "country": "Australia",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "CSK"
+ },
+ {
+  "id": "kartik-sharma",
+  "name": "Kartik Sharma",
+  "country": "India",
+  "role": "Wicketkeeper",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "CSK"
+ },
+ {
+  "id": "mukesh-choudhary",
+  "name": "Mukesh Choudhary",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "CSK"
+ },
+ {
+  "id": "rahul-chahar",
+  "name": "Rahul Chahar",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "CSK"
+ },
+ {
+  "id": "ramakrishna-ghosh",
+  "name": "Ramakrishna Ghosh",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "CSK"
+ },
+ {
+  "id": "ruturaj-gaikwad",
+  "name": "Ruturaj Gaikwad",
+  "country": "India",
+  "role": "Batter",
+  "rating": 85,
+  "basePrice": 1.5,
+  "ipl": "CSK"
+ },
+ {
+  "id": "sarfaraz-khan",
+  "name": "Sarfaraz Khan",
+  "country": "India",
+  "role": "Batter",
+  "rating": 70,
+  "basePrice": 0.5,
+  "ipl": "CSK"
+ },
+ {
+  "id": "shreyas-gopal",
+  "name": "Shreyas Gopal",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "CSK"
+ },
+ {
+  "id": "urvil-patel",
+  "name": "Urvil Patel",
+  "country": "India",
+  "role": "Wicketkeeper",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "CSK"
+ },
+ {
+  "id": "nathan-smith",
+  "name": "Nathan Smith",
+  "country": "New Zealand",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "CSK"
+ },
+ {
+  "id": "avesh-khan",
+  "name": "Avesh Khan",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 75,
+  "basePrice": 0.5,
+  "ipl": "CSK"
+ },
+ {
+  "id": "tushar-deshpande",
+  "name": "Tushar Deshpande",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "CSK"
+ },
+ {
+  "id": "nitish-rana",
+  "name": "Nitish Rana",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "CSK"
+ },
+ {
+  "id": "prashant-veer",
+  "name": "Prashant Veer",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "CSK"
+ },
+ {
+  "id": "samant-jakhar",
+  "name": "Samant Jakhar",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "CSK"
+ },
+ {
+  "id": "daksh-kamra",
+  "name": "Daksh Kamra",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "CSK"
+ },
+ {
+  "id": "ashutosh-sharma",
+  "name": "Ashutosh Sharma",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "DC"
+ },
+ {
+  "id": "auqib-dar",
+  "name": "Auqib Dar",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "DC"
+ },
+ {
+  "id": "kl-rahul",
+  "name": "KL Rahul",
+  "country": "India",
+  "role": "Wicketkeeper",
+  "rating": 89,
+  "basePrice": 1.5,
+  "ipl": "DC"
+ },
+ {
+  "id": "madhav-tiwari",
+  "name": "Madhav Tiwari",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "DC"
+ },
+ {
+  "id": "mukesh-kumar",
+  "name": "Mukesh Kumar",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "DC"
+ },
+ {
+  "id": "prithvi-shaw",
+  "name": "Prithvi Shaw",
+  "country": "India",
+  "role": "Batter",
+  "rating": 70,
+  "basePrice": 0.5,
+  "ipl": "DC"
+ },
+ {
+  "id": "rishabh-pant",
+  "name": "Rishabh Pant",
+  "country": "India",
+  "role": "Wicketkeeper",
+  "rating": 88,
+  "basePrice": 1.5,
+  "ipl": "DC"
+ },
+ {
+  "id": "sameer-rizvi",
+  "name": "Sameer Rizvi",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "DC"
+ },
+ {
+  "id": "tripurana-vijay",
+  "name": "Tripurana Vijay",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "DC"
+ },
+ {
+  "id": "tristan-stubbs",
+  "name": "Tristan Stubbs",
+  "country": "South Africa",
+  "role": "Batter",
+  "rating": 83,
+  "basePrice": 1,
+  "ipl": "DC"
+ },
+ {
+  "id": "vipraj-nigam",
+  "name": "Vipraj Nigam",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "DC"
+ },
+ {
+  "id": "zeeshan-ansari",
+  "name": "Zeeshan Ansari",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "DC"
+ },
+ {
+  "id": "jaydev-unadkat",
+  "name": "Jaydev Unadkat",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "DC"
+ },
+ {
+  "id": "sukhdeep-singh-bajwa",
+  "name": "Sukhdeep Singh Bajwa",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "DC"
+ },
+ {
+  "id": "sonny-baker",
+  "name": "Sonny Baker",
+  "country": "England",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "DC"
+ },
+ {
+  "id": "mahli-beardman",
+  "name": "Mahli Beardman",
+  "country": "Australia",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "DC"
+ },
+ {
+  "id": "paul-walter",
+  "name": "Paul Walter",
+  "country": "England",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "DC"
+ },
+ {
+  "id": "ashwin-hebbar",
+  "name": "Ashwin Hebbar",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "DC"
+ },
+ {
+  "id": "aryaman-singh",
+  "name": "Aryaman Singh",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "DC"
+ },
+ {
+  "id": "sahil-parakh",
+  "name": "Sahil Parakh",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "DC"
+ },
+ {
+  "id": "vivek-shelar",
+  "name": "Vivek Shelar",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "DC"
+ },
+ {
+  "id": "anuj-rawat",
+  "name": "Anuj Rawat",
+  "country": "India",
+  "role": "Wicketkeeper",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "GT"
+ },
+ {
+  "id": "ashok-sharma",
+  "name": "Ashok Sharma",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "GT"
+ },
+ {
+  "id": "suryansh-shedge",
+  "name": "Suryansh Shedge",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "GT"
+ },
+ {
+  "id": "harshal-patel",
+  "name": "Harshal Patel",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 80,
+  "basePrice": 1,
+  "ipl": "GT"
+ },
+ {
+  "id": "jayant-yadav",
+  "name": "Jayant Yadav",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "GT"
+ },
+ {
+  "id": "kumar-kushagra",
+  "name": "Kumar Kushagra",
+  "country": "India",
+  "role": "Wicketkeeper",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "GT"
+ },
+ {
+  "id": "manav-suthar",
+  "name": "Manav Suthar",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "GT"
+ },
+ {
+  "id": "mohammed-siraj",
+  "name": "Mohammed Siraj",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 85,
+  "basePrice": 1.5,
+  "ipl": "GT"
+ },
+ {
+  "id": "arshad-khan",
+  "name": "Arshad Khan",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "GT"
+ },
+ {
+  "id": "nishant-sindhu",
+  "name": "Nishant Sindhu",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "GT"
+ },
+ {
+  "id": "prasidh-krishna",
+  "name": "Prasidh Krishna",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 83,
+  "basePrice": 1,
+  "ipl": "GT"
+ },
+ {
+  "id": "sai-kishore",
+  "name": "Sai Kishore",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 76,
+  "basePrice": 0.5,
+  "ipl": "GT"
+ },
+ {
+  "id": "rahul-tewatia",
+  "name": "Rahul Tewatia",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 73,
+  "basePrice": 0.5,
+  "ipl": "GT"
+ },
+ {
+  "id": "sai-sudharsan",
+  "name": "Sai Sudharsan",
+  "country": "India",
+  "role": "Batter",
+  "rating": 88,
+  "basePrice": 1.5,
+  "ipl": "GT"
+ },
+ {
+  "id": "shubman-gill",
+  "name": "Shubman Gill",
+  "country": "India",
+  "role": "Batter",
+  "rating": 90,
+  "basePrice": 2,
+  "ipl": "GT"
+ },
+ {
+  "id": "md-kounain-quraishi",
+  "name": "Md Kounain Quraishi",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "GT"
+ },
+ {
+  "id": "yash-rathod",
+  "name": "Yash Rathod",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "GT"
+ },
+ {
+  "id": "angkrish-raghuvanshi",
+  "name": "Angkrish Raghuvanshi",
+  "country": "India",
+  "role": "Batter",
+  "rating": 73,
+  "basePrice": 0.5,
+  "ipl": "KKR"
+ },
+ {
+  "id": "anukul-roy",
+  "name": "Anukul Roy",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "KKR"
+ },
+ {
+  "id": "kartik-tyagi",
+  "name": "Kartik Tyagi",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "KKR"
+ },
+ {
+  "id": "manish-pandey",
+  "name": "Manish Pandey",
+  "country": "India",
+  "role": "Batter",
+  "rating": 70,
+  "basePrice": 0.5,
+  "ipl": "KKR"
+ },
+ {
+  "id": "prashant-solanki",
+  "name": "Prashant Solanki",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "KKR"
+ },
+ {
+  "id": "ramandeep-singh",
+  "name": "Ramandeep Singh",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "KKR"
+ },
+ {
+  "id": "sarthak-ranjan",
+  "name": "Sarthak Ranjan",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "KKR"
+ },
+ {
+  "id": "saurabh-dubey",
+  "name": "Saurabh Dubey",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "KKR"
+ },
+ {
+  "id": "sunil-narine",
+  "name": "Sunil Narine",
+  "country": "West Indies",
+  "role": "All-rounder",
+  "rating": 89,
+  "basePrice": 1.5,
+  "ipl": "KKR"
+ },
+ {
+  "id": "vaibhav-arora",
+  "name": "Vaibhav Arora",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "KKR"
+ },
+ {
+  "id": "ben-stokes",
+  "name": "Ben Stokes",
+  "country": "England",
+  "role": "All-rounder",
+  "rating": 85,
+  "basePrice": 1.5,
+  "ipl": "KKR"
+ },
+ {
+  "id": "nehal-wadhera",
+  "name": "Nehal Wadhera",
+  "country": "India",
+  "role": "Batter",
+  "rating": 74,
+  "basePrice": 0.5,
+  "ipl": "KKR"
+ },
+ {
+  "id": "onkar-tarmale",
+  "name": "Onkar Tarmale",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "KKR"
+ },
+ {
+  "id": "dan-lawrence",
+  "name": "Dan Lawrence",
+  "country": "England",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "KKR"
+ },
+ {
+  "id": "sairaj-patil",
+  "name": "Sairaj Patil",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "KKR"
+ },
+ {
+  "id": "yudhvir-singh",
+  "name": "Yudhvir Singh",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "KKR"
+ },
+ {
+  "id": "rahul-tripathi",
+  "name": "Rahul Tripathi",
+  "country": "India",
+  "role": "Batter",
+  "rating": 72,
+  "basePrice": 0.5,
+  "ipl": "KKR"
+ },
+ {
+  "id": "abdul-samad",
+  "name": "Abdul Samad",
+  "country": "India",
+  "role": "Batter",
+  "rating": 72,
+  "basePrice": 0.5,
+  "ipl": "LSG"
+ },
+ {
+  "id": "akash-singh",
+  "name": "Akash Singh",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "LSG"
+ },
+ {
+  "id": "akshat-raghuwanshi",
+  "name": "Akshat Raghuwanshi",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "LSG"
+ },
+ {
+  "id": "arjun-tendulkar",
+  "name": "Arjun Tendulkar",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "LSG"
+ },
+ {
+  "id": "arshin-kulkarni",
+  "name": "Arshin Kulkarni",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "LSG"
+ },
+ {
+  "id": "ayush-badoni",
+  "name": "Ayush Badoni",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 73,
+  "basePrice": 0.5,
+  "ipl": "LSG"
+ },
+ {
+  "id": "digvesh-rathi",
+  "name": "Digvesh Rathi",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "LSG"
+ },
+ {
+  "id": "mayank-yadav",
+  "name": "Mayank Yadav",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 74,
+  "basePrice": 0.5,
+  "ipl": "LSG"
+ },
+ {
+  "id": "mohsin-khan",
+  "name": "Mohsin Khan",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "LSG"
+ },
+ {
+  "id": "mukul-choudhary",
+  "name": "Mukul Choudhary",
+  "country": "India",
+  "role": "Wicketkeeper",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "LSG"
+ },
+ {
+  "id": "nicholas-pooran",
+  "name": "Nicholas Pooran",
+  "country": "West Indies",
+  "role": "Wicketkeeper",
+  "rating": 90,
+  "basePrice": 2,
+  "ipl": "LSG"
+ },
+ {
+  "id": "prince-yadav",
+  "name": "Prince Yadav",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "LSG"
+ },
+ {
+  "id": "shahbaz-ahmed",
+  "name": "Shahbaz Ahmed",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "LSG"
+ },
+ {
+  "id": "deepak-chahar",
+  "name": "Deepak Chahar",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 77,
+  "basePrice": 0.5,
+  "ipl": "LSG"
+ },
+ {
+  "id": "uday-saharan",
+  "name": "Uday Saharan",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "LSG"
+ },
+ {
+  "id": "siddharth-joon",
+  "name": "Siddharth Joon",
+  "country": "India",
+  "role": "Wicketkeeper",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "LSG"
+ },
+ {
+  "id": "rohan-rana",
+  "name": "Rohan Rana",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "LSG"
+ },
+ {
+  "id": "emanjot-singh-chahal",
+  "name": "Emanjot Singh Chahal",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "LSG"
+ },
+ {
+  "id": "raj-limbani",
+  "name": "Raj Limbani",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "LSG"
+ },
+ {
+  "id": "spencer-johnson",
+  "name": "Spencer Johnson",
+  "country": "Australia",
+  "role": "Bowler",
+  "rating": 74,
+  "basePrice": 0.5,
+  "ipl": "LSG"
+ },
+ {
+  "id": "ashwani-kumar",
+  "name": "Ashwani Kumar",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "MI"
+ },
+ {
+  "id": "naman-dhir",
+  "name": "Naman Dhir",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "MI"
+ },
+ {
+  "id": "raghu-sharma",
+  "name": "Raghu Sharma",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "MI"
+ },
+ {
+  "id": "raj-angad-bawa",
+  "name": "Raj Angad Bawa",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "MI"
+ },
+ {
+  "id": "rohit-sharma",
+  "name": "Rohit Sharma",
+  "country": "India",
+  "role": "Batter",
+  "rating": 90,
+  "basePrice": 2,
+  "ipl": "MI"
+ },
+ {
+  "id": "ryan-rickelton",
+  "name": "Ryan Rickelton",
+  "country": "South Africa",
+  "role": "Wicketkeeper",
+  "rating": 80,
+  "basePrice": 1,
+  "ipl": "MI"
+ },
+ {
+  "id": "shardul-thakur",
+  "name": "Shardul Thakur",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 75,
+  "basePrice": 0.5,
+  "ipl": "MI"
+ },
+ {
+  "id": "rahul-kumar",
+  "name": "Rahul Kumar",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "MI"
+ },
+ {
+  "id": "jhathavedh-subramanyan",
+  "name": "Jhathavedh Subramanyan",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "MI"
+ },
+ {
+  "id": "divyansh-joshi",
+  "name": "Divyansh Joshi",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "MI"
+ },
+ {
+  "id": "krish-bhagat",
+  "name": "Krish Bhagat",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "MI"
+ },
+ {
+  "id": "sdnv-prasad",
+  "name": "SDNV Prasad",
+  "country": "India",
+  "role": "Wicketkeeper",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "MI"
+ },
+ {
+  "id": "navpreet-singh",
+  "name": "Navpreet Singh",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "MI"
+ },
+ {
+  "id": "kartik-yadav",
+  "name": "Kartik Yadav",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "MI"
+ },
+ {
+  "id": "harnoor-pannu",
+  "name": "Harnoor Pannu",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "PBKS"
+ },
+ {
+  "id": "harpreet-brar",
+  "name": "Harpreet Brar",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "PBKS"
+ },
+ {
+  "id": "musheer-khan",
+  "name": "Musheer Khan",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "PBKS"
+ },
+ {
+  "id": "prabhsimran-singh",
+  "name": "Prabhsimran Singh",
+  "country": "India",
+  "role": "Wicketkeeper",
+  "rating": 79,
+  "basePrice": 1,
+  "ipl": "PBKS"
+ },
+ {
+  "id": "priyansh-arya",
+  "name": "Priyansh Arya",
+  "country": "India",
+  "role": "Batter",
+  "rating": 79,
+  "basePrice": 1,
+  "ipl": "PBKS"
+ },
+ {
+  "id": "shashank-singh",
+  "name": "Shashank Singh",
+  "country": "India",
+  "role": "Batter",
+  "rating": 77,
+  "basePrice": 0.5,
+  "ipl": "PBKS"
+ },
+ {
+  "id": "shreyas-iyer",
+  "name": "Shreyas Iyer",
+  "country": "India",
+  "role": "Batter",
+  "rating": 89,
+  "basePrice": 1.5,
+  "ipl": "PBKS"
+ },
+ {
+  "id": "vishnu-vinod",
+  "name": "Vishnu Vinod",
+  "country": "India",
+  "role": "Wicketkeeper",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "PBKS"
+ },
+ {
+  "id": "vyshak-vijaykumar",
+  "name": "Vyshak Vijaykumar",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "PBKS"
+ },
+ {
+  "id": "yash-thakur",
+  "name": "Yash Thakur",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "PBKS"
+ },
+ {
+  "id": "yuzvendra-chahal",
+  "name": "Yuzvendra Chahal",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 84,
+  "basePrice": 1.5,
+  "ipl": "PBKS"
+ },
+ {
+  "id": "gurnoor-brar",
+  "name": "Gurnoor Brar",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "PBKS"
+ },
+ {
+  "id": "akash-deep",
+  "name": "Akash Deep",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "PBKS"
+ },
+ {
+  "id": "trent-boult",
+  "name": "Trent Boult",
+  "country": "New Zealand",
+  "role": "Bowler",
+  "rating": 84,
+  "basePrice": 1.5,
+  "ipl": "PBKS"
+ },
+ {
+  "id": "tejasvi-dahiya",
+  "name": "Tejasvi Dahiya",
+  "country": "India",
+  "role": "Wicketkeeper",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "PBKS"
+ },
+ {
+  "id": "kartik-chadha",
+  "name": "Kartik Chadha",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "PBKS"
+ },
+ {
+  "id": "nikhil-chaudhary",
+  "name": "Nikhil Chaudhary",
+  "country": "Australia",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "PBKS"
+ },
+ {
+  "id": "richard-gleeson",
+  "name": "Richard Gleeson",
+  "country": "England",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "PBKS"
+ },
+ {
+  "id": "aman-khan",
+  "name": "Aman Khan",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "PBKS"
+ },
+ {
+  "id": "aman-rao-perala",
+  "name": "Aman Rao Perala",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RR"
+ },
+ {
+  "id": "brijesh-sharma",
+  "name": "Brijesh Sharma",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RR"
+ },
+ {
+  "id": "dhruv-jurel",
+  "name": "Dhruv Jurel",
+  "country": "India",
+  "role": "Wicketkeeper",
+  "rating": 79,
+  "basePrice": 1,
+  "ipl": "RR"
+ },
+ {
+  "id": "lhuan-dre-pretorius",
+  "name": "Lhuan-dre Pretorius",
+  "country": "South Africa",
+  "role": "Batter",
+  "rating": 72,
+  "basePrice": 0.5,
+  "ipl": "RR"
+ },
+ {
+  "id": "manimaran-siddharth",
+  "name": "Manimaran Siddharth",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RR"
+ },
+ {
+  "id": "mohammed-shami",
+  "name": "Mohammed Shami",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 82,
+  "basePrice": 1,
+  "ipl": "RR"
+ },
+ {
+  "id": "nandre-burger",
+  "name": "Nandre Burger",
+  "country": "South Africa",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RR"
+ },
+ {
+  "id": "ravi-bishnoi",
+  "name": "Ravi Bishnoi",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 81,
+  "basePrice": 1,
+  "ipl": "RR"
+ },
+ {
+  "id": "ravindra-jadeja",
+  "name": "Ravindra Jadeja",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 86,
+  "basePrice": 1.5,
+  "ipl": "RR"
+ },
+ {
+  "id": "riyan-parag",
+  "name": "Riyan Parag",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 80,
+  "basePrice": 1,
+  "ipl": "RR"
+ },
+ {
+  "id": "sandeep-sharma",
+  "name": "Sandeep Sharma",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RR"
+ },
+ {
+  "id": "shubham-dubey",
+  "name": "Shubham Dubey",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RR"
+ },
+ {
+  "id": "sushant-mishra",
+  "name": "Sushant Mishra",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RR"
+ },
+ {
+  "id": "vaibhav-sooryavanshi",
+  "name": "Vaibhav Sooryavanshi",
+  "country": "India",
+  "role": "Batter",
+  "rating": 86,
+  "basePrice": 1.5,
+  "ipl": "RR"
+ },
+ {
+  "id": "yash-raj-punja",
+  "name": "Yash Raj Punja",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RR"
+ },
+ {
+  "id": "yashasvi-jaiswal",
+  "name": "Yashasvi Jaiswal",
+  "country": "India",
+  "role": "Batter",
+  "rating": 90,
+  "basePrice": 2,
+  "ipl": "RR"
+ },
+ {
+  "id": "vikalp-tiwari",
+  "name": "Vikalp Tiwari",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RR"
+ },
+ {
+  "id": "nahid-rana",
+  "name": "Nahid Rana",
+  "country": "Bangladesh",
+  "role": "Bowler",
+  "rating": 74,
+  "basePrice": 0.5,
+  "ipl": "RR"
+ },
+ {
+  "id": "pukhraj-mann",
+  "name": "Pukhraj Mann",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RR"
+ },
+ {
+  "id": "james-coles",
+  "name": "James Coles",
+  "country": "England",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RR"
+ },
+ {
+  "id": "kodimela-himateja",
+  "name": "Kodimela Himateja",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RR"
+ },
+ {
+  "id": "jj-basson",
+  "name": "JJ Basson",
+  "country": "South Africa",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RR"
+ },
+ {
+  "id": "abhinandan-singh",
+  "name": "Abhinandan Singh",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RCB"
+ },
+ {
+  "id": "bhuvneshwar-kumar",
+  "name": "Bhuvneshwar Kumar",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 83,
+  "basePrice": 1,
+  "ipl": "RCB"
+ },
+ {
+  "id": "devdutt-padikkal",
+  "name": "Devdutt Padikkal",
+  "country": "India",
+  "role": "Batter",
+  "rating": 78,
+  "basePrice": 1,
+  "ipl": "RCB"
+ },
+ {
+  "id": "jitesh-sharma",
+  "name": "Jitesh Sharma",
+  "country": "India",
+  "role": "Wicketkeeper",
+  "rating": 78,
+  "basePrice": 1,
+  "ipl": "RCB"
+ },
+ {
+  "id": "jordan-cox",
+  "name": "Jordan Cox",
+  "country": "England",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RCB"
+ },
+ {
+  "id": "josh-hazlewood",
+  "name": "Josh Hazlewood",
+  "country": "Australia",
+  "role": "Bowler",
+  "rating": 88,
+  "basePrice": 1.5,
+  "ipl": "RCB"
+ },
+ {
+  "id": "kanishk-chouhan",
+  "name": "Kanishk Chouhan",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RCB"
+ },
+ {
+  "id": "krunal-pandya",
+  "name": "Krunal Pandya",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 79,
+  "basePrice": 1,
+  "ipl": "RCB"
+ },
+ {
+  "id": "nuwan-thushara",
+  "name": "Nuwan Thushara",
+  "country": "Sri Lanka",
+  "role": "Bowler",
+  "rating": 74,
+  "basePrice": 0.5,
+  "ipl": "RCB"
+ },
+ {
+  "id": "rajat-patidar",
+  "name": "Rajat Patidar",
+  "country": "India",
+  "role": "Batter",
+  "rating": 83,
+  "basePrice": 1,
+  "ipl": "RCB"
+ },
+ {
+  "id": "rasikh-dar",
+  "name": "Rasikh Dar",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RCB"
+ },
+ {
+  "id": "suyash-sharma",
+  "name": "Suyash Sharma",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RCB"
+ },
+ {
+  "id": "venkatesh-iyer",
+  "name": "Venkatesh Iyer",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 77,
+  "basePrice": 0.5,
+  "ipl": "RCB"
+ },
+ {
+  "id": "vicky-ostwal",
+  "name": "Vicky Ostwal",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RCB"
+ },
+ {
+  "id": "virat-kohli",
+  "name": "Virat Kohli",
+  "country": "India",
+  "role": "Batter",
+  "rating": 95,
+  "basePrice": 2,
+  "ipl": "RCB"
+ },
+ {
+  "id": "yash-dayal",
+  "name": "Yash Dayal",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RCB"
+ },
+ {
+  "id": "shahrukh-khan",
+  "name": "Shahrukh Khan",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RCB"
+ },
+ {
+  "id": "manvanth-kumar",
+  "name": "Manvanth Kumar",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RCB"
+ },
+ {
+  "id": "pratyush-kumar",
+  "name": "Pratyush Kumar",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RCB"
+ },
+ {
+  "id": "badal-rawat",
+  "name": "Badal Rawat",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RCB"
+ },
+ {
+  "id": "tom-curran",
+  "name": "Tom Curran",
+  "country": "England",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "RCB"
+ },
+ {
+  "id": "aniket-verma",
+  "name": "Aniket Verma",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "SRH"
+ },
+ {
+  "id": "brydon-carse",
+  "name": "Brydon Carse",
+  "country": "England",
+  "role": "All-rounder",
+  "rating": 76,
+  "basePrice": 0.5,
+  "ipl": "SRH"
+ },
+ {
+  "id": "eshan-malinga",
+  "name": "Eshan Malinga",
+  "country": "Sri Lanka",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "SRH"
+ },
+ {
+  "id": "harsh-dubey",
+  "name": "Harsh Dubey",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "SRH"
+ },
+ {
+  "id": "heinrich-klaasen",
+  "name": "Heinrich Klaasen",
+  "country": "South Africa",
+  "role": "Wicketkeeper",
+  "rating": 92,
+  "basePrice": 2,
+  "ipl": "SRH"
+ },
+ {
+  "id": "khaleel-ahmed",
+  "name": "Khaleel Ahmed",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 76,
+  "basePrice": 0.5,
+  "ipl": "SRH"
+ },
+ {
+  "id": "krains-fuletra",
+  "name": "Krains Fuletra",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "SRH"
+ },
+ {
+  "id": "nitish-kumar-reddy",
+  "name": "Nitish Kumar Reddy",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 78,
+  "basePrice": 1,
+  "ipl": "SRH"
+ },
+ {
+  "id": "pat-cummins",
+  "name": "Pat Cummins",
+  "country": "Australia",
+  "role": "Bowler",
+  "rating": 89,
+  "basePrice": 1.5,
+  "ipl": "SRH"
+ },
+ {
+  "id": "praful-hinge",
+  "name": "Praful Hinge",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "SRH"
+ },
+ {
+  "id": "sakib-hussain",
+  "name": "Sakib Hussain",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "SRH"
+ },
+ {
+  "id": "salil-arora",
+  "name": "Salil Arora",
+  "country": "India",
+  "role": "Wicketkeeper",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "SRH"
+ },
+ {
+  "id": "shivang-kumar",
+  "name": "Shivang Kumar",
+  "country": "India",
+  "role": "All-rounder",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "SRH"
+ },
+ {
+  "id": "smaran-ravichandran",
+  "name": "Smaran Ravichandran",
+  "country": "India",
+  "role": "Batter",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "SRH"
+ },
+ {
+  "id": "t-natarajan",
+  "name": "T. Natarajan",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 78,
+  "basePrice": 1,
+  "ipl": "SRH"
+ },
+ {
+  "id": "bailapudi-yeswanth",
+  "name": "Bailapudi Yeswanth",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "SRH"
+ },
+ {
+  "id": "abhilash-shetty",
+  "name": "Abhilash Shetty",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "SRH"
+ },
+ {
+  "id": "abishek-porel",
+  "name": "Abishek Porel",
+  "country": "India",
+  "role": "Batter",
+  "rating": 72,
+  "basePrice": 0.5,
+  "ipl": "SRH"
+ },
+ {
+  "id": "ravi-singh",
+  "name": "Ravi Singh",
+  "country": "India",
+  "role": "Bowler",
+  "rating": 64,
+  "basePrice": 0.5,
+  "ipl": "SRH"
  }
 ]
