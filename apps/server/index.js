@@ -8,6 +8,8 @@ const cors = require('cors');
 const jwt = require('jsonwebtoken');
 const { Server } = require('socket.io');
 const E = require('@t20/engine');
+const visitors = require('./visitors');
+const { track } = visitors;
 const FRANCHISES = require('../../seed/franchises.json');
 // Photos dropped into the web app's public/players folder are picked up at startup.
 const PHOTO_DIR = path.join(__dirname, '../web/public/players');
@@ -44,20 +46,10 @@ const auth = (req, res, next) => {
 
 app.get('/api/health', (_, res) => res.json({ ok: true }));
 
-// ---- Admin: who has played since the server started (in memory only). ----
-const startedAt = Date.now();
-const seen = new Map(); // user id -> { id, name, first, last }
-function track(user) {
-  const now = Date.now();
-  const entry = seen.get(user.id);
-  if (entry) { entry.last = now; return; }
-  if (seen.size >= 10000) seen.delete(seen.keys().next().value);
-  seen.set(user.id, { id: user.id, name: user.username, first: now, last: now });
-}
-
+// ---- Admin: who has played (see visitors.js). ----
 const digest = (v) => crypto.createHash('sha256').update(String(v)).digest();
 let failures = [];
-app.get('/api/admin/stats', (req, res) => {
+app.get('/api/admin/stats', async (req, res) => {
   const key = process.env.ADMIN_KEY;
   if (!key) return res.status(404).json({ error: 'The admin page is not set up' });
   failures = failures.filter(t => Date.now() - t < 60_000);
@@ -74,9 +66,8 @@ app.get('/api/admin/stats', (req, res) => {
     teams: Object.values(r.state.teams).map(t => t.name),
   }));
   res.set('Cache-Control', 'no-store').json({
-    since: startedAt, rooms: list,
+    ...await visitors.history(), rooms: list,
     online: list.flatMap(r => r.online),
-    players: [...seen.values()].sort((a, b) => b.last - a.last),
   });
 });
 

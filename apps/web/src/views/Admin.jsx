@@ -45,10 +45,11 @@ export default function Admin() {
   return (
     <main className="room admin">
       <h1>Admin</h1>
-      <p className="muted">Counted since the server last started, {when(data.since)}. Refreshes every 10 seconds.</p>
+      <p className="muted">{data.saved ? 'Saved entries since' : 'Not saved yet. Counted since the server last started,'} {when(data.since)}. Refreshes every 10 seconds.</p>
+      {data.problem && <p className="error">{data.problem}</p>}
       {error && <p className="error">{error}</p>}
       <div className="totals">
-        {[['Online in rooms', data.online.length], ['Players entered', data.players.length], ['Active rooms', data.rooms.length]].map(([label, n]) => (
+        {[['Online in rooms', data.online.length], ['Players entered', data.total], ['Active rooms', data.rooms.length]].map(([label, n]) => (
           <div className="box" key={label}><strong>{n}</strong><span>{label}</span></div>
         ))}
       </div>

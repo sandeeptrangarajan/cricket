@@ -38,7 +38,8 @@ An original tune plays after "Enter the auction". To use your own licensed song,
 
 ## Admin page
 Set the `ADMIN_KEY` environment variable, then open `/admin`. It shows who is online, the rooms,
-and everyone who has played since the server last started. It is kept in memory only.
+and everyone who has entered. Set `DATABASE_URL` to a Postgres database to keep entries
+across restarts; without it they are held in memory only.
 
 ## Limits
 - Rooms are kept in memory. A restart or redeploy ends running games.
