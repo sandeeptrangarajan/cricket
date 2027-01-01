@@ -5,7 +5,7 @@ import Gallery from '../components/Gallery.jsx';
 
 export default function Home({ session, invite, signIn, onEnter }) {
   const [name, setName] = useState(session?.user.username || '');
-  const [form, setForm] = useState({ pool: 'quick', budget: 100, timerSeconds: 15, increment: 0.25, maxTeams: 8, isPublic: true, approval: false });
+  const [form, setForm] = useState({ pool: 'quick', budget: 100, timerSeconds: 6, increment: 0.25, maxTeams: 8, isPublic: true, approval: false });
   const [joinCode, setJoinCode] = useState(invite || '');
   const [rooms, setRooms] = useState([]);
   const [stars, setStars] = useState([]);
@@ -82,7 +82,7 @@ export default function Home({ session, invite, signIn, onEnter }) {
               <input type="number" min={50} max={120} value={form.budget} onChange={set('budget')} /></label>
             <label>Bidding timer
               <select value={form.timerSeconds} onChange={set('timerSeconds')}>
-                {[10, 15, 20, 30].map(s => <option key={s} value={s}>{s} seconds</option>)}
+                {[6, 10, 15, 20].map(s => <option key={s} value={s}>{s} seconds</option>)}
               </select></label>
             <label>Bid step
               <select value={form.increment} onChange={set('increment')}>

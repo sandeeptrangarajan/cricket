@@ -19,7 +19,7 @@ export function PlayerCard({ player, price, inXI }) {
   return (
     <figure className={`pcard ${inXI === false ? 'bench' : ''}`}>
       <Portrait player={player} />
-      <span className="rating" title="Player rating">{player.rating}</span>
+      <span className="rating" title="Game points (not a real statistic)">{player.rating} pts</span>
       <figcaption>
         <b>{player.name}</b>
         <span>{player.role}</span>

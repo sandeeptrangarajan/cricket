@@ -30,7 +30,7 @@ button.danger { color: #ff8b9b; }
 .pcard figcaption b { color: var(--chalk); font: 700 .98rem/1.2 var(--display); min-height: 2.4em; }
 .pcard figcaption strong { color: var(--willow); margin-top: .25rem; font-size: .9rem; }
 .pcard.bench { opacity: .5; }
-.rating { position: absolute; top: 8px; left: 8px; background: var(--willow); color: var(--deep); font: 800 1.05rem var(--display); border-radius: 8px; padding: .1rem .45rem; }
+.rating { position: absolute; top: 8px; left: 8px; background: var(--willow); color: var(--deep); font: 800 .9rem var(--display); border-radius: 8px; padding: .1rem .45rem; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .8rem; margin-top: .8rem; }
 .gallery.small { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
 
@@ -73,22 +73,19 @@ label.check input { width: auto; margin: 0; }
 .people button { padding: .2rem .6rem; font-size: .85rem; }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); } .dot.on { background: var(--field); }
 
-/* auction stage */
-.stage { position: relative; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr) minmax(0, 290px); gap: 1rem; align-items: start; }
-.lot { position: relative; border-radius: 20px; overflow: hidden; border: 3px solid var(--willow); animation: deal .35s ease-out; }
-.lot .rating { font-size: 1.8rem; top: 12px; left: 12px; }
-.pname { font-size: clamp(1.8rem, 3.4vw, 2.7rem); font-stretch: 85%; margin: 0; }
-.stats { display: flex; flex-wrap: wrap; gap: 1.4rem; margin: .8rem 0; }
-.stats dt { font-size: .8rem; color: var(--soft); } .stats dd { margin: 0; font: 700 1.3rem var(--display); }
-.price { display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: var(--deep); border-radius: 16px; padding: 1rem; }
-.price strong { display: block; font: 800 clamp(2rem, 4.5vw, 3.4rem)/1.1 var(--display); color: var(--willow); animation: bump .25s ease-out; }
-.leader { display: flex; align-items: center; gap: .4rem; min-height: 30px; }
-.clock { flex: none; width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--field) calc(var(--p) * 1turn), var(--line) 0); }
-.clock span { width: 74px; height: 74px; border-radius: 50%; background: var(--deep); display: grid; place-items: center; font: 800 1.9rem var(--display); }
-.clock span:not(:empty) { line-height: 1; }
-.clock span.word { font-size: 1.05rem; }
+/* auction stage: player, leader and bid buttons stack in one column */
+.stage { position: relative; display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.side { display: grid; gap: 1rem; min-width: 0; }
+.action { text-align: center; }
+.lot { position: relative; width: min(100%, 240px, 30vh); min-width: 170px; margin: .6rem auto; border-radius: 16px; overflow: hidden; border: 3px solid var(--willow); animation: deal .35s ease-out; }
+.pname { font-size: clamp(1.6rem, 3vw, 2.2rem); font-stretch: 85%; margin: 0; }
+.price { display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: var(--deep); border-radius: 16px; padding: .7rem 1rem; text-align: left; }
+.price strong { display: block; font: 800 clamp(2rem, 4.5vw, 2.8rem)/1.1 var(--display); color: var(--willow); animation: bump .25s ease-out; }
+.leader { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; min-height: 30px; }
+.clock { flex: none; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--field) calc(var(--p) * 1turn), var(--line) 0); }
+.clock span { width: 68px; height: 68px; border-radius: 50%; background: var(--deep); display: grid; place-items: center; font: 800 1.9rem var(--display); }
+.clock span.word { font-size: 1rem; }
 .clock.hot { background: conic-gradient(var(--leather) calc(var(--p) * 1turn), var(--line) 0); }
-.timebar { display: none; }
 .bids { display: grid; grid-template-columns: 2fr 1fr; gap: .6rem; margin-top: .9rem; }
 .bids p { grid-column: 1 / -1; margin: 0; }
 .bidmain { background: var(--leather); border-color: var(--leather); font: 800 1.45rem var(--display); padding: .9rem; }
@@ -103,7 +100,6 @@ li.leading { background: var(--deep); border-radius: 10px; }
 .result.sold strong { color: var(--field); } .result.unsold strong { color: #ff8b9b; } .result.unsold .portrait { filter: grayscale(1); }
 .result b { font: 700 1.6rem var(--display); }
 .below, .results { display: grid; gap: 1rem; margin-top: 1rem; }
-.below { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
 .chatlog { height: 180px; overflow-y: auto; overflow-wrap: anywhere; }
 .chat form { display: flex; gap: .5rem; margin-top: .5rem; }
 
@@ -125,14 +121,9 @@ li.leading { background: var(--deep); border-radius: 10px; }
 @keyframes slam { from { transform: scale(1.8) rotate(-5deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 
-@media (max-width: 1060px) {
-  .stage { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); }
-  .purses { grid-column: 1 / -1; }
-}
 @media (max-width: 760px) {
-  .home, .lobby, .below { grid-template-columns: minmax(0, 1fr); }
-  .stage { grid-template-columns: minmax(0, 1fr); }
-  .lot { max-width: 230px; margin: 0 auto; width: 100%; }
+  .home, .lobby, .below, .stage { grid-template-columns: minmax(0, 1fr); }
+  .lot { width: 170px; }
   .result { flex-direction: column; justify-content: flex-start; padding-top: 2rem; gap: 1rem; text-align: center; }
   .result .portrait { width: 180px; }
   .result div:last-child { align-items: center; } .result strong { align-self: center; }

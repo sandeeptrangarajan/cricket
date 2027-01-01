@@ -17,7 +17,7 @@ export default function Results({ state, emit }) {
           {state.isHost && <button className="primary" onClick={() => emit('rematch')}>Play again with these teams</button>}
         </section>
       )}
-      <p className="muted">The score adds the ratings of your best XI (at most 4 overseas), plus 25 for a wicketkeeper and 25 for five bowling options. Faded cards are outside the XI.</p>
+      <p className="muted">The score adds the game points of your best XI, plus 25 for a wicketkeeper and 25 for five bowling options. Faded cards are outside the XI.</p>
       {table.map((t, i) => (
         <section className="box" key={t.id}>
           <header className="standing">

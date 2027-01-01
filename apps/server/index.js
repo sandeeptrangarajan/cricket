@@ -8,7 +8,13 @@ const cors = require('cors');
 const jwt = require('jsonwebtoken');
 const { Server } = require('socket.io');
 const E = require('@t20/engine');
-const PLAYERS = require('../../seed/players.json');
+// Photos dropped into the web app's public/players folder are picked up at startup.
+const PHOTO_DIR = path.join(__dirname, '../web/public/players');
+const PHOTOS = fs.existsSync(PHOTO_DIR) ? fs.readdirSync(PHOTO_DIR) : [];
+const PLAYERS = require('../../seed/players.json').map(p => {
+  const file = PHOTOS.find(f => /\.(jpe?g|png|webp)$/i.test(f) && f.replace(/\.[^.]+$/, '').toLowerCase() === p.id);
+  return file ? { ...p, image: `/players/${encodeURIComponent(file)}` } : p;
+});
 
 const PORT = process.env.PORT || 4000;
 const JWT_SECRET = process.env.JWT_SECRET || 'dev-only-change-me';
@@ -55,7 +61,7 @@ function buildQueue(size) {
 }
 
 function makeState(cfg) {
-  return E.createAuctionState({ ...cfg, minTeams: 2, squadMin: 11, squadMax: 18, overseasMax: 6,
+  return E.createAuctionState({ ...cfg, minTeams: 2, squadMin: 11, squadMax: 18,
     players: buildQueue(POOLS[cfg.pool]) });
 }
 
@@ -68,7 +74,7 @@ app.post('/api/rooms', auth, (req, res) => {
     const cfg = {
       name: clean(b.name, 60) || `${req.user.username}'s auction`,
       budget: Number(b.budget ?? 100),
-      timerSeconds: clamp(b.timerSeconds, 1, 60, 15),
+      timerSeconds: clamp(b.timerSeconds, 1, 60, 6),
       increment: clamp(b.increment, 0.1, 5, 0.25),
       maxTeams: Math.round(clamp(b.maxTeams, 2, 10, 8)),
       pool: POOLS[b.pool] ? b.pool : 'quick',

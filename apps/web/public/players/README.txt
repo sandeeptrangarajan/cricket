@@ -1,5 +1,6 @@
-To use your own photos (only ones you have the right to use):
-1. Put the file here, for example p01.jpg
-2. Add "image": "/players/p01.jpg" to that player in seed/players.json
-Any shape works: the whole photo is shown without cropping.
-If the file is missing, the illustrated portrait is shown instead.
+PLAYER PHOTOS
+Add a photo to this folder, named after the player in lower case with hyphens:
+  jasprit-bumrah.jpg    rashid-khan.png    quinton-de-kock.webp
+(.jpg .jpeg .png .webp). Commit and push; it appears automatically, shown uncropped.
+Only use photos you took, have permission for, or that are licensed for reuse
+(credit the photographer if the licence asks for it).

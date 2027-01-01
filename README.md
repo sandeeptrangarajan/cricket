@@ -7,7 +7,7 @@ invite link, everyone bids live, and the strongest XI wins.
 1. Enter your name and create a room.
 2. Share the invite link. Add computer teams if you want more rivals.
 3. Each player creates a team; the host starts the auction.
-4. Results rank teams by the ratings of their best XI (max 4 overseas), plus bonuses
+4. Results rank teams by the game points of their best XI, plus bonuses
    for a wicketkeeper and five bowling options.
 
 ## Run locally
@@ -29,8 +29,9 @@ New > Blueprint and pick this repo (uses `render.yaml`), or create one Web Servi
 One service runs both the website and the realtime server.
 
 ## Players and images
-All 80 players in `seed/players.json` are fictional, with illustrated portraits.
-To use your own photos, see `apps/web/public/players/README.txt`.
+80 real players. Names, countries and roles follow the 2026 T20 World Cup squad lists.
+Game points and base prices are values made up for the game, not real statistics.
+No photos are included; see `apps/web/public/players/README.txt` to add your own.
 
 ## Limits
 - Rooms are kept in memory. A restart or redeploy ends running games.

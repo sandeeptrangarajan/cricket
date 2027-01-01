@@ -21,7 +21,7 @@ export default function Gallery({ onClose }) {
         <h2>Player pool</h2>
         <button onClick={onClose}>Close</button>
       </div>
-      <p className="muted">All players are fictional.</p>
+      <p className="muted">Names, countries and roles are from the 2026 T20 World Cup squads. Points and base prices are game values, not real statistics.</p>
       <div className="chips">{ROLES.map(r => <button key={r} className={r === role ? 'on' : ''} onClick={() => setRole(r)}>{r}</button>)}</div>
       {error && <p className="error">{error}</p>}
       {!players && !error && <p className="muted">Loading players…</p>}
